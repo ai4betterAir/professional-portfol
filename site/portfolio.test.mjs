@@ -49,3 +49,17 @@ test('branch-based Pages and the Actions artifact serve the same files', async (
     assert.ok(readFileSync(file).equals(readFileSync('dist/'+file)), 'Run npm run build and stage '+file)
   }
 })
+
+test('only dated, source-checked all-time metrics appear',async()=>{
+  const {renderMetrics}=await import('./metrics.mjs')
+  const url=data.research.googleScholar
+  const sample={authorId:'i7GuBkUAAAAJ',source:'Google Scholar',date:'2026-01-31',citations:1934,hIndex:18,i10Index:25}
+  const markup=renderMetrics(sample,url,String)
+  assert.match(markup,/1,934/)
+  assert.match(markup,/31 January 2026/)
+  assert.throws(()=>renderMetrics({...sample,authorId:'x'},url,String))
+  assert.throws(()=>renderMetrics({...sample,i10Index:null},url,String))
+  for (const name of ['index','publications']){
+    assert.equal(load(name+'.html').includes('class="metrics"'),Boolean(data.research.scholar))
+  }
+})

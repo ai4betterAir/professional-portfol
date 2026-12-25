@@ -129,3 +129,17 @@ label {font-weight:bold; min-width:0}
   nav a:last-child svg {display:none}
 }
 @media print {nav,.skip,#filters,.tools button,footer a {display:none} section,article {break-inside:avoid}}
+.metrics {margin:1.3em 0 .6em; padding:1em 0; border-block:var(--rule)}
+.metrics dl,.metrics dl div {display:flex; align-items:baseline; flex-wrap:wrap; margin:0}
+.metrics dl {gap:.5em 2em}
+.metrics dl div {gap:.45em}
+.metrics dd {margin:0; font:bold 1.43em var(--serif); color:var(--green); order:-1; font-variant-numeric:tabular-nums}
+.metrics dt {font-size:.95em}
+.metrics-source,.inner .metrics-source,.inner .collection,.inner .cites {font-size:.86em; color:var(--grey); margin:.55em 0 0}
+.inner .collection {margin:1em 0 0}
+.inner .cites {font-weight:600; color:var(--green)}
+@media (max-width:600px) {
+  .metrics dl {justify-content:space-between; gap:.4em}
+  .metrics dl div {flex-direction:column; gap:.12em}
+  .metrics dt {font-size:.88em}
+}

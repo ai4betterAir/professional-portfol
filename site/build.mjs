@@ -1,3 +1,4 @@
+import { renderMetrics } from './metrics.mjs'
 import { readFileSync, writeFileSync, cpSync, mkdirSync, rmSync, existsSync } from 'node:fs'
 import { basename } from 'node:path'
 import assert from 'node:assert/strict'
@@ -12,6 +13,7 @@ const esc = str => String(str).replaceAll('&', '&amp;').replaceAll('<', '&lt;').
 const out = (path, body) => writeFileSync('dist/' + path, body)
 const arrow = '<svg class="arrow" aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 17 17 3M4 3h13v13" stroke="currentColor" stroke-width="1.8"/></svg>'
 const scholar = research.googleScholar
+const stats = renderMetrics(research.scholar, scholar, esc)
 const orcid = 'https://orcid.org/' + research.orcid
 const cv = 'assets/Masrur-Ahmed-CV.pdf'
 const person = { '@type':'Person', name:personal.name, jobTitle:experience[0].title,
@@ -80,6 +82,7 @@ page('Home',personal.bio,`
 </section>
 <section class="selected">
   <div class="heading"><h2>Selected publications</h2><a href="publications.html">All publications ${arrow}</a></div>
+${research.scholar ? stats : ''}
   ${selected.map(([id,label])=>{
     const paper = publications.find(p=>p.id===id)
     assert(paper.doi)
@@ -109,7 +112,8 @@ function publication(p) {
   return `<article id="${p.id}" data-year="${p.year}" data-topic="${topic.id}">
     <div class="year">${p.year}</div>
     <div><h2><a href="${paperURL(p)}">${esc(p.title)} ${arrow}</a></h2>
-      <p>${esc(p.authors)}</p><cite>${esc(source)}</cite>
+      <p>${esc(p.authors)}</p><cite>${esc(source)}</cite>${p.online ? `<p class="muted">Published online ${new Date(p.online).toLocaleDateString('en-AU',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})}</p>` : ''}
+${Number.isSafeInteger(p.scholarCitations) && p.scholarCitations >= 0 && research.scholar ? `<p class="cites">Cited by ${p.scholarCitations.toLocaleString('en-AU')}</p>` : ''}
       <div class="tools"><a href="${paperURL(p)}">${p.doi?'DOI '+esc(p.doi):p.url?'Publication record':'Find on Google Scholar'}</a>
 ${p.doi || p.url ? `<a href="${searchPaper(p)}">Search Scholar</a>` : ''}
         <button hidden type="button" data-copy="${esc(citation)}">Copy citation</button>
@@ -121,7 +125,8 @@ const years = [...new Set(publications.map(p=>p.year))].sort((a,b)=>b-a)
 page('Publications','Search research papers by year, author, topic, journal or title. Open publication records and copy citations.',`
 <div class="inner">
   <h1>Publications</h1>
-  <p>Browse the collection or check <a href="${esc(scholar)}">Google Scholar ${arrow}</a> for current citation counts and <a href="${orcid}">ORCID ${arrow}</a> for recent work.</p>
+  ${stats}
+  <p class="collection">${publications.length} publications · <a href="${orcid}">ORCID ${arrow}</a></p>
   <form id="filters" role="search" hidden>
     <label>Search publications<input type="search" name="q" placeholder="Title, author or journal"></label>
     <label>Research area<select name="topic"><option value="">All areas</option>${topics.map(t=>`<option value="${t.id}">${esc(t.title)}</option>`).join('')}</select></label>

@@ -1,0 +1,55 @@
+name: Refresh public Scholar profile
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 21 * * 0'
+  push:
+    branches: [main]
+    paths: ['site/scholar.py']
+concurrency:
+  group: pages
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Validate the importer
+        run: python3 -B site/test_scholar.py
+      - name: Read the public profile once and match the reviewed collection
+        run: python3 -B site/scholar.py --apply
+      - name: Render and test both publishing paths
+        run: |
+          npm run build
+          npm test
+      - name: Commit only validated profile changes
+        run: |
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git config user.name 'github-actions[bot]'
+          git add src/data/profile.json site/scholar-review.json index.html publications.html research.html contact.html experience.html
+          if ! git diff --cached --quiet; then
+            git commit -m 'Refresh verified Google Scholar metrics and publication matches'
+            git push origin HEAD:main
+          fi
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+  publish:
+    needs: refresh
+    environment: github-pages
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    steps:
+      - uses: actions/deploy-pages@v4

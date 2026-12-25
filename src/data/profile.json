@@ -354,11 +354,12 @@
     {
       "id": "education-analytics",
       "title": "Educational Data Analytics",
-      "description": "I have worked on models that predict student performance in introductory engineering mathematics.",
+      "description": "I study how machine learning can identify students at risk of falling behind and which aspects of their learning help explain a prediction.",
       "highlight": false,
       "color": "violet",
       "overview": "Developing novel multivariate adaptive regression models for student performance prediction.",
       "papers": [
+        "students-at-risk-2026",
         "student-mars-2022"
       ]
     },
@@ -387,6 +388,16 @@
     }
   ],
   "publications": [
+    {
+      "id": "students-at-risk-2026",
+      "title": "Identifying students at-risk with explainable artificial intelligence: A case study for Australia",
+      "authors": "S. Janifer Jabin Jui, A.A. Masrur Ahmed, Ravinesh C. Deo, Angela Murphy, Salvin S. Prasad, Sujan Ghimire, Shahab Abdulla, Aruna Devi, Zaher M. Yaseen, Prabal Datta Barua, Rajendra Acharya",
+      "year": 2026,
+      "journal": "Technology in Society",
+      "pages": "103551",
+      "doi": "10.1016/j.techsoc.2026.103551",
+      "online": "2026-10-23"
+    },
     {
       "id": "advanced-aqi-2024",
       "title": "An advanced deep learning predictive model for air quality index forecasting with remote satellite-derived hydro-climatological variables",

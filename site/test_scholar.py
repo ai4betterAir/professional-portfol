@@ -1,0 +1,41 @@
+import unittest
+from copy import deepcopy
+from scholar import PROFILE, parse, reconcile
+
+def example():
+    labels = [('Citations','1,234'),('h-index','13'),('i10-index','16')]
+    stats = ''.join(f'<tr><td>{k}</td><td>{v}</td><td>7</td></tr>' for k,v in labels)
+    articles = ''.join(f'''<tr class="gsc_a_tr"><td><a class="gsc_a_at"
+      href="/citations?user={PROFILE}&amp;citation_for_view={PROFILE}:key{i}">Example paper {i}</a>
+      <div class="gs_gray">Test author</div><div class="gs_gray">Test journal</div></td>
+      <td class="gsc_a_c"><a>15</a></td><td class="gsc_a_y"><span>2023</span></td></tr>''' for i in range(20))
+    return f'''<div id="gsc_prf_in">Dr Masrur Ahmed</div>
+      <table id="gsc_rsb_st"><tr><th></th><th>All</th><th>Since 2021</th></tr>{stats}</table>
+      <table>{articles}</table><button disabled id="gsc_bpf_more">Show more</button>'''
+
+class ProfileTests(unittest.TestCase):
+    def test_all_time_and_preservation(self):
+        stats,rows,more = parse(example())
+        self.assertEqual(stats,{'citations':1234,'hIndex':13,'i10Index':16})
+        self.assertFalse(more)
+        profile = {'research':{}, 'publications':[{'id':str(i),'title':f'Example paper {i}','doi':'untouched'} for i in range(1,21)]}
+        review = reconcile(profile,stats,rows,more)
+        self.assertEqual(review['matched'],19)
+        self.assertEqual(review['unmatchedPortfolio'],['20'])
+        self.assertEqual(len(review['review']),1)
+        self.assertEqual(profile['publications'][0]['scholarCitations'],15)
+        self.assertEqual(profile['publications'][0]['doi'],'untouched')
+        self.assertEqual(len(profile['publications']),20)
+        with self.assertRaises(ValueError):
+            reconcile(deepcopy(profile),dict(stats,citations=200),rows,more)
+
+    def test_bad_response_rejected(self):
+        for s in ['<html>Access denied</html>',example().replace('Masrur','Other'),
+                  example().replace('1,234',''),example().replace('1,234','34'),
+                  example().replace('All','Recent'),example().replace(PROFILE,'another'),
+                  example().replace('key9','key8'),example().replace('i10-index','')]:
+            with self.assertRaises(ValueError):
+                parse(s)
+
+if __name__ == '__main__':
+    unittest.main()
