@@ -105,6 +105,57 @@ class SerpApiTests(unittest.TestCase):
                 fetch_api()
 
 class PublicationDecisions(unittest.TestCase):
+    def test_partial_profile_cannot_clear_citation_counts(self):
+        stats,rows,more = parse_api(api_example())
+        original = {'research':{}, 'publications':[
+            {'id':str(i),'title':f'Example paper {i}'} for i in range(len(rows))]}
+        reconcile(original,stats,rows,more)
+        for batch,has_more in [(rows,True),(rows[:10],False),
+                               ([dict(row,count=None) for row in rows],False)]:
+            snapshot = deepcopy(original)
+            with self.assertRaisesRegex(ValueError,'Incomplete'):
+                reconcile(snapshot,stats,batch,has_more)
+            self.assertEqual(snapshot,original)
+
+    def test_cleanup_preserves_journal_counts_and_portfolio_only_works(self):
+        decisions = json.loads(Path(__file__).with_name('scholar-decisions.json').read_text())
+        profile = read_records()
+        versions = {d['publication']:key for key,d in decisions.items() if d['status']=='version'}
+        metrics = {k:profile['research']['scholar'][k] for k in ('citations','hIndex','i10Index')}
+        publication_ids = [p['id'] for p in profile['publications']]
+        for keep_preprint_id in (False,True):
+            batch = []
+            for p in profile['publications']:
+                if not p.get('scholarId'):
+                    continue
+                key = p['scholarId']
+                entry = decisions.get(key,{}) if p['id'] not in versions else {}
+                if keep_preprint_id and p['id'] in versions:
+                    key = versions[p['id']]
+                batch.append(dict(id=key, title=entry.get('title',p['title']),
+                                  detail=[entry.get('authors',p['authors']),p['journal']],
+                                  year=p['year'],count=12))
+            snapshot = deepcopy(profile)
+            # Exercise the next day's sync too, after any change of ID.
+            for _ in range(2):
+                report = reconcile(snapshot,metrics,batch,False)
+                self.assertEqual(report['matched'],len(batch))
+                self.assertFalse(report['review'])
+                self.assertFalse(report['excluded'])
+                self.assertEqual([p['id'] for p in snapshot['publications']],publication_ids)
+                for p in snapshot['publications']:
+                    if p['id'] in versions:
+                        self.assertEqual(p['scholarCitations'],12)
+                    if not p.get('scholarId'):
+                        self.assertIn(p['id'],report['unmatchedPortfolio'])
+            if keep_preprint_id:
+                for row in batch:
+                    if row['id'] in versions.values():
+                        row['detail'][1] = 'Unrelated venue'
+                questionable = reconcile(deepcopy(profile),metrics,batch,False)
+                self.assertEqual({r['id'] for r in questionable['review']},
+                                 {r['id'] for r in batch if r['id'] in versions.values()})
+
     def test_optional_inspection_is_bounded_and_read_only(self):
         decisions = json.loads(Path(__file__).with_name('scholar-decisions.json').read_text())
         rows = [dict(id=k,title=v['title']) for k,v in decisions.items()]
@@ -143,6 +194,9 @@ class PublicationDecisions(unittest.TestCase):
         decisions = json.loads(Path(__file__).with_name('scholar-decisions.json').read_text())
         profile = read_records()
         pubs = {p['id']:p for p in profile['publications']}
+        for p in pubs.values():
+            p.pop('scholarId',None)
+            p.pop('scholarCitations',None)
         # Use unrelated control rows for the minimum author check.
         stats,rows,more = parse_api(api_example())
         controls = [{'id':str(i),'title':f'Example paper {i}'} for i in range(len(rows))]

@@ -14,15 +14,18 @@ function enableArchive(form) {
     try {text=decodeURIComponent(text)} catch { /* A title can contain a literal percentage. */ }
     return text.replace(/^(?:(?:https?:\/\/)?(?:dx\.)?doi\.org\/|doi:\s*)/i,'').split(/[?#]/)[0]
   }
+  // Search the portfolio owner's name even on papers that use only initials.
+  const owner = normal(form.dataset.author || '').replace(/^dr /, '')
+  const aliases = [owner, 'Abul Abrar Masrur Ahmed', 'AAM Ahmed', 'AA Ahmed']
   const papers = new Map([...records.querySelectorAll('article')].map(el =>
-    [el,normal([el.dataset.year,el.dataset.keywords,el.dataset.doi,
+    [el,normal([...aliases,el.dataset.year,el.dataset.keywords,el.dataset.doi,
       el.querySelector('h3').textContent,el.querySelector('.authors').textContent,
       el.querySelector('cite').textContent].join(' '))]))
   const initial = 4
   let limit = initial
 
   function render() {
-    const search=queryText(q.value)
+    const search=queryText(q.value).replace(/^dr[.]?\s+/i,'')
     const doi=/^10[.]\d{4,9}\//.test(search)?search.toLowerCase().replace(/[.,;]+$/,''):''
     const words = normal(search).split(/\s+/)
     let matches = 0
@@ -58,7 +61,11 @@ function enableArchive(form) {
   function revealTarget() {
     const target = document.getElementById(location.hash.slice(1))
     if (!target || !records.contains(target)) return false
-    if (![q,topic,kind,year].some(field=>field.value)) {
+    const group = target.closest('.by-year')
+    if (target.matches('h2') && group) {
+      // A year heading may be outside the initial four results.
+      year.value = target.textContent.trim()
+    } else if (!fields.some(field=>field.value)) {
       const index=Array.from(records.querySelectorAll('article')).indexOf(target)
       if (index>=limit) limit=Math.min(papers.size,initial+Math.ceil((index+1-initial)/10)*10)
     }
@@ -93,53 +100,20 @@ function enableArchive(form) {
 const archiveForm=document.querySelector('#archive-search')
 if (archiveForm) enableArchive(archiveForm)
 
-// Reveal Experience entries once. A reader can still collapse any entry.
-const pending = new Set(document.querySelectorAll('.timeline .roles details:not([open])'))
-const revealPanel = panel => {
-  pending.delete(panel)
-  panel.open = true
-}
-function openSection() {
-  const panel = document.getElementById(location.hash.slice(1))
-  const note = panel?.querySelector(':scope > details.study-note')
-  if (note) {
-    note.open = true
-    panel.scrollIntoView({block:'start'})
-    return
-  }
-  if (!panel?.matches('details.fold,details.role-info')) return
-  // Settle the height above a deep link and fill the viewport below it
-  // before scrolling. Otherwise the page can initially be too short.
-  revealPanel(panel)
-  for (const entry of pending) {
-    if (entry.getBoundingClientRect().top >= panel.getBoundingClientRect().top + innerHeight) break
-    revealPanel(entry)
-  }
-  panel.scrollIntoView({block:'start'})
-}
-openSection()
-window.addEventListener('hashchange',openSection)
-document.querySelectorAll('.contents a').forEach(link=>link.addEventListener('click',()=>{
-  const panel=document.getElementById(link.hash.slice(1))
-  if (panel?.matches('details.fold,details.role-info')) revealPanel(panel)
-}))
-
-if (pending.size && 'IntersectionObserver' in window) {
-  const reveal = new IntersectionObserver(entries => {
-    for (const {target, isIntersecting} of entries) {
-      if (!isIntersecting) continue
-      reveal.unobserve(target)
-      if (pending.has(target.parentElement)) revealPanel(target.parentElement)
+// Restore a filtered archive on the way back from an individual publication.
+// Only use filter parameters from this site's own Publications page.
+const backToArchive = document.querySelector('.paper-top .action')
+if (backToArchive && document.referrer) {
+  const destination = new URL(backToArchive.href)
+  const previous = new URL(document.referrer)
+  if (previous.origin === location.origin && previous.pathname === destination.pathname) {
+    for (const key of ['q','topic','kind','year','sort','show']) {
+      const value = previous.searchParams.get(key)
+      if (value) destination.searchParams.set(key,value)
     }
-  })
-  for (const panel of pending) {
-    const heading = panel.querySelector('summary')
-    reveal.observe(heading)
-    panel.addEventListener('toggle', () => {
-      pending.delete(panel)
-      reveal.unobserve(heading)
-    }, {once:true})
+    if (destination.search) {
+      backToArchive.href = destination.href
+      backToArchive.textContent = '← Back to results'
+    }
   }
-} else {
-  for (const panel of pending) revealPanel(panel)
 }

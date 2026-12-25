@@ -139,6 +139,21 @@ test('homepage research count matches the archive', () => {
   assert.equal(new Set(doi).size,doi.length)
 })
 
+test('archive distinguishes individual bylines and indexes both CASANZ contributions', () => {
+  const archive = load('publications.html')
+  assert.ok(archive.includes('data-author="'+data.personal.name+'"'))
+  for (const paper of data.publications) {
+    const byline = load('papers/'+paper.id+'.html').match(/<p class="authors">(.+?)<\/p>/)[1]
+    assert.ok((byline.match(/<strong>/g)||[]).length <= 1, paper.id)
+    assert.ok(archive.includes('<p class="authors">'+byline+'</p>'),paper.id)
+  }
+  for (const id of ['modular-forecast-2024','wrf-cmaq-dust-2024']) {
+    const paper = data.publications.find(p=>p.id===id)
+    assert.ok(paper.journal.includes('CASANZ 2024'))
+    assert.ok(load('papers/'+id+'.html').includes('name="citation_pdf_url" content="'+paper.url+'"'))
+  }
+})
+
 test('CV metrics label the reported month and can be replaced by a direct snapshot', async () => {
   const {renderMetrics} = await import('./metrics.mjs')
   const snapshot = {authorId:'i7GuBkUAAAAJ',source:'Academic CV',date:'2026-08',citations:1809,hIndex:20,i10Index:30}

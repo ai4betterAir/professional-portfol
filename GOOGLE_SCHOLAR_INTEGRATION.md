@@ -16,6 +16,8 @@ Store the key in the Actions repository secret `SERPAPI_KEY`. Only the importer 
 
 The importer checks the author, profile IDs, at least eight title matches, metric consistency and large decreases. It records individual citation counts only for matched papers. The workflow builds and tests before committing and deploying. It needs write access to repository contents for the refresh job and Pages permissions for the publish job.
 
+The importer stops before changing the snapshot if the response has a next page, reaches the 100-row request limit, or loses more than 15% of the previously matched papers or per-paper counts. Review those failures in Actions. The seven unrelated or misindexed entries and three separate preprints do not contribute to that coverage check. When a merge retains a preprint ID, the importer checks the journal title, venue, year and Ahmed byline and requires the old journal ID to be absent. It uses the count returned by Scholar once.
+
 After a successful import, review `site/scholar-review.json`. Check any unmatched titles and IDs and the Show more flag. Even a successful run can be partial. Never remove publications just because they are absent from a response. Confirm new publications against [ORCID](https://orcid.org/0000-0002-7941-3902), Crossref or the publisher. Check authorship and duplicates, including preprint and published versions. Add a unique publication ID to the appropriate topic. Store a bare DOI in `doi` or a verified record link in `url`. Otherwise the website provides a Scholar title search.
 
 ## Reviewed records

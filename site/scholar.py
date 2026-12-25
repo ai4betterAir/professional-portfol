@@ -141,6 +141,8 @@ def check_articles(rows):
 
 def reconcile(profile, metrics, rows, more, as_of=TODAY):
     validate(metrics)
+    if more or len(rows) == 100:
+        raise ValueError('Incomplete Scholar response. Check pagination before importing.')
     before = profile['research'].get('scholar',{})
     if as_of > TODAY or before.get('date','') > as_of.isoformat():
         raise ValueError('Snapshot date is in the future or older than the published data')
@@ -153,6 +155,7 @@ def reconcile(profile, metrics, rows, more, as_of=TODAY):
     by_id = {p['scholarId']:p for p in papers if p.get('scholarId')}
     by_paper = {p['id']:p for p in papers}
     decisions = json.loads(Path(__file__).with_name('scholar-decisions.json').read_text(encoding='utf-8'))
+    incoming_ids = {row['id'] for row in rows}
     matched = set()
     review = []
     excluded = {}
@@ -161,6 +164,18 @@ def reconcile(profile, metrics, rows, more, as_of=TODAY):
     for row in rows:
         title = norm(row['title'])
         decision = decisions.get(row['id'])
+        # Scholar can retain the preprint's ID when the journal citation wins a merge.
+        # Require the complete journal title, venue and year, and no competing record.
+        if decision and decision['status'] == 'version':
+            target = by_paper.get(decision['publication'])
+            details = row.get('detail', [])
+            if (target and title == norm(target['title'])
+                    and str(row.get('year')) == str(target['year'])
+                    and len(details) > 1 and norm(target['journal']) in norm(details[1])
+                    and 'ahmed' in norm(details[0])
+                    and (row['id'] == target.get('scholarId')
+                         or target.get('scholarId') not in incoming_ids)):
+                decision = None
         if decision:
             # A Scholar ID can be reassigned or edited. Recheck changed metadata.
             authors = next(iter(row.get('detail', [])), '')
@@ -192,6 +207,12 @@ def reconcile(profile, metrics, rows, more, as_of=TODAY):
         matched.add(paper['id'])
     if len(matched) < 8:
         raise ValueError('Insufficient independent title matches to verify author')
+    # Compare coverage of verified papers, not the raw profile size. Removing
+    # unrelated records and merging preprints should not reduce this number.
+    previous_counts = sum('scholarCitations' in p for p in papers)
+    new_counts = sum(row.get('count') is not None for _,row in updates)
+    if len(matched) < .85 * len(by_id) or new_counts < .85 * previous_counts:
+        raise ValueError('Incomplete publication matches or citation counts. Review required.')
     for k in ('citations','hIndex','i10Index'):
         if metrics[k] < before.get(k,0) * .85:
             raise ValueError('Large drop in metrics requires review')
@@ -369,8 +390,6 @@ def main():
     print('Scholar rows',len(rows),'matched',report['matched'],'requiring review',len(report['review']))
     for status in ('other-author', 'version', 'index-artifact'):
         print('Scholar entries still listed:', status, list(report['excluded'].values()).count(status))
-    if more or len(rows)==100:
-        print('Additional rows may exist. Check an expanded profile before claiming completeness.')
     if args.apply:
         save_snapshot(profile)
         Path('site/scholar-review.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')

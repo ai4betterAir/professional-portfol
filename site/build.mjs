@@ -193,7 +193,10 @@ ${introduction('Research','Environmental modelling','sci',researchPage.intro,
 </section>`)
 
 function authorLine(names) {
-  return names.map(name=>/Masrur Ahmed|^AAM? Ahmed$|^A\.A\.M\. Ahmed$/i.test(name)?
+  // Identical initials cannot reliably distinguish two coauthors.
+  const full = names.filter(name=>/\bMasrur Ahmed$/i.test(name))
+  const candidates = full.length ? full : names.filter(name=>/^AAM? Ahmed$/i.test(name.replaceAll('.','')))
+  return names.map(name=>candidates.length===1 && candidates[0]===name ?
     `<strong>${esc(name)}</strong>`:esc(name)).join(', ')
 }
 const publicationLabel = p => p.record?.startsWith('https://openurl.ebsco.com/')?'EBSCO record':p.record?.startsWith('https://www.researchgate.net/')?'ResearchGate':p.record?'Publication record':p.doi?'DOI':p.url?.endsWith('.pdf')?'Full text (PDF)':'Publication record'
@@ -275,7 +278,7 @@ ${introduction('Publications',years.at(-1)+' – '+years[0],'book','Research art
   line(scholar,'Google Scholar',externalArrow)+line(orcid,'ORCID',externalArrow))}
 ${renderMetrics(research.scholar,scholar,esc,publications.length,externalArrow)}
 <section class="filters">
-  <form id="archive-search" role="search" hidden>
+  <form id="archive-search" data-author="${esc(personal.name)}" role="search" hidden>
     <label><span class="sr">Search publications</span><span class="field">${icon('search')}<input type="search" name="q" placeholder="Title, author or DOI"></span></label>
     <label><span class="sr">Research area</span><select name="topic"><option value="">All research areas</option>${topics.map(t=>`<option value="${t.id}">${esc(topicNames[t.id] || t.title)}</option>`).join('')}</select></label>
     <label><span class="sr">Publication type</span><select name="kind"><option value="">All types</option><option value="journal">Journal articles</option><option value="conference">Conferences</option><option value="thesis">Theses</option></select></label>
