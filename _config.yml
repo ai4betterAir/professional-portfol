@@ -11,3 +11,4 @@ exclude:
 
 include:
   - sitemap.xml
+  - portfolio-urls.txt

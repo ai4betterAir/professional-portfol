@@ -51,7 +51,7 @@ jobs:
         run: |
           git config user.email 41898282+github-actions[bot]@users.noreply.github.com
           git config user.name 'github-actions[bot]'
-          git add src/data/profile.json site/scholar-review.json index.html publications.html research.html contact.html experience.html papers sitemap.xml sitemap.txt
+          git add src/data/profile.json site/scholar-review.json index.html publications.html research.html contact.html experience.html papers sitemap.xml portfolio-urls.txt
           if ! git diff --cached --quiet; then
             git commit -m 'Refresh verified Google Scholar metrics and publication matches'
             git push origin HEAD:main

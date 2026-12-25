@@ -47,7 +47,7 @@ test('all papers can be found and selected papers have direct DOI links', () => 
 
 test('branch-based Pages and the Actions artifact serve the same files', async () => {
   const { readdirSync } = await import('node:fs')
-  for (const file of [...pages.map(page=>page+'.html'), 'sitemap.xml', 'sitemap.txt',
+  for (const file of [...pages.map(page=>page+'.html'), 'sitemap.xml', 'portfolio-urls.txt',
     ...readdirSync('dist/assets').map(name=>'assets/'+name)]) {
     assert.ok(readFileSync(file).equals(readFileSync('dist/'+file)), 'Run npm run build and stage '+file)
   }
@@ -246,5 +246,5 @@ test('both sitemaps cover every indexable canonical page exactly once', () => {
   assert.equal(new Set(expected).size, paths.length)
   const xml = [...load('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1])
   assert.deepEqual([...xml].sort(), [...expected].sort())
-  assert.equal(load('sitemap.txt'), xml.join('\n')+'\n')
+  assert.equal(load('portfolio-urls.txt'), xml.join('\n')+'\n')
 })
