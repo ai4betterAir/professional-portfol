@@ -68,3 +68,29 @@ test('only dated, source-checked all-time metrics appear',async()=>{
     assert.equal(load(name+'.html').includes('class="metrics"'),Boolean(data.research.scholar))
   }
 })
+
+test('each page has consistent primary navigation and a single current page', () => {
+  for (const name of pages) {
+    const html=load(name+'.html')
+    const nav=html.match(/<nav[^>]*>(.*?)<\/nav>/s)[1]
+    assert.equal(nav.match(/<a /g).length,5)
+    assert.equal(nav.match(/aria-current="page"/g).length,1)
+    assert.ok(nav.includes('href="'+(name==='index'?'./':name+'.html')+'" aria-current="page"'))
+    assert.ok(html.includes('class="cv" href="assets/Masrur-Ahmed-CV.pdf"'))
+  }
+  assert.equal(load('contact.html').match(/data-email=/g).length,2)
+})
+
+test('publication years group all records and research links use each topic once', () => {
+  const archive=load('publications.html')
+  const years=[...new Set(data.publications.map(p=>p.year))].sort((a,b)=>b-a)
+  const groups=[...archive.matchAll(/<section class="by-year" aria-labelledby="year-(\d{4})">([\s\S]*?)<\/section>/g)]
+  assert.deepEqual(groups.map(g=>Number(g[1])),years)
+  for (const [,year,group] of groups) {
+    const ids=[...group.matchAll(/<article id="([^"]+)"/g)].map(match=>match[1])
+    assert.deepEqual(ids,data.publications.filter(p=>String(p.year)===year).map(p=>p.id))
+  }
+  const research=load('research.html')
+  for (const t of data.researchFocusAreas)
+    assert.equal(research.split('href="publications.html?topic='+t.id+'"').length,2)
+})

@@ -8,3 +8,6 @@ exclude:
   - "*.ts"
   - "*.json"
   - LICENSE
+
+include:
+  - sitemap.xml
