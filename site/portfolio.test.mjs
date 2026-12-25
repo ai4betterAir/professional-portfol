@@ -12,6 +12,7 @@ test('static pages have valid local links, metadata and no legacy services', () 
     const html = load(page + '.html')
     assert.equal(html.match(/<h1>/g)?.length, 1)
     assert.match(html, /<link rel="canonical"/)
+    assert.equal(/<meta name="google-site-verification" content="[-\w]+"/.test(html.split('</head>')[0]), page === 'index')
     assert.doesNotMatch(html, /_spark|Sync Scholar|Visitor Analytics|href="#"|\/src\/|\{\{/)
     JSON.parse(html.match(/application\/ld\+json">(.+?)<\/script>/)[1])
     for (const [,href] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {

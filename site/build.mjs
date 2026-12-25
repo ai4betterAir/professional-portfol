@@ -78,8 +78,11 @@ function page(name, description, main, record) {
   const pageAssets = name==='Home'
     ? '\n  <link rel="stylesheet" href="assets/home.css">'
     : '\n  <link rel="stylesheet" href="assets/inside.css">\n  <script defer src="assets/inside.js"></script>'
+  const verification = name === 'Home'
+    ? '<meta name="google-site-verification" content="sv2a_AQmCwENktJny9F7PpCJfnTPSG864wvG4T2jWpo" />\n  '
+    : ''
   const metadata=record ? Object.entries(record.meta).flatMap(([key,values])=>[values].flat().filter(Boolean)
-    .map(v=>`<meta name="citation_${key}" content="${esc(v)}">`)).join('\n  ')+'\n  ' : ''
+    .map(v=>`<meta name="citation_${key}" content="${esc(v)}">`)).join('\n  ')+'\n  ' : verification
   const fields = {pageAssets,cover:name.toLowerCase(),coverAlt:esc(covers[name]),metadata,ogType:record?'article':'website',
     download:icon('download'),layout:record?'detail paper':name==='Home'?'home':'detail '+(name==='Contact'?'connect':name.toLowerCase()),nav, title:esc(title), description:esc(description), url:base+path, base, main, schema,
     year:new Date().getUTCFullYear()}
