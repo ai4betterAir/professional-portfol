@@ -1,0 +1,41 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { readFileSync, existsSync } from 'node:fs'
+import './build.mjs'
+
+const load = name => readFileSync('dist/' + name, 'utf8')
+const pages = ['index','research','experience','publications','contact']
+const data = JSON.parse(readFileSync('src/data/profile.json','utf8'))
+
+test('static pages have valid local links, metadata and no legacy services', () => {
+  for (const page of pages) {
+    const html = load(page + '.html')
+    assert.equal(html.match(/<h1>/g)?.length, 1)
+    assert.match(html, /<link rel="canonical"/)
+    assert.doesNotMatch(html, /_spark|Sync Scholar|Visitor Analytics|href="#"|\/src\/|\{\{/)
+    JSON.parse(html.match(/application\/ld\+json">(.+?)<\/script>/)[1])
+    for (const [,href] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
+      if (/^(https:|mailto:)/.test(href)) continue
+      const url = new URL(href,'https://portfolio.test/'+page+'.html')
+      const path = url.pathname === '/' ? 'index.html' : url.pathname.slice(1)
+      assert.ok(existsSync('dist/'+path),href)
+      if (url.hash) assert.ok(load(path).includes('id="'+url.hash.slice(1)+'"'), href)
+      const topic = url.searchParams.get('topic')
+      if (topic) assert.ok(load(path).includes('data-topic="'+topic+'"'),topic)
+    }
+  }
+})
+
+test('employment dates and original CV link', () => {
+  assert.match(load('experience.html'), /Nov 2009 – Feb 2019/)
+  assert.doesNotMatch(load('experience.html'), /20 yrs|1 yr 10 mos/)
+  assert.match(load('assets/Masrur-Ahmed-CV.pdf'),/^%PDF/)
+})
+
+test('all papers can be found and selected papers have direct DOI links', () => {
+  const html = load('publications.html')
+  assert.equal(html.match(/<article /g)?.length, data.publications.length)
+  assert.equal(html.match(/data-copy=/g)?.length, data.publications.length)
+  assert.equal(load('index.html').match(/class="selection" href="https:\/\/doi.org\//g)?.length, 3)
+  assert.match(html,/10\.3390\/atmos15121535/)
+})

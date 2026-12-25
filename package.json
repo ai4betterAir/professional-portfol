@@ -4,12 +4,13 @@
     "version": "0.0.0",
     "type": "module",
     "scripts": {
-        "dev": "vite",
+        "dev": "npm run build && npm run preview",
         "kill": "fuser -k 5000/tcp",
-        "build": "tsc -b --noCheck && vite build",
+        "build": "node site/build.mjs",
         "lint": "eslint .",
         "optimize": "vite optimize",
-        "preview": "vite preview"
+        "preview": "vite preview --config site/preview.mjs",
+        "test": "node --test site/*.test.mjs"
     },
     "dependencies": {
         "@github/spark": "^0.39.0",

@@ -1,23 +1,10 @@
-# ✨ Welcome to Your Spark Template!
-You've just launched your brand-new Spark Template Codespace — everything’s fired up and ready for you to explore, build, and create with Spark!
+# Dr Masrur Ahmed · academic portfolio
 
-This template is your blank canvas. It comes with a minimal setup to help you get started quickly with Spark development.
+The live [GitHub Pages site](https://ai4betterair.github.io/professional-portfol/) is generated with Node 20 or later. The approved homepage uses a cropped Sydney illustration from the Version 2 concept. The HTML includes all primary content without client JavaScript.
 
-🚀 What's Inside?
-- A clean, minimal Spark environment
-- Pre-configured for local development
-- Ready to scale with your ideas
-  
-🧠 What Can You Do?
-
-Right now, this is just a starting point — the perfect place to begin building and testing your Spark applications.
-
-🧹 Just Exploring?
-No problem! If you were just checking things out and don’t need to keep this code:
-
-- Simply delete your Spark.
-- Everything will be cleaned up — no traces left behind.
-
-📄 License For Spark Template Resources 
-
-The Spark Template files and resources from GitHub are licensed under the terms of the MIT license, Copyright GitHub, Inc.
+- Run `npm test` to generate the pages and check links and records. Run `npm run build` to generate just the production files in `dist`.
+- Run `npm ci` and `npm run dev` to build and preview at the project path. Rebuild after editing. Pushing to main triggers the existing Pages workflow.
+- Edit the shared HTML in `index.html`, page code in `site/build.mjs`, and styles and browser code in `site/assets`. Only the generated dist directory is published. The former Spark application and its deployment guides are retained as legacy material and are outside the production build.
+- The active sources under src are the profile JSON and the institution symbols. Keep publication IDs unique and assign each to one research topic. See [publication updates](GOOGLE_SCHOLAR_INTEGRATION.md).
+- The downloadable public CV contains selected career details and research. Regenerate with Python 3 and ReportLab using `python site/cv.py`. Check both pages before committing the file.
+- The contact page opens email links. There is no form backend or visitor location collection.

@@ -1,9 +1,9 @@
 {
   "personal": {
-    "name": "A Masrur Ahmed",
+    "name": "Dr Masrur Ahmed",
     "title": "PhD",
-    "tagline": "Data Scientist | Applied AI Researcher",
-    "bio": "A dedicated data scientist with experience in applied AI (deep and machine learning) techniques for air quality, bias correction, hydrology, water resources, and climate extremes. My professional experience in building robust Machine Learning solutions for business and my PhD research experience has helped me to gain in-depth knowledge of hydrology and water resources. I have an ever-evolving research profile with ten years of experience. I am keen to build a career in applied data science and artificial intelligence to understand data and make impactful data-driven decisions.",
+    "tagline": "Scientist, Climate & Atmospheric Science",
+    "bio": "I use machine learning to forecast air quality, model emissions and study water demand. My research combines atmospheric science, hydrology and satellite observations.",
     "contact": {
       "email": "masrur@outlook.com.au",
       "workEmail": "masrur.ahmed@environment.nsw.gov.au",
@@ -12,12 +12,7 @@
   },
   "research": {
     "orcid": "0000-0002-7941-3902",
-    "googleScholar": "https://bit.ly/3H9LeAl",
-    "metrics": {
-      "citations": 1048,
-      "hIndex": 16,
-      "i10Index": 25
-    },
+    "googleScholar": "https://scholar.google.com/citations?user=i7GuBkUAAAAJ&hl=en",
     "roles": [
       "Review/Guest Editor: Frontiers in Artificial Intelligence",
       "Journal of Land (Special Edition)"
@@ -48,13 +43,12 @@
   ],
   "experience": [
     {
-      "title": "Scientist Climate & Atmospheric Science",
+      "title": "Scientist, Climate & Atmospheric Science",
       "organization": "NSW Department of Climate Change, Energy, the Environment and Water",
       "location": "Lidcombe, New South Wales, Australia (Hybrid)",
       "period": "JAN/2024 – Present",
-      "duration": "1 yr 10 mos",
       "type": "Full-time",
-      "description": "Developing machine learning and deep learning models to gain deeper insights into climate and atmospheric conditions, focusing on emission modelling and air quality forecasting.",
+      "description": "I develop machine learning models for air quality forecasting and emissions modelling in New South Wales.",
       "highlights": [],
       "logo": "/src/assets/images/logos/nsw-dcceew.svg"
     },
@@ -63,9 +57,8 @@
       "organization": "University of Melbourne",
       "location": "Melbourne, Victoria, Australia",
       "period": "FEB/2022 – JAN/2024",
-      "duration": "2 yrs",
       "type": "Full-time",
-      "description": "Conducting cutting edge research in water demand forecasting under an ARC linkage project titled 'water availability and demand: better forecasts, better management', partnered by CSIRO, BOM, MDBA, ECMWF and UniMELB.",
+      "description": "I developed a method to estimate monthly irrigation demand from annual totals for the southern Murray–Darling Basin. This work was part of the ARC Linkage project on water availability and demand.",
       "highlights": [
         "Developed a monthly water demand model from annual demand",
         "Probabilistic deep learning model for water demand prediction",
@@ -81,11 +74,12 @@
       "organization": "University of Southern Queensland",
       "location": "Springfield Lakes, Queensland, Australia (On-site)",
       "period": "FEB/2019 – JAN/2022",
-      "duration": "3 yrs",
       "type": "Full-time",
-      "description": "Developing deep learning algorithms and preparing the appropriate datasets with potential feature optimization algorithms. The early warning (daily, weekly, and monthly ahead) forecasting of hydrological variables would give us an idea of future hydrological scenarios of MDB.",
+      "description": "I developed hybrid deep learning models to forecast water levels, rainfall and soil moisture in the Murray–Darling Basin.",
       "supervisor": "Prof Dr Ravinesh C Deo, USQ, AUS",
-      "skills": ["PyTorch"],
+      "skills": [
+        "PyTorch"
+      ],
       "highlights": [
         "Predicting hydrological variables (water level, rainfall, and soil moisture)",
         "Developed hybrid deep learning models (i.e., LSTM, GRU, CNN-LSTM)",
@@ -101,9 +95,8 @@
       "organization": "CS Energy",
       "location": "Brisbane, Queensland, Australia",
       "period": "FEB/2021 – MAY/2021",
-      "duration": "4 mos",
       "type": "Internship",
-      "description": "Bias Correction in GFS Outputs for Solar Power Generation: Correction of biases of GFS forecast weather data using hybrid deep learning approaches compared with shallow machine learning methods and conventional bias correction methods (MRNBC).",
+      "description": "I compared methods for correcting bias in cloud cover forecasts from the Global Forecast System at Queensland solar farms.",
       "supervisors": {
         "academic": "Prof Dr Ravinesh C Deo, USQ, AUS",
         "industry": "Yanshan YU, Sr Quantitative Risk Analyst, CS Energy"
@@ -119,40 +112,36 @@
       "organization": "Leading University",
       "location": "Sylhet, Bangladesh",
       "period": "NOV/2013 – FEB/2019",
-      "duration": "5 yrs 4 mos",
       "type": "Full-time",
-      "description": "Taught courses like research methods, hydrology, fluid mechanics, water resources engineering. I led different research projects. Also served as a Head (acting) of the Civil Engineering Department.",
+      "description": "I taught hydrology, fluid mechanics, water resources engineering and research methods. I also led research projects and served as acting head of Civil Engineering.",
       "highlights": [],
       "logo": "/src/assets/images/logos/leading-university.svg"
     },
     {
-      "title": "Advisor of Leading University Sports Club",
+      "title": "Adviser, Leading University Sports Club",
       "organization": "Leading University",
       "location": "Sylhet, Bangladesh",
       "period": "OCT/2014 – JUN/2018",
-      "duration": "3 yrs 9 mos",
       "type": "Full-time",
       "description": "Led and advised the university sports club, organizing tournaments and team building activities.",
       "highlights": [],
       "logo": "/src/assets/images/logos/leading-university.svg"
     },
     {
-      "title": "Head (Self Assessment Committee of Dept of Civil Engineering)",
+      "title": "Head, Civil Engineering Self-Assessment Committee",
       "organization": "Leading University",
       "location": "Sylhet, Bangladesh",
       "period": "APR/2017 – APR/2018",
-      "duration": "1 yr 1 mo",
       "type": "Contract",
       "description": "Led the self-assessment committee for departmental evaluation and quality assurance.",
       "highlights": [],
       "logo": "/src/assets/images/logos/leading-university.svg"
     },
     {
-      "title": "Head (Acting) of Department of Civil Engineering",
+      "title": "Acting Head, Department of Civil Engineering",
       "organization": "Leading University",
       "location": "Sylhet, Bangladesh",
       "period": "JAN/2015 – JAN/2018",
-      "duration": "3 yrs 1 mo",
       "type": "Full-time",
       "description": "Served as acting department head, overseeing academic programs, faculty coordination, and departmental administration.",
       "highlights": [],
@@ -163,7 +152,6 @@
       "organization": "Leading University",
       "location": "Sylhet, Bangladesh",
       "period": "JAN/2014 – JAN/2017",
-      "duration": "3 yrs 1 mo",
       "type": "Full-time",
       "description": "Maintained discipline and coordinated student affairs across the university.",
       "highlights": [],
@@ -174,7 +162,6 @@
       "organization": "Leading University",
       "location": "Sylhet, Bangladesh",
       "period": "NOV/2011 – NOV/2013",
-      "duration": "2 yrs 1 mo",
       "type": "Full-time",
       "description": "Taught undergraduate civil engineering courses and supervised student research projects.",
       "highlights": [],
@@ -185,7 +172,6 @@
       "organization": "Leading University",
       "location": "Sylhet, Bangladesh",
       "period": "NOV/2009 – NOV/2011",
-      "duration": "2 yrs 1 mo",
       "type": "Full-time",
       "description": "Taught undergraduate civil engineering courses and participated in departmental activities.",
       "highlights": [],
@@ -193,10 +179,32 @@
     }
   ],
   "skills": {
-    "programming": ["Python", "R", "Matlab", "MySQL"],
-    "frameworks": ["Tensorflow", "Pytorch", "Torch", "Keras", "Theano"],
-    "tools": ["Git", "AWS", "Pyspark", "MS Azure", "Power BI"],
-    "languages": ["English", "Bengali", "Hindi"]
+    "programming": [
+      "Python",
+      "R",
+      "MATLAB",
+      "SQL"
+    ],
+    "frameworks": [
+      "TensorFlow",
+      "PyTorch",
+      "Torch",
+      "Keras",
+      "Theano"
+    ],
+    "tools": [
+      "Git",
+      "AWS",
+      "PySpark",
+      "Microsoft Azure",
+      "Power BI",
+      "MySQL"
+    ],
+    "languages": [
+      "English",
+      "Bengali",
+      "Hindi"
+    ]
   },
   "researchAreas": [
     "Water Demand Forecasting",
@@ -235,7 +243,7 @@
     {
       "name": "MOOC Machine Learning in Weather & Climate",
       "organizer": "ECMWF–ESA",
-      "date": "09 JAN-30 Apr 2023"
+      "date": "9 January – 30 April 2023"
     },
     {
       "name": "Master SQL for Data Science",
@@ -247,7 +255,7 @@
     {
       "id": "air-quality",
       "title": "Air Quality Monitoring & Forecasting",
-      "description": "Advanced forecasting models for air quality index prediction using satellite-derived hydro-climatological variables and deep learning techniques.",
+      "description": "I use satellite observations and weather data to forecast the air quality index. My work also covers short-term pollution forecasts and the calibration of low-cost particulate matter sensors.",
       "highlight": true,
       "color": "sky",
       "overview": "Developing state-of-the-art deep learning models for air quality prediction and monitoring, with focus on real-time forecasting systems and sensor calibration using satellite data and atmospheric variables.",
@@ -263,7 +271,7 @@
     {
       "id": "deep-learning-hydrology",
       "title": "Deep Learning for Hydrological Predictions",
-      "description": "Hybrid deep learning architectures including LSTM, GRU, CNN-LSTM for environmental predictions with innovative decomposition methods.",
+      "description": "I combine climate indices, rainfall and other observations to forecast streamflow, soil moisture and flood risk. My doctoral research explored how well these models work across different forecast periods.",
       "highlight": true,
       "color": "purple",
       "overview": "Pioneering hybrid deep learning methods combining multiple architectures (LSTM, GRU, CNN) with feature decomposition techniques (EEMD, CEEMDAN) for accurate hydrological forecasting across various temporal scales.",
@@ -280,7 +288,7 @@
     {
       "id": "water-resources",
       "title": "Water Resources & Demand Forecasting",
-      "description": "Cutting-edge research in water demand modeling, irrigation forecasting, and water quality prediction using AI techniques.",
+      "description": "I study water demand and river health. In the southern Murray–Darling Basin, I worked on estimating monthly irrigation demand from annual totals. My earlier work looked at dissolved oxygen in the Surma River.",
       "highlight": true,
       "color": "emerald",
       "overview": "Developing advanced models for water demand disaggregation, crop coefficient determination, and water quality forecasting to support sustainable water management under climate change scenarios.",
@@ -298,7 +306,7 @@
     {
       "id": "climate-energy",
       "title": "Climate Science & Energy Forecasting",
-      "description": "Machine learning models for climate extremes, renewable energy forecasting, and bias correction in numerical weather predictions.",
+      "description": "I study how errors in weather forecasts affect solar energy estimates. Other projects cover electricity demand, electricity prices and the ultraviolet index.",
       "highlight": true,
       "color": "amber",
       "overview": "Applying advanced ML techniques for solar energy forecasting, cloud cover bias correction, energy consumption prediction, and ultraviolet index modeling with optimization algorithms.",
@@ -312,7 +320,7 @@
     {
       "id": "remote-sensing",
       "title": "Remote Sensing & Satellite Applications",
-      "description": "Utilizing satellite-derived variables and remote sensing data for agricultural, environmental, and climate predictions.",
+      "description": "I use satellite observations to predict crop yields and examine how growing conditions vary across regions.",
       "highlight": false,
       "color": "indigo",
       "overview": "Leveraging satellite data (MODIS, Sentinel) for crop yield prediction, soil moisture estimation, and vegetation monitoring using machine learning approaches.",
@@ -324,7 +332,7 @@
     {
       "id": "ocean-climate",
       "title": "Ocean & Sea Level Monitoring",
-      "description": "Sea level trend analysis and prediction in Pacific regions using advanced time series models.",
+      "description": "I have worked on estimating and forecasting long-term sea level trends across the South Pacific.",
       "highlight": false,
       "color": "cyan",
       "overview": "Analyzing and forecasting sea level changes using reanalysis datasets and hybrid deep learning models.",
@@ -335,7 +343,7 @@
     {
       "id": "materials-engineering",
       "title": "Materials Science Applications",
-      "description": "AI-driven prediction models for material properties with explainable AI techniques.",
+      "description": "I have investigated how the composition of cement composites affects their compressive strength using interpretable machine learning models.",
       "highlight": false,
       "color": "rose",
       "overview": "Applying hybrid intelligence models and SHAP algorithms for material property prediction and parametric analysis.",
@@ -346,7 +354,7 @@
     {
       "id": "education-analytics",
       "title": "Educational Data Analytics",
-      "description": "Predictive models for academic performance using machine learning regression techniques.",
+      "description": "I have worked on models that predict student performance in introductory engineering mathematics.",
       "highlight": false,
       "color": "violet",
       "overview": "Developing novel multivariate adaptive regression models for student performance prediction.",
@@ -356,8 +364,8 @@
     },
     {
       "id": "environmental-legacy",
-      "title": "Environmental Impact & Legacy Research",
-      "description": "Early research on environmental assessment, waste management, and pollution monitoring in Bangladesh.",
+      "title": "Environmental assessment and civil engineering",
+      "description": "My earlier work in Bangladesh examined air pollution, waste management, environmental impacts and civil engineering.",
       "highlight": false,
       "color": "slate",
       "overview": "Foundational work in environmental impact assessment, solid waste management, and pollution control for industrial and urban areas.",
@@ -382,12 +390,12 @@
     {
       "id": "advanced-aqi-2024",
       "title": "An advanced deep learning predictive model for air quality index forecasting with remote satellite-derived hydro-climatological variables",
-      "authors": "AAM Ahmed, SJJ Jui, E Sharma, MH Ahmed, N Raj, A Bose",
+      "authors": "Abul Abrar Masrur Ahmed, S. Janifer Jabin Jui, Ekta Sharma, Mohammad Hafez Ahmed, Nawin Raj, Aditi Bose",
       "year": 2024,
-      "journal": "Science of The Total Environment",
+      "journal": "Science of the Total Environment",
       "volume": "906",
       "pages": "167234",
-      "citations": 50
+      "doi": "10.1016/j.scitotenv.2023.167234"
     },
     {
       "id": "air-quality-instruments-2024",
@@ -396,158 +404,157 @@
       "year": 2024,
       "journal": "Air Quality and Climate Change",
       "volume": "58 (2)",
-      "pages": "35-44",
-      "citations": 1
+      "pages": "35-44"
     },
     {
       "id": "bayesian-purpleair-2024",
       "title": "A Bayesian-Optimized Surrogate Model Integrating Deep Learning Algorithms for Correcting PurpleAir Sensor Measurements",
-      "authors": "M Ahmed, J Kong, N Jiang, HN Duc, P Puppala, M Azzi, M Riley, AAM Ahmed",
+      "authors": "Masrur Ahmed, Jing Kong, Ningbo Jiang, Hiep Nguyen Duc, Praveen Puppala, Merched Azzi, Matthew Riley, Xavier Barthelemy",
       "year": 2024,
-      "journal": "Environmental Monitoring and Assessment",
-      "volume": "",
-      "pages": "",
-      "citations": 2
+      "journal": "Atmosphere",
+      "volume": "15(12)",
+      "pages": "1535",
+      "doi": "10.3390/atmos15121535"
     },
     {
       "id": "tsp-prediction-2025",
       "title": "Explainable deep learning hybrid modeling framework for total suspended particles concentrations prediction",
-      "authors": "S Ghimire, RC Deo, N Jiang, AAM Ahmed, SS Prasad, D Casillas-Perez, S Salcedo-Sanz",
+      "authors": "Sujan Ghimire, Ravinesh C. Deo, Ningbo Jiang, A.A. Masrur Ahmed, Salvin S. Prasad, David Casillas-Pérez, Sancho Salcedo-Sanz, Zaher Mundher Yaseen",
       "year": 2025,
       "journal": "Atmospheric Environment",
       "volume": "347",
       "pages": "121079",
-      "citations": 2
+      "doi": "10.1016/j.atmosenv.2025.121079"
     },
     {
       "id": "dempster-shafer-2025",
       "title": "Dependable Dempster-Shafer Inference Framework for Urban Air Quality Monitoring",
-      "authors": "TH Le, HAD Nguyen, QP Ha, M Ahmed, X Barthelemy, N Jiang, H Duc, M Riley, M Azzi, AAM Ahmed",
+      "authors": "Trung H. Le, Huynh A. D. Nguyen, Quang P. Ha, Masrur Ahmed, Xavier Barthelemy, Ningbo Jiang, Hiep Duc, Merched Azzi, Matthew Riley",
       "year": 2025,
       "journal": "IEEE Sensors Journal",
-      "volume": "",
-      "pages": "",
-      "citations": 0
+      "volume": "25(14)",
+      "pages": "27662-27672",
+      "doi": "10.1109/jsen.2025.3577122"
     },
     {
       "id": "ensemble-air-nowcast-2025",
       "title": "Dempster-Shafer ensemble learning framework for air pollution nowcasting",
-      "authors": "TH Le, M Ahmed, J Kong, X Barthelemy, H Duc, N Jiang, M Azzi, M Riley, AAM Ahmed",
+      "authors": "Trung H. Le, Huynh A.D. Nguyen, Quang P. Ha, Minh Q. Tran, Masrur Ahmed, Jing Kong, Xavier Barthelemy, Hiep Duc, Ningbo Jiang, Merched Azzi, Matthew Riley",
       "year": 2025,
       "journal": "E3S Web of Conferences",
       "volume": "626",
       "pages": "01003",
-      "citations": 0
+      "doi": "10.1051/e3sconf/202562601003"
     },
     {
       "id": "streamflow-boruta-2021",
       "title": "Deep learning hybrid model with Boruta-Random forest optimiser algorithm for streamflow forecasting with climate mode indices, rainfall, and periodicity",
-      "authors": "AAM Ahmed, RC Deo, Q Feng, A Ghahramani, N Raj, Z Yin, L Yang",
+      "authors": "A.A. Masrur Ahmed, Ravinesh C. Deo, Qi Feng, Afshin Ghahramani, Nawin Raj, Zhenliang Yin, Linshan Yang",
       "year": 2021,
       "journal": "Journal of Hydrology",
       "volume": "599",
       "pages": "126350",
-      "citations": 155
+      "doi": "10.1016/j.jhydrol.2021.126350"
     },
     {
       "id": "soil-moisture-lstm-2021",
       "title": "LSTM integrated with Boruta-random forest optimiser for soil moisture estimation under RCP4.5 and RCP8.5 global warming scenarios",
-      "authors": "AAM Ahmed, RC Deo, A Ghahramani, N Raj, Q Feng, Z Yin, L Yang",
+      "authors": "A. A. Masrur Ahmed, Ravinesh C. Deo, Afshin Ghahramani, Nawin Raj, Qi Feng, Zhenliang Yin, Linshan Yang",
       "year": 2021,
       "journal": "Stochastic Environmental Research and Risk Assessment",
-      "volume": "35",
+      "volume": "35(9)",
       "pages": "1851-1881",
-      "citations": 86
+      "doi": "10.1007/s00477-021-01969-3"
     },
     {
       "id": "soil-moisture-cnn-gru-2021",
-      "title": "Deep learning forecasts of soil moisture: convolutional neural network and gated recurrent unit models coupled with satellite-derived MODIS, observations and synoptic-scale climate indices",
-      "authors": "AAM Ahmed, RC Deo, N Raj, A Ghahramani, Q Feng, Z Yin, L Yang",
+      "title": "Deep Learning Forecasts of Soil Moisture: Convolutional Neural Network and Gated Recurrent Unit Models Coupled with Satellite-Derived MODIS, Observations and Synoptic-Scale Climate Index Data",
+      "authors": "A. A. Masrur Ahmed, Ravinesh C Deo, Nawin Raj, Afshin Ghahramani, Qi Feng, Zhenliang Yin, Linshan Yang",
       "year": 2021,
       "journal": "Remote Sensing",
-      "volume": "13 (4)",
+      "volume": "13(4)",
       "pages": "554",
-      "citations": 86
+      "doi": "10.3390/rs13040554"
     },
     {
       "id": "water-level-decomp-2022",
       "title": "New double decomposition deep learning methods for river water level forecasting",
-      "authors": "AAM Ahmed, RC Deo, A Ghahramani, Q Feng, N Raj, Z Yin, L Yang",
+      "authors": "A.A. Masrur Ahmed, Ravinesh C. Deo, Afshin Ghahramani, Qi Feng, Nawin Raj, Zhenliang Yin, Linshan Yang",
       "year": 2022,
-      "journal": "Science of The Total Environment",
+      "journal": "Science of the Total Environment",
       "volume": "831",
       "pages": "154722",
-      "citations": 71
+      "doi": "10.1016/j.scitotenv.2022.154722"
     },
     {
       "id": "evapotranspiration-2022",
       "title": "Hybrid deep learning method for a week-ahead evapotranspiration forecasting",
-      "authors": "AAM Ahmed, RC Deo, Q Feng, A Ghahramani, N Raj, Z Yin, L Yang",
+      "authors": "A. A. Masrur Ahmed, Ravinesh C. Deo, Qi Feng, Afshin Ghahramani, Nawin Raj, Zhenliang Yin, Linshan Yang",
       "year": 2022,
       "journal": "Stochastic Environmental Research and Risk Assessment",
-      "volume": "36 (3)",
+      "volume": "36(3)",
       "pages": "831-849",
-      "citations": 60
+      "doi": "10.1007/s00477-021-02078-x"
     },
     {
       "id": "flood-index-2024",
       "title": "Real-time prediction of the week-ahead flood index using hybrid deep learning algorithms with synoptic climate mode indices",
-      "authors": "AAM Ahmed, S Akther, T Nguyen-Huy, N Raj, SJJ Jui, SZ Farzana",
+      "authors": "A.A. Masrur Ahmed, Shahida Akther, Thong Nguyen-Huy, Nawin Raj, S. Janifer Jabin Jui, S.Z. Farzana",
       "year": 2024,
       "journal": "Journal of Hydro-environment Research",
       "volume": "57",
       "pages": "12-26",
-      "citations": 7
+      "doi": "10.1016/j.jher.2024.09.001"
     },
     {
       "id": "wave-height-2024",
       "title": "Hybrid deep learning model for wave height prediction in Australia's wave energy region",
-      "authors": "AAM Ahmed, SJJ Jui, MS Al-Musaylh, N Raj, R Saha, RC Deo, SK Saha",
+      "authors": "Abul Abrar Masrur Ahmed, S.Janifer Jabin Jui, Mohanad S. AL-Musaylh, Nawin Raj, Reepa Saha, Ravinesh C. Deo, Sanjoy Kumar Saha",
       "year": 2024,
       "journal": "Applied Soft Computing",
       "volume": "150",
       "pages": "111003",
-      "citations": 41
+      "doi": "10.1016/j.asoc.2023.111003"
     },
     {
       "id": "water-demand-2024",
       "title": "Monthly disaggregation of annual irrigation water demand in the southern Murray Darling Basin",
-      "authors": "AAM Ahmed, QJ Wang, AW Western, TDJ Graham, W Wu",
+      "authors": "A.A. Masrur Ahmed, Quan J. Wang, Andrew W. Western, Tristan D.J. Graham, Wenyan Wu",
       "year": 2024,
       "journal": "Agricultural Water Management",
       "volume": "302",
       "pages": "108961",
-      "citations": 5
+      "doi": "10.1016/j.agwat.2024.108961"
     },
     {
       "id": "do-forecast-2023",
       "title": "The development of dissolved oxygen forecast model using hybrid machine learning algorithm with hydro-meteorological variables",
-      "authors": "AAM Ahmed, SJJ Jui, MAI Chowdhury, O Ahmed, A Sutradha",
+      "authors": "Abul Abrar Masrur Ahmed, S. Janifer Jabin Jui, Mohammad Aktarul Islam Chowdhury, Oli Ahmed, Ambica Sutradha",
       "year": 2023,
       "journal": "Environmental Science and Pollution Research",
-      "volume": "30 (3)",
+      "volume": "30(3)",
       "pages": "7851-7873",
-      "citations": 34
+      "doi": "10.1007/s11356-022-22601-z"
     },
     {
       "id": "do-anfis-2017",
       "title": "Application of adaptive neuro-fuzzy inference system (ANFIS) to estimate the biochemical oxygen demand (BOD) of Surma River",
-      "authors": "AAM Ahmed, SMA Shah",
+      "authors": "A.A. Masrur Ahmed, Syed Mustakim Ali Shah",
       "year": 2017,
-      "journal": "Journal of King Saud University-Engineering Sciences",
-      "volume": "29 (3)",
+      "journal": "Journal of King Saud University - Engineering Sciences",
+      "volume": "29(3)",
       "pages": "237-243",
-      "citations": 199
+      "doi": "10.1016/j.jksues.2015.02.001"
     },
     {
       "id": "do-ann-2017",
       "title": "Prediction of dissolved oxygen in Surma River by biochemical oxygen demand and chemical oxygen demand using the artificial neural networks (ANNs)",
-      "authors": "AAM Ahmed",
+      "authors": "A.A. Masrur Ahmed",
       "year": 2017,
       "journal": "Journal of King Saud University - Engineering Sciences",
       "volume": "29(2)",
       "pages": "151-158",
-      "citations": 166
+      "doi": "10.1016/j.jksues.2014.05.001"
     },
     {
       "id": "do-ann-application-2013",
@@ -556,8 +563,7 @@
       "year": 2013,
       "journal": "Journal of Applied Technology in Environmental Sanitation",
       "volume": "3 (3)",
-      "pages": "",
-      "citations": 6
+      "pages": ""
     },
     {
       "id": "water-quality-ccme-2013",
@@ -567,7 +573,7 @@
       "journal": "Journal of Civil Engineering and Construction Technology",
       "volume": "4 (3)",
       "pages": "81-89",
-      "citations": 57
+      "url": "https://academicjournals.org/journal/JCECT/article-authors/D43E2A74012"
     },
     {
       "id": "surma-deterioration-2010",
@@ -576,8 +582,7 @@
       "year": 2010,
       "journal": "International Conference on Environmental Aspects of Bangladesh (ICEAB10)",
       "volume": "",
-      "pages": "",
-      "citations": 14
+      "pages": ""
     },
     {
       "id": "surma-factor-2010",
@@ -586,98 +591,97 @@
       "year": 2010,
       "journal": "International Conference on Environmental Aspects of Bangladesh",
       "volume": "10",
-      "pages": "186-188",
-      "citations": 12
+      "pages": "186-188"
     },
     {
       "id": "energy-consumption-2023",
       "title": "Global control of electrical supply: A variational mode decomposition-aided deep learning model for energy consumption prediction",
-      "authors": "AAM Ahmed, N Bailek, L Abualigah, K Bouchouicha, A Kuriqi, A Sharifi",
+      "authors": "Abul Abrar Masrur Ahmed, Nadjem Bailek, Laith Abualigah, Kada Bouchouicha, Alban Kuriqi, Alireza Sharifi, Pooya Sareh, Abdullah Mohammad Ghazi Al khatib, Pradeep Mishra, Ilhami Colak, El-Sayed M. El-kenawy",
       "year": 2023,
       "journal": "Energy Reports",
       "volume": "10",
       "pages": "2152-2165",
-      "citations": 19
+      "doi": "10.1016/j.egyr.2023.08.076"
     },
     {
       "id": "solar-bias-correction-2023",
       "title": "Cloud cover bias correction in numerical weather models for solar energy monitoring and forecasting systems with kernel ridge regression",
-      "authors": "RC Deo, AAM Ahmed, D Casillas-Pérez, SA Pourmousavi, G Segal, Y Yu",
+      "authors": "Ravinesh C. Deo, A.A. Masrur Ahmed, David Casillas-Pérez, S. Ali Pourmousavi, Gary Segal, Yanshan Yu, Sancho Salcedo-Sanz",
       "year": 2023,
       "journal": "Renewable Energy",
       "volume": "203",
       "pages": "113-130",
-      "citations": 23
+      "doi": "10.1016/j.renene.2022.12.048"
     },
     {
       "id": "electricity-price-2025",
       "title": "Novel deep hybrid model for electricity price prediction based on dual decomposition",
-      "authors": "S Ghimire, T Nguyen-Huy, RC Deo, D Casillas-Pérez, AAM Ahmed, S Salcedo-Sanz",
+      "authors": "Sujan Ghimire, Thong Nguyen-Huy, Ravinesh C. Deo, David Casillas-Pérez, A.A. Masrur Ahmed, Sancho Salcedo-Sanz",
       "year": 2025,
       "journal": "Applied Energy",
       "volume": "395",
       "pages": "126197",
-      "citations": 3
+      "doi": "10.1016/j.apenergy.2025.126197"
     },
     {
       "id": "uv-index-2022",
       "title": "Optimization algorithms as training approach with hybrid deep learning methods to develop an ultraviolet index forecasting model",
-      "authors": "AAM Ahmed, MH Ahmed, SK Saha, O Ahmed, A Sutradhar",
+      "authors": "A. A. Masrur Ahmed, Mohammad Hafez Ahmed, Sanjoy Kanti Saha, Oli Ahmed, Ambica Sutradhar",
       "year": 2022,
       "journal": "Stochastic Environmental Research and Risk Assessment",
-      "volume": "36 (10)",
+      "volume": "36(10)",
       "pages": "3011-3039",
-      "citations": 26
+      "doi": "10.1007/s00477-022-02177-3"
     },
     {
       "id": "wheat-yield-2022",
-      "title": "Kernel ridge regression hybrid method for wheat yield prediction with satellite-derived predictors",
-      "authors": "AAM Ahmed, E Sharma, SJJ Jui, RC Deo, T Nguyen-Huy, M Ali",
+      "title": "Kernel Ridge Regression Hybrid Method for Wheat Yield Prediction with Satellite-Derived Predictors",
+      "authors": "A. A. Masrur Ahmed, Ekta Sharma, S. Janifer Jabin Jui, Ravinesh C. Deo, Thong Nguyen-Huy, Mumtaz Ali",
       "year": 2022,
       "journal": "Remote Sensing",
-      "volume": "14 (5)",
+      "volume": "14(5)",
       "pages": "1136",
-      "citations": 44
+      "doi": "10.3390/rs14051136"
     },
     {
       "id": "tea-yield-2022",
-      "title": "Spatiotemporal hybrid random forest model for tea yield prediction using satellite-derived variables",
-      "authors": "SJJ Jui, AAM Ahmed, A Bose, N Raj, E Sharma, J Soar, MWI Chowdhury",
+      "title": "Spatiotemporal Hybrid Random Forest Model for Tea Yield Prediction Using Satellite-Derived Variables",
+      "authors": "S Janifer Jabin Jui, A. A. Masrur Ahmed, Aditi Bose, Nawin Raj, Ekta Sharma, Jeffrey Soar, Md Wasique Islam Chowdhury",
       "year": 2022,
       "journal": "Remote Sensing",
-      "volume": "14 (3)",
+      "volume": "14(3)",
       "pages": "805",
-      "citations": 38
+      "doi": "10.3390/rs14030805"
     },
     {
       "id": "sea-level-2022",
-      "title": "Assessment and prediction of sea level trend in the South Pacific Region",
-      "authors": "N Raj, Z Gharineiat, AAM Ahmed, Y Stepanyants",
+      "title": "Assessment and Prediction of Sea Level Trend in the South Pacific Region",
+      "authors": "Nawin Raj, Zahra Gharineiat, Abul Abrar Masrur Ahmed, Yury Stepanyants",
       "year": 2022,
       "journal": "Remote Sensing",
-      "volume": "14 (4)",
+      "volume": "14(4)",
       "pages": "986",
-      "citations": 30
+      "doi": "10.3390/rs14040986"
     },
     {
       "id": "mpc-composites-2023",
       "title": "Hybrid intelligence models for compressive strength prediction of MPC composites and parametric analysis with SHAP algorithm",
-      "authors": "MA Haque, B Chen, A Kashem, T Qureshi, AAM Ahmed",
+      "authors": "M. Aminul Haque, Bing Chen, Abul Kashem, Tanvir Qureshi, Abul Abrar Masrur Ahmed",
       "year": 2023,
       "journal": "Materials Today Communications",
       "volume": "35",
       "pages": "105547",
-      "citations": 69
+      "doi": "10.1016/j.mtcomm.2023.105547"
     },
     {
       "id": "student-mars-2022",
-      "title": "Introductory engineering mathematics students' weighted score predictions utilising a novel multivariate adaptive regression spline model",
-      "authors": "AAM Ahmed, RC Deo, S Ghimire, NJ Downs, A Devi, PD Barua",
+      "title": "Introductory Engineering Mathematics Students’ Weighted Score Predictions Utilising a Novel Multivariate Adaptive Regression Spline Model",
+      "authors": "Abul Abrar Masrur Ahmed, Ravinesh C. Deo, Sujan Ghimire, Nathan J. Downs, Aruna Devi, Prabal D. Barua, Zaher M. Yaseen",
       "year": 2022,
       "journal": "Sustainability",
-      "volume": "14 (17)",
+      "volume": "14(17)",
       "pages": "11070",
-      "citations": 8
+      "doi": "10.3390/su141711070"
     },
     {
       "id": "arsenic-impact-2011",
@@ -687,7 +691,7 @@
       "journal": "J. Toxicol. Environ. Health Sci",
       "volume": "3 (10)",
       "pages": "298-307",
-      "citations": 30
+      "url": "https://academicjournals.org/journal/JTEHS/article-abstract/6BA27C93491"
     },
     {
       "id": "thermal-power-2011",
@@ -697,7 +701,7 @@
       "journal": "J Soil Sci Environ Manag",
       "volume": "2 (5)",
       "pages": "126-131",
-      "citations": 28
+      "url": "https://academicjournals.org/journal/JSSEM/article-abstract/3447B251842"
     },
     {
       "id": "ewaste-2013",
@@ -706,8 +710,7 @@
       "year": 2013,
       "journal": "Journal of Applied Technology in Environmental Sanitation",
       "volume": "3 (1)",
-      "pages": "",
-      "citations": 6
+      "pages": ""
     },
     {
       "id": "nox-dhaka-2012",
@@ -715,9 +718,9 @@
       "authors": "AAM Ahmed, JB Alam",
       "year": 2012,
       "journal": "American Journal of Environmental Engineering",
-      "volume": "2 (2)",
+      "volume": "2(2)",
       "pages": "39-44",
-      "citations": 0
+      "doi": "10.5923/j.ajee.20120202.07"
     },
     {
       "id": "oil-gas-eia-2010",
@@ -727,7 +730,7 @@
       "journal": "J. Soil Sci. Environ. Manage",
       "volume": "1 (5)",
       "pages": "86-91",
-      "citations": 12
+      "url": "https://academicjournals.org/journal/JSSEM/article-abstract/BF0BB299701"
     },
     {
       "id": "solid-waste-2010",
@@ -736,8 +739,7 @@
       "year": 2010,
       "journal": "Proceedings of International Conference on Environmental Aspects of Bangladesh",
       "volume": "",
-      "pages": "",
-      "citations": 9
+      "pages": ""
     },
     {
       "id": "stone-dust-2010",
@@ -747,7 +749,7 @@
       "journal": "Proceedings of the International Conference on Environmental Aspects of Bangladesh",
       "volume": "",
       "pages": "",
-      "citations": 15
+      "url": "https://www.researchgate.net/publication/271504565_Minimizing_the_stone_dust_through_a_sustainable_way_a_case_study_of_stone_crushing_industry_of_Sylhet"
     },
     {
       "id": "stone-powder-2009",
@@ -756,8 +758,7 @@
       "year": 2009,
       "journal": "B. Sc. Eng. Thesis, Civil and Environmental Engineering Department",
       "volume": "",
-      "pages": "",
-      "citations": 5
+      "pages": ""
     },
     {
       "id": "pavement-evaluation-2010",
@@ -767,7 +768,7 @@
       "journal": "J. Environ. Res. Dev",
       "volume": "5 (1)",
       "pages": "1-11",
-      "citations": 1
+      "url": "https://scispace.com/papers/evaluation-of-existing-pavement-of-sylhet-sunamjong-road-by-3u0txrjn24"
     },
     {
       "id": "highway-rating-2011",
@@ -777,27 +778,27 @@
       "journal": "Journal of Civil Engineering and Construction Technology",
       "volume": "2 (1)",
       "pages": "1-5",
-      "citations": 1
+      "doi": "10.5897/JCECT.9000004"
     },
     {
       "id": "drift-analysis-2012",
       "title": "Drift analysis due to earthquake load on tall structures",
       "authors": "A Rahman, AAM Ahmed, MR Mamun",
       "year": 2012,
-      "journal": "Journal of civil engineering and Construction Technology",
-      "volume": "4 (5)",
+      "journal": "Journal of Civil Engineering and Construction Technology",
+      "volume": "3(5)",
       "pages": "154-158",
-      "citations": 18
+      "doi": "10.5897/jcect11.055"
     },
     {
       "id": "peak-flow-ann-2017",
       "title": "Application of artificial neural networks to predict peak flow of Surma River in Sylhet Zone of Bangladesh",
-      "authors": "AAM Ahmed, SMA Shah",
+      "authors": "A.A. Masrur Ahmed, Syed Mustakim Ali Shah",
       "year": 2017,
       "journal": "International Journal of Water",
-      "volume": "11 (4)",
-      "pages": "363-375",
-      "citations": 16
+      "volume": "11(4)",
+      "pages": "363",
+      "doi": "10.1504/ijw.2017.088046"
     },
     {
       "id": "sanitation-slums-2010",
@@ -806,8 +807,7 @@
       "year": 2010,
       "journal": "Proceeding of Regional Conference on Appropriate Water front Supply and Sanitation",
       "volume": "",
-      "pages": "",
-      "citations": 4
+      "pages": ""
     }
   ]
 }
