@@ -6,15 +6,14 @@
   },
   "research": {
     "scholar": {
+      "citations": 1862,
+      "hIndex": 21,
+      "i10Index": 32,
       "authorId": "i7GuBkUAAAAJ",
-      "source": "Academic CV",
-      "date": "2026-08",
-      "citations": 1809,
-      "hIndex": 20,
-      "i10Index": 30
+      "date": "2026-12-25",
+      "source": "Google Scholar"
     }
   },
-  "paperMetrics": {},
   "researchAreas": [
     "Water Demand Forecasting",
     "Future projections under global warming scenarios (RCP4.5 & RCP 8.5)",
@@ -29,5 +28,187 @@
     "Probabilistic and Bayesian Deep Learning model for weather and climate",
     "GAN, Graph NN and Physics based ML",
     "Building and delivering live cloud-based ML-based system following industry practice"
-  ]
+  ],
+  "paperMetrics": {
+    "students-at-risk-2026": {
+      "scholarId": "i7GuBkUAAAAJ:w7CBUyPWg-0C"
+    },
+    "advanced-aqi-2024": {
+      "scholarId": "i7GuBkUAAAAJ:nU66GSXDKhoC",
+      "scholarCitations": 85
+    },
+    "air-quality-instruments-2024": {
+      "scholarId": "i7GuBkUAAAAJ:e3CVSTJ63dQC",
+      "scholarCitations": 2
+    },
+    "bayesian-purpleair-2024": {
+      "scholarId": "i7GuBkUAAAAJ:2Q0AJrNhS-QC",
+      "scholarCitations": 7
+    },
+    "tsp-prediction-2025": {
+      "scholarId": "i7GuBkUAAAAJ:za7pDTvVV8kC",
+      "scholarCitations": 10
+    },
+    "dempster-shafer-2025": {
+      "scholarId": "i7GuBkUAAAAJ:x2hKVfJWtf0C",
+      "scholarCitations": 5
+    },
+    "ensemble-air-nowcast-2025": {
+      "scholarId": "i7GuBkUAAAAJ:8gBurD7jEYQC"
+    },
+    "streamflow-boruta-2021": {
+      "scholarId": "i7GuBkUAAAAJ:Nnq8S6OXqDYC",
+      "scholarCitations": 186
+    },
+    "soil-moisture-lstm-2021": {
+      "scholarId": "i7GuBkUAAAAJ:adHtZc2wMuEC",
+      "scholarCitations": 86
+    },
+    "water-level-decomp-2022": {
+      "scholarId": "i7GuBkUAAAAJ:HqhvjgTjE9cC",
+      "scholarCitations": 91
+    },
+    "evapotranspiration-2022": {
+      "scholarId": "i7GuBkUAAAAJ:WMtz-WDmgKQC",
+      "scholarCitations": 76
+    },
+    "flood-index-2024": {
+      "scholarId": "i7GuBkUAAAAJ:cdwqcPQS8ssC",
+      "scholarCitations": 13
+    },
+    "wave-height-2024": {
+      "scholarId": "i7GuBkUAAAAJ:cF7EPgIk0B4C",
+      "scholarCitations": 74
+    },
+    "water-demand-2024": {
+      "scholarId": "i7GuBkUAAAAJ:rpSJNIKeXWsC",
+      "scholarCitations": 14
+    },
+    "do-forecast-2023": {
+      "scholarId": "i7GuBkUAAAAJ:B2rIPIGFPLEC",
+      "scholarCitations": 50
+    },
+    "do-anfis-2017": {
+      "scholarId": "i7GuBkUAAAAJ:t6usbXjVLHcC",
+      "scholarCitations": 210
+    },
+    "do-ann-2017": {
+      "scholarId": "i7GuBkUAAAAJ:geHnlv5EZngC",
+      "scholarCitations": 186
+    },
+    "do-ann-application-2013": {
+      "scholarId": "i7GuBkUAAAAJ:pUxgyZctzPYC",
+      "scholarCitations": 6
+    },
+    "water-quality-ccme-2013": {
+      "scholarId": "i7GuBkUAAAAJ:NtGNdKbuCngC",
+      "scholarCitations": 56
+    },
+    "surma-deterioration-2010": {
+      "scholarId": "i7GuBkUAAAAJ:NU-BerS4NX4C",
+      "scholarCitations": 15
+    },
+    "surma-factor-2010": {
+      "scholarId": "i7GuBkUAAAAJ:q1zXlPLtbUIC",
+      "scholarCitations": 12
+    },
+    "energy-consumption-2023": {
+      "scholarId": "i7GuBkUAAAAJ:5VjbC5aozO0C",
+      "scholarCitations": 28
+    },
+    "solar-bias-correction-2023": {
+      "scholarId": "i7GuBkUAAAAJ:Cvh0bltMcLgC",
+      "scholarCitations": 35
+    },
+    "electricity-price-2025": {
+      "scholarId": "i7GuBkUAAAAJ:TeJ9juy8vcMC",
+      "scholarCitations": 22
+    },
+    "uv-index-2022": {
+      "scholarId": "i7GuBkUAAAAJ:ujxm2eEBZHIC",
+      "scholarCitations": 31
+    },
+    "wheat-yield-2022": {
+      "scholarId": "i7GuBkUAAAAJ:IT1MJ6E3JesC",
+      "scholarCitations": 63
+    },
+    "tea-yield-2022": {
+      "scholarId": "i7GuBkUAAAAJ:zdX0sdgBH_kC",
+      "scholarCitations": 51
+    },
+    "sea-level-2022": {
+      "scholarId": "i7GuBkUAAAAJ:CCeGMaHljPEC",
+      "scholarCitations": 40
+    },
+    "mpc-composites-2023": {
+      "scholarId": "i7GuBkUAAAAJ:eAUscmXIlQ8C",
+      "scholarCitations": 94
+    },
+    "student-mars-2022": {
+      "scholarId": "i7GuBkUAAAAJ:wkm4DBaukwsC",
+      "scholarCitations": 13
+    },
+    "arsenic-impact-2011": {
+      "scholarId": "i7GuBkUAAAAJ:VnuxuLaQPLMC",
+      "scholarCitations": 31
+    },
+    "thermal-power-2011": {
+      "scholarId": "i7GuBkUAAAAJ:eQOLeE2rZwMC",
+      "scholarCitations": 29
+    },
+    "ewaste-2013": {
+      "scholarId": "i7GuBkUAAAAJ:tOudhMTPpwUC",
+      "scholarCitations": 7
+    },
+    "nox-dhaka-2012": {
+      "scholarId": "i7GuBkUAAAAJ:MNNNGtAgD4EC"
+    },
+    "oil-gas-eia-2010": {
+      "scholarId": "i7GuBkUAAAAJ:Tyk-4Ss8FVUC",
+      "scholarCitations": 13
+    },
+    "solid-waste-2010": {
+      "scholarId": "i7GuBkUAAAAJ:_9Xh93LWpsYC",
+      "scholarCitations": 9
+    },
+    "stone-dust-2010": {
+      "scholarId": "i7GuBkUAAAAJ:8RAEygVn5_EC",
+      "scholarCitations": 13
+    },
+    "stone-powder-2009": {
+      "scholarId": "i7GuBkUAAAAJ:Gb6Hms-Uo9kC",
+      "scholarCitations": 4
+    },
+    "pavement-evaluation-2010": {
+      "scholarId": "i7GuBkUAAAAJ:3BvdIg-l-ZAC",
+      "scholarCitations": 1
+    },
+    "highway-rating-2011": {
+      "scholarId": "i7GuBkUAAAAJ:5ugPr518TE4C",
+      "scholarCitations": 1
+    },
+    "drift-analysis-2012": {
+      "scholarId": "i7GuBkUAAAAJ:d1gkVwhDpl0C",
+      "scholarCitations": 19
+    },
+    "peak-flow-ann-2017": {
+      "scholarId": "i7GuBkUAAAAJ:kO05sadLmrgC",
+      "scholarCitations": 17
+    },
+    "sanitation-slums-2010": {
+      "scholarId": "i7GuBkUAAAAJ:WF5omc3nYNoC",
+      "scholarCitations": 4
+    },
+    "doctoral-thesis-2022": {
+      "scholarId": "i7GuBkUAAAAJ:IHkkN1K1AlAC",
+      "scholarCitations": 6
+    },
+    "ghdfloodnet-2026": {
+      "scholarId": "i7GuBkUAAAAJ:1paMEeroeoQC",
+      "scholarCitations": 1
+    },
+    "irrigation-modsim-2023": {
+      "scholarId": "i7GuBkUAAAAJ:GtqhT-R7ZnwC"
+    }
+  }
 }
