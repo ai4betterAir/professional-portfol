@@ -1,3 +1,4 @@
+import { symbol } from './symbols.mjs'
 import { homeIcon, renderHomepage } from './homepage.mjs'
 import profile from '../src/data/portfolio.js'
 import { reference, kinds } from './references.mjs'
@@ -100,16 +101,22 @@ function landscape(name) {
   assert(existsSync('dist/assets/'+image+'.webp'), 'Missing landscape for '+name)
   const figure = `<figure><img src="assets/${image}.webp" width="${width}" height="${height}" alt="${alt}" loading="lazy"><figcaption>${label}</figcaption></figure>`
   if (name !== 'Contact') return `<div class="panorama scenery">${figure}</div>`
-  return `<section class="panorama ${image}">
-    <div class="banner-copy">
-      <span class="banner-label">${name}</span>
-      <h2>Curriculum vitae</h2><a class="action" href="${cv}" download>Download CV ↓</a>
-    </div>
+  return `<section class="panorama cv">
+    <div><h2>Curriculum vitae</h2><a class="primary" href="${cv}" download>Download CV${symbol('down')}</a></div>
     ${figure}
   </section>`
 }
-function introduction(name, copy) {
-  return `<div class="page-intro"><h1>${name}</h1><div>${copy}</div></div>`
+
+const right = symbol('right')
+const externalArrow = symbol('external')
+const chevron = symbol('chev',24,'i chevron')
+const line = (href,label,mark=right) => `<a class="line" href="${esc(href)}">${esc(label)}${mark}</a>`
+
+function introduction(name, label, mark, copy, actions='') {
+  return `<section class="profile">
+    <div><div class="place">${symbol(mark)}${esc(label)}</div><h1>${name}</h1></div>
+    <div class="intro"><p>${esc(copy)}</p>${actions ? `<div class="actions">${actions}</div>` : ''}</div>
+  </section>`
 }
 
 const records = publications.map(p=>reference(p,topics.find(t=>t.papers.includes(p.id)),base))
@@ -123,22 +130,25 @@ function page(name, description, main, record) {
   const schema = JSON.stringify(record?.schema || {'@context':'https://schema.org','@type':name==='Home'?'ProfilePage':'WebPage',
     url:base+path, name:title, mainEntity:person}).replaceAll('<','\\u003c')
   const isHome = name === 'Home'
-  const pageAssets = isHome
-    ? '<link rel="stylesheet" href="assets/home.css">'
-    : '<link rel="stylesheet" href="assets/portfolio.css">\n  <link rel="stylesheet" href="assets/inside.css">\n  <script defer src="assets/inside.js"></script>' +
-      (record ? '' : '\n  <link rel="stylesheet" href="assets/palette.css">')
-  const brandMark = isHome ? homeIcon('wave',46,'wave') : '<svg aria-hidden="true" width="42" height="26" viewBox="0 0 42 26" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 10C17 -2 25 15 41 2M1 17C17 5 25 22 41 9M1 24C17 12 25 29 41 16"/></svg>'
+  const mainStyles = '<link rel="stylesheet" href="assets/home.css">'
+  const pageAssets = record
+    ? '<link rel="stylesheet" href="assets/portfolio.css">\n  <link rel="stylesheet" href="assets/inside.css">\n  <script defer src="assets/inside.js"></script>'
+    : mainStyles + (isHome ? '' : '\n  <link rel="stylesheet" href="assets/sections.css">') +
+      (name==='Publications' ? '\n  <script defer src="assets/inside.js"></script>' : '')
+  const script = isHome ? 'highlights.js' : ['Research','Experience'].includes(name) ? 'sections.js' : 'portfolio.js'
+  const brandMark = !record ? homeIcon('wave',46,'wave') : '<svg aria-hidden="true" width="42" height="26" viewBox="0 0 42 26" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 10C17 -2 25 15 41 2M1 17C17 5 25 22 41 9M1 24C17 12 25 29 41 16"/></svg>'
   const verification = name === 'Home'
     ? '<meta name="google-site-verification" content="sv2a_AQmCwENktJny9F7PpCJfnTPSG864wvG4T2jWpo" />\n  '
     : ''
   const metadata=record ? Object.entries(record.meta).flatMap(([key,values])=>[values].flat().filter(Boolean)
     .map(v=>`<meta name="citation_${key}" content="${esc(v)}">`)).join('\n  ')+'\n  ' : verification
   const fields = {
-    brandMark, topArrow:isHome ? homeIcon('up') : '↑', script:isHome ? 'highlights.js' : 'portfolio.js',
+    brandMark, topArrow:!record ? homeIcon('up') : '↑', script,
     name:esc(personal.name),footerLocation:esc(contact.footerLocation),pageAssets,cover:name.toLowerCase(),coverAlt:esc(banners[name][3]),metadata,ogType:record?'article':'website',
-    layout:record?'detail paper':name==='Home'?'home':'detail '+(name==='Contact'?'connect':name.toLowerCase()),nav, title:esc(title), description:esc(description), url:base+path, base, main:record ? main : main+'\n'+landscape(name), schema,
+    layout:record?'detail paper':name==='Home'?'home':'section-'+name.toLowerCase(),nav, title:esc(title), description:esc(description), url:base+path, base, main:record ? main : main+'\n'+landscape(name), schema,
     year:new Date().getUTCFullYear()}
   let html=template.replace(/\{\{(\w+)\}\}/g, (_,key)=>fields[key])
+  if (!isHome && !record) html=html.replace('<main id="content">','<main id="content" class="page">')
   if (record) html=html.replace(/(src|href)="(?!https?:|mailto:|#)/g,'$1="../').replaceAll('href=".././"','href="../"')
   out(path || 'index.html', html.replace(/^ +$/gm,''))
 }
@@ -150,49 +160,45 @@ page('Home',personal.bio,renderHomepage({
 }))
 
 const list = items => '<ul>' + items.map(a=>`<li>${esc(a)}</li>`).join('') + '</ul>'
-const indexLinks = (title, entries) => `<aside class="contents" aria-label="${title}">
-  <button type="button" hidden aria-expanded="false" aria-controls="contents-links">${title}</button>
-  <div id="contents-links"><p>${title}</p>${entries.map(([id,label])=>`<a href="#${id}">${esc(label)}</a>`).join('')}</div>
-</aside>`
 const topicNames=Object.fromEntries(topics.map(t=>[t.id,t.label]))
 const studies=researchPage.areas
-function studyDetail({question,method,result,example}) {
-  return `<p><strong>${esc(question)}</strong></p><p>${esc(method)}</p><p>${esc(result)}</p>${example?`<a class="study-link" href="${byId.get(example).path}">Featured study ${icon('right')}</a>`:''}`
-}
 const other = topics.filter(t=>!studies.some(area=>area.id===t.id))
 const topicLink = t => `publications.html?topic=${t.id}`
-const fold = (id,title,body) => `<details class="fold" id="${id}"><summary>${esc(title)}</summary><div>${body}</div></details>`
 page('Research','Environmental forecasting, atmospheric emissions, hydrology and applications of machine learning.',`
-${introduction('Research',`<p>${esc(researchPage.intro)}</p>
-<a class="action" href="publications.html">View publications ${icon('right')}</a>`)}
-<div class="frame studies">
-  <h2>Research areas</h2>
-  <div class="study-grid">${studies.map(area=>{
-    const {id,description}=area
+${introduction('Research','Environmental modelling','sci',researchPage.intro,
+  `<a class="primary" href="publications.html">View publications${right}</a>`)}
+<section class="areas">
+  <div class="heading"><h2>Research areas</h2><button id="expand" type="button" hidden>Expand all ${symbol('plus',24,'i toggle')}</button></div>
+  <div class="grid">${studies.map(area=>{
+    const {id,description,question,method,result,example}=area
     const topic=topics.find(t=>t.id===id)
     assert(topic || id==='emissions','Unknown research area '+id)
-    const title=topic?.label || area.name
     const target=topic ? topicLink(topic) : 'experience.html#nsw-science'
-    return `<section id="${id}">
-      <details class="study-note"><summary>${esc(title)}</summary>
-        ${studyDetail(area)}
+    return `<div class="area">
+      <details class="study-note" id="${id}">
+        <summary>${symbol(id,42,'topic')}<span>${esc(area.name || topic.label)}</span>${chevron}</summary>
+        <div class="detail"><b>${esc(question)}</b><p>${esc(method)}</p><p>${esc(result)}</p>
+          ${example ? line(byId.get(example).path,'Read the study',externalArrow) : ''}
+        </div>
       </details>
-      <p>${esc(description)}</p>
-      <a class="action" href="${target}">${topic ? topic.papers.length+' publications' : 'My work in NSW'} ${icon('right')}</a>
-    </section>`
+      <p>${esc(description)}</p>${line(target,topic ? topic.papers.length+' publications' : 'My work in NSW')}
+    </div>`
   }).join('')}</div>
-  <section class="other"><h2>Other research</h2>
-    <div>${other.map(t=>`<a id="${t.id}" href="${topicLink(t)}" title="${esc(t.description)}">${esc(t.label || t.title)} ${icon('right')}</a>`).join('')}</div>
-  </section>
-  ${fold('editorial','Editorial roles',list(research.roles))}
-</div>`)
+</section>
+<section class="asideband related"><h2>Other research</h2>
+  <div>${other.map(t=>`<a class="line" id="${t.id}" href="${topicLink(t)}" title="${esc(t.description)}">${esc(t.label || t.title)}${right}</a>`).join('')}</div>
+</section>
+<section id="editorial" class="asideband journal"><h2>Editorial roles</h2>
+  <div>${research.roles.map(role=>`<p>${symbol('book')}${esc(role)}</p>`).join('')}</div>
+</section>`)
 
 function authorLine(names) {
   return names.map(name=>/Masrur Ahmed|^AAM? Ahmed$|^A\.A\.M\. Ahmed$/i.test(name)?
     `<strong>${esc(name)}</strong>`:esc(name)).join(', ')
 }
+const publicationLabel = p => p.record?.startsWith('https://openurl.ebsco.com/')?'EBSCO record':p.record?.startsWith('https://www.researchgate.net/')?'ResearchGate':p.record?'Publication record':p.doi?'DOI':p.url?.endsWith('.pdf')?'Full text (PDF)':'Publication record'
 function paperLinks({p,external,citation}) {
-  const label=p.record?.startsWith('https://openurl.ebsco.com/')?'EBSCO record':p.record?.startsWith('https://www.researchgate.net/')?'ResearchGate':p.record?'Publication record':p.doi?'DOI':p.url?.endsWith('.pdf')?'Full text (PDF)':'Publication record'
+  const label=publicationLabel(p)
   const request = external ? '' : `<a href="mailto:${email}?subject=${encodeURIComponent('Paper request – '+p.title)}">${icon('mail')} Request a copy</a>`
   return `<div class="tools">${external?`<a href="${esc(external)}">${label} ${arrow}</a>`:request}<a href="${searchPaper(p)}">${icon('scholar')} Google Scholar ${arrow}</a>
       <button hidden type="button" data-copy="${esc(citation)}">${icon('copy')} Copy citation</button><span role="status"></span>
@@ -208,19 +214,28 @@ function citedBy(p) {
 function publication(p) {
   const r=byId.get(p.id)
   const {topic,location,authors,path}=r
-  const preview=authors.length>3 ? [authors[0],authors.find(a=>/Masrur Ahmed|^AAM? Ahmed$|^A\.A\.M\. Ahmed$/i.test(a)&&a!==authors[0])||authors[1]] : authors
+  const label=publicationLabel(p)
+  const primary = r.external ? line(r.external,label,externalArrow) : line('mailto:'+email+'?subject='+encodeURIComponent('Paper request – '+p.title),'Request a copy',externalArrow)
   return `<article id="${p.id}" data-year="${p.year}" data-topic="${topic.id}" data-kind="${p.type}" data-doi="${esc(p.doi||'')}" data-keywords="${esc(r.terms+' '+topic.title)}">
-    <h3><a href="${path}">${esc(p.title)}</a></h3>
-    <details class="citation"><summary title="Show authors and export citations"><cite>${esc(p.journal)}</cite></summary>
-      <p class="authors">${authorLine(authors)}</p>
-      <p>${esc(location)}${p.doi?' · DOI '+esc(p.doi):''}</p>
-      ${p.online?`<p>Published online ${new Date(p.online).toLocaleDateString('en-AU',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})}</p>`:''}
-      <div class="exports"><a href="${path}">Publication details ${icon('right')}</a>${downloads(p.id)}</div>
+    <h3><a class="paper-title" href="${path}">${esc(p.title)}${right}</a></h3>
+    <details class="citation">
+      <summary class="source"><cite>${esc(p.journal)}</cite><span class="citebtn">Cite ${chevron}</span></summary>
+      <div class="quote">
+        <p class="authors">${authorLine(authors)}</p>
+        <p>${esc(location)}${p.doi?' · DOI '+esc(p.doi):''}</p>
+        ${p.online?`<p>Published online ${new Date(p.online).toLocaleDateString('en-AU',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})}</p>`:''}
+        ${citedBy(p)}
+        <div class="tools">${primary}${line(searchPaper(p),'Google Scholar',externalArrow)}
+          <button hidden type="button" data-copy="${esc(r.citation)}">${symbol('copy')} Copy citation</button><span role="status"></span>
+          ${exportLinks(p.id)}
+        </div>
+      </div>
     </details>
-    <p class="byline">${authorLine(preview)}${authors.length>3?` and ${authors.length-2} others`:''}</p>
-    ${citedBy(p)}
-    ${paperLinks(r)}
-  </article>`.replace(/^ +$/gm,'')
+  </article>`
+}
+function exportLinks(id) {
+  return [['bib','BibTeX'],['ris','RIS']].map(([ext,name])=>
+    `<a class="line" href="papers/${id}.${ext}" download>${name}${symbol('down')}</a>`).join('')
 }
 
 mkdirSync('dist/papers')
@@ -256,31 +271,31 @@ out('papers/collection.ris',records.map(r=>r.ris).join('\n'))
 
 const years = [...new Set(publications.map(p=>p.year))].sort((a,b)=>b-a)
 page('Publications','Search research papers by year, author, topic, journal or title. Open publication records and copy citations.',`
-${introduction('Publications',`<p>Research articles, conference papers and theses</p>
-  <a class="action" href="${esc(scholar)}">Google Scholar ${arrow}</a>
-  <a class="action" href="${esc(orcid)}">ORCID ${arrow}</a>`)}
-${renderMetrics(research.scholar,scholar,esc,publications.length)}
-<div class="frame archive">
+${introduction('Publications',years.at(-1)+' – '+years[0],'book','Research articles, conference papers and theses.',
+  line(scholar,'Google Scholar',externalArrow)+line(orcid,'ORCID',externalArrow))}
+${renderMetrics(research.scholar,scholar,esc,publications.length,externalArrow)}
+<section class="filters">
   <form id="archive-search" role="search" hidden>
     <label><span class="sr">Search publications</span><span class="field">${icon('search')}<input type="search" name="q" placeholder="Title, author or DOI"></span></label>
     <label><span class="sr">Research area</span><select name="topic"><option value="">All research areas</option>${topics.map(t=>`<option value="${t.id}">${esc(topicNames[t.id] || t.title)}</option>`).join('')}</select></label>
     <label><span class="sr">Publication type</span><select name="kind"><option value="">All types</option><option value="journal">Journal articles</option><option value="conference">Conferences</option><option value="thesis">Theses</option></select></label>
     <label><span class="sr">Year</span><select name="year"><option value="">All years</option>${years.map(y=>`<option>${y}</option>`).join('')}</select></label>
-    <button type="reset">Clear filters</button>
+    <button type="reset">Reset</button>
   </form>
   <div class="results">
     <p id="count" role="status">${publications.length} results</p>
     <label hidden><span class="sr">Sort by</span><select id="order"><option value="desc">Newest first</option><option value="asc">Oldest first</option></select></label>
   </div>
-  <div id="records">
+</section>\n<div id="records">
     ${years.map(year=>`<section class="by-year" aria-labelledby="year-${year}">
       <h2 id="year-${year}">${year}</h2>
       <div>${publications.filter(p=>p.year===year).map(publication).join('')}</div>
     </section>`).join('')}
   </div>
-  <button type="button" id="more" aria-controls="records" hidden>Show more publications ↓</button>
-  <div class="exports collection-links">Download all references ${downloads('collection')}</div>
-</div>`)
+<section class="refs">
+  <button type="button" id="more" aria-controls="records" hidden>Show more publications ${symbol('dn')}</button>
+  <div>Download all references ${exportLinks('collection')}</div>
+</section>`)
 
 const period = str => esc(str).replace(/([A-Z])([A-Z]{2})\//g, (_,a,b)=>a+b.toLowerCase()+' ')
 const leading = experience.filter(x=>x.organization==='Leading University')
@@ -288,58 +303,68 @@ const monthKey = s => s==='Present' ? Infinity : Number(s.slice(-4))*12 + 'JANFE
 const order = (a,b)=>monthKey(a)-monthKey(b)
 const dates = leading.flatMap(r=>r.period.split(' – ')).sort(order)
 const careerSpan = dates[0]+' – '+dates.at(-1)
-const dateRail = (item,body) => `<div class="position">
-  <div class="date">${period(item.period)}</div>
-  <div>${body}</div>
-</div>`
+function appointment(item, description, extra='') {
+  const location = (item.location || '').split(' (')[0].replace('New South Wales','NSW')
+  return `<details class="job${extra}"${item.id?` id="${item.id}"`:''}${item===experience[0]?' open':''}>
+    <summary><span class="date">${period(item.period)}</span>
+      <span class="post"><b>${esc(item.title)}</b><span>${esc(item.organization)}</span></span>${chevron}
+    </summary>
+    <div class="jobcopy"><div class="loc">${symbol('pin')}${esc(location)}</div>${description}</div>
+  </details>`
+}
+const sectionIcons = {education:'grad', skills:'code', training:'work', awards:'star', memberships:'group'}
+function fold(id, title, body) {
+  return `<details class="fold" id="${id}"${id==='education'?' open':''}>
+    <summary>${symbol(sectionIcons[id])}<span>${esc(title)}</span>${chevron}</summary>
+    <div class="foldtext">${body}</div>
+  </details>`
+}
 const careerSections = [
   ['appointments','Appointments'],['education','Education'],['skills','Skills and languages'],
   ['training','Training'],['awards','Recognition'],['memberships','Memberships']
 ]
 page('Experience','Professional appointments, academic qualifications, skills and awards of Dr Masrur Ahmed.',`
-${introduction('Experience',`<p>${esc(profile.experienceIntro)}</p>`)}
-<div class="frame timeline">
-  ${indexLinks('On this page',careerSections)}
-  <div class="roles">
-    <section id="appointments"><h2>Appointments</h2>
-      ${experience.filter(r=>!leading.includes(r)).map(r=>dateRail(r,`<details class="role-info"${r.id?` id="${r.id}"`:''}${r===experience[0]?' open':''}>
-        <summary>${esc(r.title)}</summary>
-        <p>${esc(r.description)}</p>
-        ${r.additional?`<p>${esc(r.additional)}</p>`:''}</details>
-        <p>${esc(r.organization)}</p><p class="location">${esc((r.location||'').split(' (')[0].replace('New South Wales','NSW'))}</p>`)).join('')}
-      ${leading.length?dateRail({period:careerSpan},`<h3>Teaching and academic leadership</h3>
-        <p>Leading University</p><p class="location">Sylhet, Bangladesh</p>
-        <details class="leading"><summary><span>View ${leading.length} appointments</span><span>Hide ${leading.length} appointments</span></summary>
-        ${leading.sort((a,b)=>order(b.period.split(' – ')[0],a.period.split(' – ')[0])).map(r=>`<h3>${esc(r.title)}</h3><p class="muted">${period(r.period)}</p><p>${esc(r.description)}</p>`).join('')}
-        </details>`):''}
-    </section>
-    ${fold('education','Education',education.map(e=>dateRail(e,`<h3>${esc(e.degree)}</h3><p>${esc(e.institution)}</p>
-      ${e.thesis?`<p class="thesis">${e.paper?`<a href="publications.html#${esc(e.paper)}">${esc(e.thesis)} ${icon('right')}</a>`:esc(e.thesis)}</p>`:''}`)).join(''))}
-    ${fold('skills','Skills and languages',`<dl class="skills">${Object.entries(profile.skills).map(([key,items])=>`<div><dt>${({programming:'Programming',frameworks:'Frameworks',tools:'Tools and platforms',languages:'Languages'})[key] ?? esc(key)}</dt><dd>${esc(items.join(', '))}</dd></div>`).join('')}</dl>`)}
-    ${fold('training','Training',list(profile.training.map(t=>[t.name,t.showOrganizer ? t.organizer : '',t.date].filter(Boolean).join(' · '))))}
-    ${fold('awards','Recognition',list(profile.awards.filter(x=>!x.includes('Declined'))))}
-    ${fold('memberships','Memberships',list(profile.memberships))}
+${introduction('Experience','Australia & Bangladesh','brief',profile.experienceIntro)}
+<div class="jumps">${careerSections.map(([id,title])=>line('#'+id,title,symbol('dn'))).join('')}</div>
+<section id="appointments" class="career"><h2>Appointments</h2>
+  ${experience.filter(r=>!leading.includes(r)).map(r=>appointment(r,
+    `<p>${esc(r.description)}</p>${r.additional?`<p>${esc(r.additional)}</p>`:''}`)).join('')}
+  ${leading.length?appointment({
+    period:careerSpan, title:'Teaching and academic leadership',
+    organization:'Leading University', location:'Sylhet, Bangladesh'
+  },leading.sort((a,b)=>order(b.period.split(' – ')[0],a.period.split(' – ')[0])).map(r=>
+    `<h3>${esc(r.title)}</h3><p class="muted">${period(r.period)}</p><p>${esc(r.description)}</p>`).join(''),' leading'):''}
+</section>
+${fold('education','Education',education.map(e=>`<div class="uni">
+  <span class="date">${period(e.period)}</span>
+  <div><b>${esc(e.degree)}</b><p>${esc(e.institution)}</p>
+    <div class="thesis">${e.paper ? line(byId.get(e.paper).path,e.thesis,externalArrow) : esc(e.thesis || '')}</div>
   </div>
-</div>`)
+</div>`).join(''))}
+${fold('skills','Skills and languages',`<dl class="skills">${Object.entries(profile.skills).map(([key,items])=>`<div><dt>${({programming:'Programming',frameworks:'Frameworks',tools:'Tools and platforms',languages:'Languages'})[key] ?? esc(key)}</dt><dd>${esc(items.join(', '))}</dd></div>`).join('')}</dl>`)}
+${fold('training','Training',list(profile.training.map(t=>[t.name,t.showOrganizer ? t.organizer : '',t.date].filter(Boolean).join(' · '))))}
+${fold('awards','Recognition',list(profile.awards.filter(x=>!x.includes('Declined'))))}
+${fold('memberships','Memberships',list(profile.memberships))}`)
 
-const address = (title,value) => `<div class="mail-row">
-  ${icon('mail')}<div><h3>${title}</h3><a href="mailto:${value}">${value}</a></div>
-  <button type="button" aria-label="Copy ${value}" title="Copy address" data-email="${value}" hidden>${icon('copy')} Copy</button><span role="status"></span>
+const address = (title,value,mark) => `<div class="address">
+  ${symbol(mark)}<div><h3>${title}</h3><a href="mailto:${esc(value)}">${esc(value)}</a></div>
+  <button type="button" aria-label="Copy ${title} email address" data-email="${esc(value)}" hidden>${symbol('copy')}Copy</button><span role="status"></span>
 </div>`
 page('Contact','Contact Dr Masrur Ahmed in Sydney for research collaboration and professional enquiries.',`
-${introduction('Contact',`<p>${esc(contact.intro)}</p>
-  <strong>${icon('pin')} ${esc(contact.location)}</strong>`)}
-<div class="frame reach">
-  <section><h2>Email</h2>
-    ${address('Research and collaboration',email)}
-    ${address('NSW Government enquiries',workEmail)}
-  </section>
-  <section><h2>Professional profiles</h2>
+${introduction('Contact',contact.location,'pin',contact.intro)}
+<section class="contact-grid">
+  <div class="addresses"><h2>Email</h2>
+    ${address('Research and collaboration',email,'mail')}
+    ${address('NSW Government enquiries',workEmail,'gov')}
+  </div>
+  <div class="net"><h2>Professional profiles</h2>
     ${profiles.map(([name,url],i)=>`<a href="${esc(url)}">${badges[i]} ${name} ${arrow}</a>`).join('')}
     <a href="${esc(researchGate)}"><span class="badge rg" aria-hidden="true">RG</span> ResearchGate ${arrow}</a>
-    <p class="profile-help">If a profile requires sign-in, <a href="publications.html">browse my publications ${icon('right')}</a> or email me for a paper.</p>
-  </section>
-</div>`)
+  </div>
+</section>
+<section class="request asideband"><h2>Looking for a paper?</h2>
+  <div>${line('publications.html','Browse publications')}${line('mailto:'+email+'?subject=Paper%20request','Request a copy',symbol('mail'))}</div>
+</section>`)
 
 const sitemapUrls = [...Object.values(pages), ...records.map(r => r.path)]
   .map(path => new URL(path, base).href)

@@ -99,7 +99,7 @@ test('the only CV download is at the bottom of Contact', () => {
     assert.doesNotMatch(other,/Masrur-Ahmed-CV\.pdf|curriculum vitae|\bCV\b(?!-)/i,name)
     if (name === 'contact') {
       assert.equal(html.split('Masrur-Ahmed-CV.pdf').length,2)
-      assert.match(html.slice(offset), /<h2>Curriculum vitae<\/h2><a class="action" href="assets\/Masrur-Ahmed-CV\.pdf" download>Download CV/)
+      assert.match(html.slice(offset), /<h2>Curriculum vitae<\/h2><a class="primary" href="assets\/Masrur-Ahmed-CV\.pdf" download>Download CV/)
     }
   }
 })
@@ -161,30 +161,30 @@ test('each main page has one captioned landscape directly above the footer', () 
   }
 })
 
-test('individual papers use the Publications styles without landscape images', () => {
+test('individual papers keep their existing styles without landscape images', () => {
   const styles = html => [...html.matchAll(/<link rel="stylesheet" href="(?:\.\.\/)?([^"]+)"/g)].map(match=>match[1])
-  const archiveStyles = styles(load('publications.html')).filter(file=>file!=='assets/palette.css')
+  const paperStyles = ['assets/portfolio.css','assets/inside.css']
   for (const p of data.publications) {
     const html = load('papers/'+p.id+'.html')
-    assert.deepEqual(styles(html),archiveStyles)
+    assert.deepEqual(styles(html),paperStyles)
     assert.match(html, /<body [^>]*class="detail paper"/)
     assert.match(html, /<a href="\.\.\/publications\.html" aria-current="page">Publications<\/a>/)
     assert.doesNotMatch(html, /<(?:img|figure|picture)\b|class="panorama |assets\/cv-[^"]+\.webp/)
   }
 })
 
-test('the four inside pages keep their palette and the homepage has its own gradients', () => {
+test('the four section pages use the homepage base and alternate colours by section', () => {
   for (const page of pages.filter(name=>name!=='index')) {
     const html = load(page+'.html')
-    assert.equal(html.split('href="assets/palette.css"').length,2)
-    assert.ok(html.indexOf('assets/palette.css') > html.indexOf('assets/portfolio.css'))
+    assert.equal(html.split('href="assets/sections.css"').length,2)
+    assert.ok(html.indexOf('assets/sections.css') > html.indexOf('assets/home.css'))
     assert.doesNotMatch(html, /assets\/highlights\.js/)
   }
-  const palette = load('assets/palette.css')
-  for (const colour of ['sky','champagne','sage','lavender','peach','teal']) {
+  const palette = load('assets/sections.css')
+  for (const colour of ['sky','sand','mint','lilac','blush','aqua']) {
     assert.ok(palette.includes('--'+colour+':linear-gradient('))
   }
-  assert.doesNotMatch(load('index.html'),/assets\/(?:palette|portfolio)\.css/)
+  assert.doesNotMatch(load('index.html'),/assets\/(?:sections|portfolio)\.css/)
   const css = load('assets/home.css')
   assert.ok((css.match(/linear-gradient\(/g) ?? []).length >= 6)
   const fonts = [...css.matchAll(/url\("([^"]+\.woff)"\)/g)]
@@ -215,9 +215,23 @@ test('the main pages keep their own styles and interactions', () => {
   assert.doesNotMatch(load('index.html'),/assets\/inside\./)
   for (const page of pages.filter(name=>name!=='index')) {
     const html=load(page+'.html')
-    assert.match(html,/assets\/inside\.css/)
-    assert.match(html,/assets\/inside\.js/)
-    assert.doesNotMatch(html,/assets\/home\./)
+    assert.match(html,/assets\/home\.css/)
+    assert.match(html,/class="wave"/)
+    assert.doesNotMatch(html,/assets\/(?:portfolio|inside|palette)\.css/)
+    const toggle = page==='research' || page==='experience'
+    assert.ok(html.includes(toggle ? 'assets/sections.js' : 'assets/portfolio.js'))
+    if(page==='publications') assert.match(html,/assets\/inside\.js/)
+    if(page==='research') {
+      assert.equal(html.match(/class="study-note"/g).length,data.researchPage.areas.length)
+      assert.equal(html.match(/class="topic"/g).length,data.researchPage.areas.length)
+      assert.match(html,/id="expand"/)
+    }
+    if(page==='experience') {
+      for(const section of ['education','skills','training','awards','memberships']){
+        assert.ok(html.includes('href="#'+section+'"'))
+        assert.ok(html.includes('<details class="fold" id="'+section+'"'))
+      }
+    }
   }
 })
 
@@ -228,9 +242,12 @@ test('the full archive and appointment details are present in static HTML', () =
   assert.match(archive,/id="more"/)
   const experience = load('experience.html')
   const leading=data.experience.filter(r=>r.organization==='Leading University').length
-  if (leading) assert.ok(experience.includes('View '+leading+' appointments'))
-  assert.equal(experience.match(/class="location"/g).length,data.experience.length-leading+Number(leading>0))
-  for(const item of data.education.filter(e=>e.paper)) assert.ok(experience.includes('publications.html#'+item.paper))
+  if (leading) {
+    const roles=experience.split('class="job leading"')[1].split('</details>')[0]
+    assert.equal(roles.match(/<h3>/g).length,leading)
+  }
+  assert.equal(experience.match(/class="loc"/g).length,data.experience.length-leading+Number(leading>0))
+  for(const item of data.education.filter(e=>e.paper)) assert.ok(experience.includes('papers/'+item.paper+'.html'))
 })
 
 test('individual records, structured metadata and reference downloads match the archive', () => {
