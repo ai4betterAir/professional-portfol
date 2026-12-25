@@ -425,7 +425,8 @@
       "journal": "Technology in Society",
       "pages": "103551",
       "doi": "10.1016/j.techsoc.2026.103551",
-      "online": "2026-10-23"
+      "online": "2026-10-23",
+      "type": "journal"
     },
     {
       "id": "advanced-aqi-2024",
@@ -435,7 +436,8 @@
       "journal": "Science of the Total Environment",
       "volume": "906",
       "pages": "167234",
-      "doi": "10.1016/j.scitotenv.2023.167234"
+      "doi": "10.1016/j.scitotenv.2023.167234",
+      "type": "journal"
     },
     {
       "id": "air-quality-instruments-2024",
@@ -444,7 +446,8 @@
       "year": 2024,
       "journal": "Air Quality and Climate Change",
       "volume": "58 (2)",
-      "pages": "35-44"
+      "pages": "35-44",
+      "type": "journal"
     },
     {
       "id": "bayesian-purpleair-2024",
@@ -454,7 +457,8 @@
       "journal": "Atmosphere",
       "volume": "15(12)",
       "pages": "1535",
-      "doi": "10.3390/atmos15121535"
+      "doi": "10.3390/atmos15121535",
+      "type": "journal"
     },
     {
       "id": "tsp-prediction-2025",
@@ -464,7 +468,8 @@
       "journal": "Atmospheric Environment",
       "volume": "347",
       "pages": "121079",
-      "doi": "10.1016/j.atmosenv.2025.121079"
+      "doi": "10.1016/j.atmosenv.2025.121079",
+      "type": "journal"
     },
     {
       "id": "dempster-shafer-2025",
@@ -474,7 +479,8 @@
       "journal": "IEEE Sensors Journal",
       "volume": "25(14)",
       "pages": "27662-27672",
-      "doi": "10.1109/jsen.2025.3577122"
+      "doi": "10.1109/jsen.2025.3577122",
+      "type": "journal"
     },
     {
       "id": "ensemble-air-nowcast-2025",
@@ -484,7 +490,8 @@
       "journal": "E3S Web of Conferences",
       "volume": "626",
       "pages": "01003",
-      "doi": "10.1051/e3sconf/202562601003"
+      "doi": "10.1051/e3sconf/202562601003",
+      "type": "conference"
     },
     {
       "id": "streamflow-boruta-2021",
@@ -494,7 +501,8 @@
       "journal": "Journal of Hydrology",
       "volume": "599",
       "pages": "126350",
-      "doi": "10.1016/j.jhydrol.2021.126350"
+      "doi": "10.1016/j.jhydrol.2021.126350",
+      "type": "journal"
     },
     {
       "id": "soil-moisture-lstm-2021",
@@ -504,7 +512,8 @@
       "journal": "Stochastic Environmental Research and Risk Assessment",
       "volume": "35(9)",
       "pages": "1851-1881",
-      "doi": "10.1007/s00477-021-01969-3"
+      "doi": "10.1007/s00477-021-01969-3",
+      "type": "journal"
     },
     {
       "id": "soil-moisture-cnn-gru-2021",
@@ -514,7 +523,8 @@
       "journal": "Remote Sensing",
       "volume": "13(4)",
       "pages": "554",
-      "doi": "10.3390/rs13040554"
+      "doi": "10.3390/rs13040554",
+      "type": "journal"
     },
     {
       "id": "water-level-decomp-2022",
@@ -524,7 +534,8 @@
       "journal": "Science of the Total Environment",
       "volume": "831",
       "pages": "154722",
-      "doi": "10.1016/j.scitotenv.2022.154722"
+      "doi": "10.1016/j.scitotenv.2022.154722",
+      "type": "journal"
     },
     {
       "id": "evapotranspiration-2022",
@@ -534,7 +545,8 @@
       "journal": "Stochastic Environmental Research and Risk Assessment",
       "volume": "36(3)",
       "pages": "831-849",
-      "doi": "10.1007/s00477-021-02078-x"
+      "doi": "10.1007/s00477-021-02078-x",
+      "type": "journal"
     },
     {
       "id": "flood-index-2024",
@@ -544,7 +556,8 @@
       "journal": "Journal of Hydro-environment Research",
       "volume": "57",
       "pages": "12-26",
-      "doi": "10.1016/j.jher.2024.09.001"
+      "doi": "10.1016/j.jher.2024.09.001",
+      "type": "journal"
     },
     {
       "id": "wave-height-2024",
@@ -554,7 +567,8 @@
       "journal": "Applied Soft Computing",
       "volume": "150",
       "pages": "111003",
-      "doi": "10.1016/j.asoc.2023.111003"
+      "doi": "10.1016/j.asoc.2023.111003",
+      "type": "journal"
     },
     {
       "id": "water-demand-2024",
@@ -564,7 +578,8 @@
       "journal": "Agricultural Water Management",
       "volume": "302",
       "pages": "108961",
-      "doi": "10.1016/j.agwat.2024.108961"
+      "doi": "10.1016/j.agwat.2024.108961",
+      "type": "journal"
     },
     {
       "id": "do-forecast-2023",
@@ -574,7 +589,8 @@
       "journal": "Environmental Science and Pollution Research",
       "volume": "30(3)",
       "pages": "7851-7873",
-      "doi": "10.1007/s11356-022-22601-z"
+      "doi": "10.1007/s11356-022-22601-z",
+      "type": "journal"
     },
     {
       "id": "do-anfis-2017",
@@ -584,7 +600,8 @@
       "journal": "Journal of King Saud University - Engineering Sciences",
       "volume": "29(3)",
       "pages": "237-243",
-      "doi": "10.1016/j.jksues.2015.02.001"
+      "doi": "10.1016/j.jksues.2015.02.001",
+      "type": "journal"
     },
     {
       "id": "do-ann-2017",
@@ -594,7 +611,8 @@
       "journal": "Journal of King Saud University - Engineering Sciences",
       "volume": "29(2)",
       "pages": "151-158",
-      "doi": "10.1016/j.jksues.2014.05.001"
+      "doi": "10.1016/j.jksues.2014.05.001",
+      "type": "journal"
     },
     {
       "id": "do-ann-application-2013",
@@ -603,7 +621,8 @@
       "year": 2013,
       "journal": "Journal of Applied Technology in Environmental Sanitation",
       "volume": "3 (3)",
-      "pages": ""
+      "pages": "",
+      "type": "journal"
     },
     {
       "id": "water-quality-ccme-2013",
@@ -613,7 +632,8 @@
       "journal": "Journal of Civil Engineering and Construction Technology",
       "volume": "4 (3)",
       "pages": "81-89",
-      "url": "https://academicjournals.org/journal/JCECT/article-authors/D43E2A74012"
+      "url": "https://academicjournals.org/journal/JCECT/article-authors/D43E2A74012",
+      "type": "journal"
     },
     {
       "id": "surma-deterioration-2010",
@@ -622,7 +642,8 @@
       "year": 2010,
       "journal": "International Conference on Environmental Aspects of Bangladesh (ICEAB10)",
       "volume": "",
-      "pages": ""
+      "pages": "",
+      "type": "conference"
     },
     {
       "id": "surma-factor-2010",
@@ -631,7 +652,8 @@
       "year": 2010,
       "journal": "International Conference on Environmental Aspects of Bangladesh",
       "volume": "10",
-      "pages": "186-188"
+      "pages": "186-188",
+      "type": "conference"
     },
     {
       "id": "energy-consumption-2023",
@@ -641,7 +663,8 @@
       "journal": "Energy Reports",
       "volume": "10",
       "pages": "2152-2165",
-      "doi": "10.1016/j.egyr.2023.08.076"
+      "doi": "10.1016/j.egyr.2023.08.076",
+      "type": "journal"
     },
     {
       "id": "solar-bias-correction-2023",
@@ -651,7 +674,8 @@
       "journal": "Renewable Energy",
       "volume": "203",
       "pages": "113-130",
-      "doi": "10.1016/j.renene.2022.12.048"
+      "doi": "10.1016/j.renene.2022.12.048",
+      "type": "journal"
     },
     {
       "id": "electricity-price-2025",
@@ -661,7 +685,8 @@
       "journal": "Applied Energy",
       "volume": "395",
       "pages": "126197",
-      "doi": "10.1016/j.apenergy.2025.126197"
+      "doi": "10.1016/j.apenergy.2025.126197",
+      "type": "journal"
     },
     {
       "id": "uv-index-2022",
@@ -671,7 +696,8 @@
       "journal": "Stochastic Environmental Research and Risk Assessment",
       "volume": "36(10)",
       "pages": "3011-3039",
-      "doi": "10.1007/s00477-022-02177-3"
+      "doi": "10.1007/s00477-022-02177-3",
+      "type": "journal"
     },
     {
       "id": "wheat-yield-2022",
@@ -681,7 +707,8 @@
       "journal": "Remote Sensing",
       "volume": "14(5)",
       "pages": "1136",
-      "doi": "10.3390/rs14051136"
+      "doi": "10.3390/rs14051136",
+      "type": "journal"
     },
     {
       "id": "tea-yield-2022",
@@ -691,7 +718,8 @@
       "journal": "Remote Sensing",
       "volume": "14(3)",
       "pages": "805",
-      "doi": "10.3390/rs14030805"
+      "doi": "10.3390/rs14030805",
+      "type": "journal"
     },
     {
       "id": "sea-level-2022",
@@ -701,7 +729,8 @@
       "journal": "Remote Sensing",
       "volume": "14(4)",
       "pages": "986",
-      "doi": "10.3390/rs14040986"
+      "doi": "10.3390/rs14040986",
+      "type": "journal"
     },
     {
       "id": "mpc-composites-2023",
@@ -711,7 +740,8 @@
       "journal": "Materials Today Communications",
       "volume": "35",
       "pages": "105547",
-      "doi": "10.1016/j.mtcomm.2023.105547"
+      "doi": "10.1016/j.mtcomm.2023.105547",
+      "type": "journal"
     },
     {
       "id": "student-mars-2022",
@@ -721,7 +751,8 @@
       "journal": "Sustainability",
       "volume": "14(17)",
       "pages": "11070",
-      "doi": "10.3390/su141711070"
+      "doi": "10.3390/su141711070",
+      "type": "journal"
     },
     {
       "id": "arsenic-impact-2011",
@@ -731,7 +762,8 @@
       "journal": "J. Toxicol. Environ. Health Sci",
       "volume": "3 (10)",
       "pages": "298-307",
-      "url": "https://academicjournals.org/journal/JTEHS/article-abstract/6BA27C93491"
+      "url": "https://academicjournals.org/journal/JTEHS/article-abstract/6BA27C93491",
+      "type": "journal"
     },
     {
       "id": "thermal-power-2011",
@@ -741,7 +773,8 @@
       "journal": "J Soil Sci Environ Manag",
       "volume": "2 (5)",
       "pages": "126-131",
-      "url": "https://academicjournals.org/journal/JSSEM/article-abstract/3447B251842"
+      "url": "https://academicjournals.org/journal/JSSEM/article-abstract/3447B251842",
+      "type": "journal"
     },
     {
       "id": "ewaste-2013",
@@ -750,7 +783,8 @@
       "year": 2013,
       "journal": "Journal of Applied Technology in Environmental Sanitation",
       "volume": "3 (1)",
-      "pages": "61–70"
+      "pages": "61–70",
+      "type": "journal"
     },
     {
       "id": "nox-dhaka-2012",
@@ -760,7 +794,9 @@
       "journal": "American Journal of Environmental Engineering",
       "volume": "2(2)",
       "pages": "39-44",
-      "doi": "10.5923/j.ajee.20120202.07"
+      "doi": "10.5923/j.ajee.20120202.07",
+      "type": "journal",
+      "record": "https://www.oalib.com/research/1364580"
     },
     {
       "id": "oil-gas-eia-2010",
@@ -770,7 +806,8 @@
       "journal": "J. Soil Sci. Environ. Manage",
       "volume": "1 (5)",
       "pages": "86-91",
-      "url": "https://academicjournals.org/journal/JSSEM/article-abstract/BF0BB299701"
+      "url": "https://academicjournals.org/journal/JSSEM/article-abstract/BF0BB299701",
+      "type": "journal"
     },
     {
       "id": "solid-waste-2010",
@@ -779,7 +816,8 @@
       "year": 2010,
       "journal": "Proceedings of International Conference on Environmental Aspects of Bangladesh",
       "volume": "",
-      "pages": ""
+      "pages": "",
+      "type": "conference"
     },
     {
       "id": "stone-dust-2010",
@@ -789,7 +827,8 @@
       "journal": "Proceedings of the International Conference on Environmental Aspects of Bangladesh",
       "volume": "",
       "pages": "",
-      "url": "https://www.researchgate.net/publication/271504565_Minimizing_the_stone_dust_through_a_sustainable_way_a_case_study_of_stone_crushing_industry_of_Sylhet"
+      "url": "https://www.researchgate.net/publication/271504565_Minimizing_the_stone_dust_through_a_sustainable_way_a_case_study_of_stone_crushing_industry_of_Sylhet",
+      "type": "conference"
     },
     {
       "id": "stone-powder-2009",
@@ -798,7 +837,9 @@
       "year": 2009,
       "journal": "B. Sc. Eng. Thesis, Civil and Environmental Engineering Department",
       "volume": "",
-      "pages": ""
+      "pages": "",
+      "type": "thesis",
+      "institution": "Shahjalal University of Science and Technology"
     },
     {
       "id": "pavement-evaluation-2010",
@@ -808,7 +849,8 @@
       "journal": "J. Environ. Res. Dev",
       "volume": "5 (1)",
       "pages": "1-11",
-      "url": "https://scispace.com/papers/evaluation-of-existing-pavement-of-sylhet-sunamjong-road-by-3u0txrjn24"
+      "url": "https://scispace.com/papers/evaluation-of-existing-pavement-of-sylhet-sunamjong-road-by-3u0txrjn24",
+      "type": "journal"
     },
     {
       "id": "highway-rating-2011",
@@ -818,7 +860,8 @@
       "journal": "Journal of Civil Engineering and Construction Technology",
       "volume": "2 (1)",
       "pages": "1-5",
-      "url": "https://academicjournals.org/journal/JCECT/article-abstract/2FCF9FB2640"
+      "url": "https://academicjournals.org/journal/JCECT/article-abstract/2FCF9FB2640",
+      "type": "journal"
     },
     {
       "id": "drift-analysis-2012",
@@ -828,7 +871,9 @@
       "journal": "Journal of Civil Engineering and Construction Technology",
       "volume": "3(5)",
       "pages": "154-158",
-      "doi": "10.5897/jcect11.055"
+      "doi": "10.5897/jcect11.055",
+      "type": "journal",
+      "record": "https://academicjournals.org/journal/JCECT/article-abstract/4B6AF4F3460"
     },
     {
       "id": "peak-flow-ann-2017",
@@ -838,7 +883,8 @@
       "journal": "International Journal of Water",
       "volume": "11(4)",
       "pages": "363–375",
-      "doi": "10.1504/ijw.2017.088046"
+      "doi": "10.1504/ijw.2017.088046",
+      "type": "journal"
     },
     {
       "id": "sanitation-slums-2010",
@@ -847,7 +893,8 @@
       "year": 2010,
       "journal": "Proceeding of Regional Conference on Appropriate Water front Supply and Sanitation",
       "volume": "",
-      "pages": ""
+      "pages": "",
+      "type": "conference"
     },
     {
       "id": "doctoral-thesis-2022",
@@ -855,7 +902,9 @@
       "authors": "Abul Abrar Masrur Ahmed",
       "year": 2022,
       "journal": "Doctoral thesis, University of Southern Queensland",
-      "url": "https://research.usq.edu.au/download/4fb0dc76c761a6e89238adde33a7cf9dd5b34adbffbfe4a69ac319e3647c37ef/41184204/Abul%20Abrar%20Masrur%20Ahmed%20-%20Thesis_Redacted.pdf"
+      "url": "https://research.usq.edu.au/download/4fb0dc76c761a6e89238adde33a7cf9dd5b34adbffbfe4a69ac319e3647c37ef/41184204/Abul%20Abrar%20Masrur%20Ahmed%20-%20Thesis_Redacted.pdf",
+      "type": "thesis",
+      "institution": "University of Southern Queensland"
     },
     {
       "id": "ghdfloodnet-2026",
@@ -865,7 +914,8 @@
       "journal": "Water",
       "volume": "18(13)",
       "pages": "1580",
-      "doi": "10.3390/w18131580"
+      "doi": "10.3390/w18131580",
+      "type": "journal"
     },
     {
       "id": "modular-forecast-2024",
@@ -873,7 +923,8 @@
       "authors": "Xavier Barthelemy, Huynh A. D. Nguyen, Trung Le, Ningbo Jiang, Hiep Duc, Merched Azzi, Quang Ha, Matthew Riley, Masrur Ahmed, Praveen Puppala",
       "year": 2024,
       "journal": "27th International Clean Air and Environment Conference, Hobart, Australia",
-      "url": "https://casanz24.conference.net.au/papers/submission_116.pdf"
+      "url": "https://casanz24.conference.net.au/papers/submission_116.pdf",
+      "type": "conference"
     },
     {
       "id": "wrf-cmaq-dust-2024",
@@ -881,7 +932,8 @@
       "authors": "Khalia Monk, David Fuchs, Hiep Duc, Xavier Barthelemy, Jing Kong, Justine Firth, Ningbo Jiang, Handan Sariyonca, Masrur Ahmed, Merched Azzi, Matthew Riley",
       "year": 2024,
       "journal": "27th International Clean Air and Environment Conference, Hobart, Australia",
-      "url": "https://casanz24.conference.net.au/papers/submission_111.pdf"
+      "url": "https://casanz24.conference.net.au/papers/submission_111.pdf",
+      "type": "conference"
     },
     {
       "id": "irrigation-modsim-2023",
@@ -889,7 +941,8 @@
       "authors": "A.A.M. Ahmed, Q.J. Wang, A. Western, T.D.J. Graham, W. Wu",
       "year": 2023,
       "journal": "25th International Congress on Modelling and Simulation, Darwin, Australia",
-      "url": "https://mssanz.org.au/modsim2023/files/ahmed574.pdf"
+      "url": "https://mssanz.org.au/modsim2023/files/ahmed574.pdf",
+      "type": "conference"
     }
   ]
 }

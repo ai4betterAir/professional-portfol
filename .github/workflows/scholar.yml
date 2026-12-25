@@ -33,7 +33,10 @@ jobs:
             echo 'Verified a fresh public profile. See site/scholar-review.json for matches.' >> "$GITHUB_STEP_SUMMARY"
           else
             status=$?
-            if [ "$status" != 3 ]; then exit "$status"; fi
+            if [ "$status" != 3 ]; then
+              echo "Scholar refresh failed validation or retrieval. The last verified snapshot was retained." >> "$GITHUB_STEP_SUMMARY"
+              exit "$status"
+            fi
             echo "::warning::Scholar access unavailable. Keeping the last snapshot."
             echo 'Scholar declined access. No refresh or deployment occurred.' >> "$GITHUB_STEP_SUMMARY"
           fi
@@ -48,7 +51,7 @@ jobs:
         run: |
           git config user.email 41898282+github-actions[bot]@users.noreply.github.com
           git config user.name 'github-actions[bot]'
-          git add src/data/profile.json site/scholar-review.json index.html publications.html research.html contact.html experience.html
+          git add src/data/profile.json site/scholar-review.json index.html publications.html research.html contact.html experience.html papers sitemap.xml
           if ! git diff --cached --quiet; then
             git commit -m 'Refresh verified Google Scholar metrics and publication matches'
             git push origin HEAD:main

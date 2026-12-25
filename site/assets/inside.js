@@ -5,17 +5,26 @@ function enableArchive(form) {
   const count = document.querySelector('#count')
   const order = document.querySelector('#order')
   const more = document.querySelector('#more')
-  const {q, topic, year} = form.elements
-  const fields = [q,topic,year]
+  const {q, topic, kind, year} = form.elements
+  const fields = [q,topic,kind,year]
   const normal = value => value.toLowerCase().normalize('NFKD')
     .replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim()
+  const queryText = raw => {
+    let text=raw.trim()
+    try {text=decodeURIComponent(text)} catch { /* A title can contain a literal percentage. */ }
+    return text.replace(/^(?:(?:https?:\/\/)?(?:dx\.)?doi\.org\/|doi:\s*)/i,'').split(/[?#]/)[0]
+  }
   const papers = new Map([...records.querySelectorAll('article')].map(el =>
-    [el,normal(el.dataset.year+' '+el.textContent)]))
+    [el,normal([el.dataset.year,el.dataset.keywords,el.dataset.doi,
+      el.querySelector('h3').textContent,el.querySelector('.authors').textContent,
+      el.querySelector('cite').textContent].join(' '))]))
   const initial = 4
   let limit = initial
 
   function render() {
-    const words = normal(q.value).split(/\s+/)
+    const search=queryText(q.value)
+    const doi=/^10[.]\d{4,9}\//.test(search)?search.toLowerCase().replace(/[.,;]+$/,''):''
+    const words = normal(search).split(/\s+/)
     let matches = 0
     const params = new URLSearchParams()
     for (const field of fields) if (field.value) params.set(field.name, field.value)
@@ -24,17 +33,20 @@ function enableArchive(form) {
     if (limit>initial && !filtering) params.set('show',String(limit))
     for (const el of records.querySelectorAll('article')) {
       const match = (!topic.value || el.dataset.topic===topic.value) &&
+        (!kind.value || el.dataset.kind===kind.value) &&
         (!year.value || el.dataset.year===year.value) &&
-        words.every(word=>papers.get(el).includes(word))
+        (doi?el.dataset.doi.toLowerCase()===doi:words.every(word=>papers.get(el).includes(word)))
       if (match) matches++
       el.hidden = !match || (!filtering && matches>limit)
     }
     for (const group of groups) group.hidden = !group.querySelector('article:not([hidden])')
     more.hidden = filtering || matches<=limit
-    count.textContent = matches ? `${matches} ${matches===1?'result':'results'}` : 'No matches. Try clearing the filters.'
+    const shown=filtering?matches:Math.min(limit,matches)
+    count.textContent=matches?`Showing ${shown} of ${matches} ${matches===1?'publication':'publications'}`:'No matches. Try clearing the filters.'
     const anchor = document.getElementById(location.hash.slice(1))
     const hash = anchor && !anchor.closest('[hidden]') ? location.hash : ''
-    history.replaceState(null,'',location.pathname + (params.size?'?'+params:'') + hash)
+    const next=location.pathname+(params.size?'?'+params:'')+hash
+    if (next!==location.pathname+location.search+location.hash) history.replaceState(null,'',next)
   }
   function startOver() {
     limit=initial
@@ -46,10 +58,12 @@ function enableArchive(form) {
   function revealTarget() {
     const target = document.getElementById(location.hash.slice(1))
     if (!target || !records.contains(target)) return false
-    q.value=topic.value=year.value=''
-    limit=papers.size
+    if (![q,topic,kind,year].some(field=>field.value)) {
+      const index=Array.from(records.querySelectorAll('article')).indexOf(target)
+      if (index>=limit) limit=Math.min(papers.size,initial+Math.ceil((index+1-initial)/10)*10)
+    }
     render()
-    target.scrollIntoView()
+    if (!target.closest('[hidden]')) target.scrollIntoView()
     return true
   }
   const params = new URLSearchParams(location.search)
@@ -64,7 +78,7 @@ function enableArchive(form) {
   if (!revealTarget()) render()
   form.addEventListener('input',startOver)
   form.addEventListener('submit',event=>{event.preventDefault();startOver()})
-  form.addEventListener('reset',()=>setTimeout(startOver,0))
+  form.addEventListener('reset',()=>setTimeout(()=>{order.value='desc';sort();startOver()},0))
   order.addEventListener('change',()=>{sort();startOver()})
   window.addEventListener('hashchange',revealTarget)
   more.addEventListener('click',()=>{
@@ -81,7 +95,7 @@ if (archiveForm) enableArchive(archiveForm)
 
 function openSection() {
   const panel=document.getElementById(location.hash.slice(1))
-  if (panel?.matches('details.fold')) {
+  if (panel?.matches('details.fold,details.role-info')) {
     panel.open=true
     panel.scrollIntoView({block:'start'})
   }
@@ -90,5 +104,5 @@ openSection()
 window.addEventListener('hashchange',openSection)
 document.querySelectorAll('.contents a').forEach(link=>link.addEventListener('click',()=>{
   const panel=document.getElementById(link.hash.slice(1))
-  if (panel?.matches('details.fold')) panel.open=true
+  if (panel?.matches('details.fold,details.role-info')) panel.open=true
 }))

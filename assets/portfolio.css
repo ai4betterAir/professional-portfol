@@ -353,7 +353,6 @@ footer span+span {padding-left:1.3em; border-left:1px solid #7792a9}
   .home .metrics dd {font-size:clamp(26px,6.2vw,34px)}
   .home .metrics-source {text-align:center; margin-top:.9em; font-size:13px}
   .home .metrics-source br {display:none}
-  .home .metrics-source br+a:before {content:"via "; font-weight:400}
   .home .metrics-source a {margin-right:.35em}
   .home .heading a {font-size:15px}
   .home .columns p {max-width:55ch}
@@ -373,3 +372,31 @@ footer span+span {padding-left:1.3em; border-left:1px solid #7792a9}
   .home header, .home footer, .intro img, .intro .actions {display:none}
   .intro-copy {width:100%}
 }
+/* Shared controls and legible source dates at all widths. */
+body.home,body.detail {
+  --ink:#0c1931; --green:#045743; --wash:#eef8f4;
+  --inset:max(4.4%, (100% - 1190px)/2); --side:var(--inset);
+}
+body.home header,body.detail header {min-height:clamp(64px,6vw,76px); line-height:1.35}
+body.home footer,body.detail footer {line-height:1.35; padding-block:1.25rem}
+body footer a,.metrics-source a,.metrics dt a {display:inline-flex; align-items:center; min-height:32px}
+body .metrics-source {line-height:1.3; min-width:0}
+body .metrics-source .verified {display:block; font-size:.94em}
+body .metrics-source time {margin-left:0}
+body .metrics-source br+a::before {display:none}
+body :is(.study-grid,.columns) figcaption {font:italic bold clamp(13px,1.33vw,16px)/1.25 var(--serif)}
+:is(.study-note,.role-info,.citation,.leading,.fold,.highlights)>summary::after {
+  display:inline-block; content:""; margin-left:.58em; width:.36em; height:.36em;
+  border:solid var(--green); border-width:0 1.6px 1.6px 0; transform:rotate(45deg);
+  vertical-align:.18em; flex-shrink:0;
+}
+:is(.study-note,.role-info,.citation,.leading,.fold,.highlights)[open]>summary::after {transform:rotate(225deg); vertical-align:middle}
+@media (max-width:780px) {
+  body.home,body.detail {--inset:5%}
+  body.home header,body.detail header {padding-bottom:.28rem}
+  body .metrics-source a {min-height:36px; margin:0 .55em}
+  body .metrics-source br {display:none}
+  body .metrics-source .verified {font-size:1em}
+  body :is(.study-grid,.columns) figcaption {font-size:14px}
+}
+@media (max-width:380px) {body.home,body.detail {--inset:4%}}

@@ -41,8 +41,6 @@
 .surma-river .action {font-size:1.28em; margin-top:.42em}
 .fold {border-top:var(--rule)}
 .fold>summary {color:var(--ink); display:flex; align-items:center; justify-content:space-between; padding:.37em 0; font:700 clamp(24px,2.6vw,32px)/1.2 var(--serif); letter-spacing:-.025em}
-.fold>summary::after {content:"+"; color:var(--green); font:400 25px Arial}
-.fold[open]>summary::after {content:"−"}
 .fold>div {margin:.6rem 0 1.4rem}
 .fold ul {margin:0}
 .fold:last-child {border-bottom:var(--rule)}
@@ -53,15 +51,13 @@
 .study-grid {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.15rem 1.65%; margin:1.25rem 0 1.1rem}
 .study-grid section {display:flex; flex-direction:column; align-items:flex-start}
 .study-grid figure {width:100%}
-.study-grid img {width:100%; aspect-ratio:1.72; object-fit:cover}
+.study-grid img {width:100%; aspect-ratio:1.6; object-fit:cover}
 .study-grid figcaption {font-size:clamp(13px,1.3vw,16px); margin-bottom:.34em}
 .study-grid p {margin:.25em 0 .14em}
 .study-grid .action {margin-top:auto; font-size:1em}
 .study-note {width:100%}
 .study-note summary {padding-block:.09em}
 .study-note[open]+p {display:none}
-.study-note[open] .arrow {transform:rotate(90deg)}
-.study-note .arrow {width:.62em; height:.62em; vertical-align:.04em}
 .other {border-top:var(--rule); padding:1rem 0 .6rem}
 .other h2 {font-size:clamp(28px,3vw,37px)}
 .other div {display:flex; flex-wrap:wrap; gap:.3em 2em; margin-top:.35em}
@@ -89,8 +85,6 @@
 .citation summary {padding:.24em 0; width:fit-content; font-weight:400}
 .citation cite {font-size:1em; display:inline; margin:0}
 .citation p {color:#35485c; margin:.2em 0}
-.citation summary::after,.role-info summary::after {content:""; display:inline-block; width:.34em; height:.34em; transform:rotate(45deg); vertical-align:.19em; border:solid var(--green); border-width:0 1.5px 1.5px 0; margin-left:.56em}
-:is(.citation,.role-info)[open] summary::after {transform:rotate(225deg); vertical-align:middle}
 #records {border-bottom:var(--rule)}
 #more {display:block; border:1px solid; border-radius:4px; padding:.55em 1.25em; margin:1.5rem auto 0}
 #more:hover {background:var(--wash)}
@@ -176,7 +170,6 @@
   .publications .metrics dd {font-size:clamp(24px,5vw,32px)}
   .publications .metrics-source {text-align:center; font-size:13px; margin-top:.7em}
   .publications .metrics-source br {display:none}
-  .publications .metrics-source br+a::before {content:" via "; color:var(--grey); font-weight:400}
   .publications .metrics-source time {margin-left:.25em}
   #archive-search {grid-template-columns:1.25fr 1fr auto; gap:.7rem}
   #archive-search label:first-child {grid-column:1/-1}
@@ -228,4 +221,82 @@
   .panorama figure {width:50%}
   .study-grid section,.position,.by-year article {break-inside:avoid}
   .by-year[hidden],.by-year article[hidden] {display:block!important}
+}
+/* Research and appointments */
+.study-note p {line-height:1.46; margin:.55em 0}
+.study-link,.profile-help a,.paper a:not(.brand,nav a) {text-underline-offset:.18em}
+.study-link {display:inline-flex; align-items:center; gap:.35em; min-height:40px}
+.study-note .icon,.profile-help .icon,.paper .icon,.exports .icon {width:1em; height:1em; vertical-align:-.17em}
+.roles .role-info p {line-height:1.42; max-width:68ch; color:#354357}
+.leading:not([open]) summary span+span,.leading[open] summary span:first-child {display:none}
+.roles .fold summary {min-height:52px}
+.roles .fold>summary::after,.fold[open]>summary::after {content:""; font-size:21px; margin-right:.35em}
+.roles .skills div {padding-block:.6rem; margin:0}
+.roles .skills div+div {border-top:var(--rule)}
+.roles .skills dt {color:var(--green)}
+.roles .skills dd {line-height:1.55}
+.roles :is(#education,#awards)>summary {padding-block:.48em}
+.reach .mail-row a {min-height:44px; display:inline-flex; align-items:center; max-width:100%}
+.reach .mail-row button {padding-inline:.2rem; min-width:60px}
+.reach .rg {border-radius:3px; font-size:.69em}
+.profile-help {font-size:.92em; line-height:1.5; color:var(--grey); margin-top:.7em}
+@media (max-width:570px) {
+  .roles .position {padding-block:.62rem}
+  #appointments {padding-bottom:.65rem}
+  .roles .position+.position {border-top:var(--rule)}
+  .reach .mail-row {padding-block:.7em .2em}
+}
+
+/* Bibliography */
+#archive-search {grid-template-columns:1.85fr 1.08fr .94fr .72fr auto; gap:.75rem}
+.archive .byline {font-size:.93em; color:#35485c; margin:.08em 0 .12em}
+.citation[open]+.byline {display:none}
+.citation summary {min-height:34px}
+.archive .results {flex-wrap:wrap; gap:.25em .8em; font-size:1em}
+.archive .tools {line-height:1.35}
+.exports {display:flex; gap:0 1.2rem; align-items:center; flex-wrap:wrap; font-size:.95em}
+.exports a,.paper .tools a {display:inline-flex; align-items:center; gap:.4em; min-height:44px}
+.collection-links {border-top:var(--rule); margin-top:1.25rem; padding-top:.8em; color:#35485c}
+#more[hidden]+.collection-links {border:0; margin-top:0}
+@media (min-width:781px) and (max-width:1040px) {
+  #archive-search {grid-template-columns:1.45fr 1fr .95fr .72fr auto; gap:.4rem}
+  #archive-search :is(select,input,button) {font-size:15px}
+  #archive-search select {padding-inline:.3em}
+}
+@media (max-width:780px) {
+  #archive-search {grid-template-columns:1.3fr 1fr .8fr auto; gap:.6em}
+  #archive-search label:first-child {grid-column:1/-1}
+  .archive .results {margin-top:.5rem; align-items:center}
+  .archive .metrics-source {margin-top:.45em}
+  .archive .results select {font-size:15px}
+}
+@media (max-width:630px) {
+  #archive-search {grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+  #archive-search button {justify-self:end; padding-inline:.35em}
+  #archive-search select {padding-inline:.4em}
+  .archive .results {font-size:15px}
+  .archive .results select {margin:0; max-width:100%}
+}
+@media (max-width:380px) {
+  #archive-search {grid-template-columns:1fr}
+  #archive-search button {justify-self:start}
+}
+
+/* Individual publication records */
+.paper-top {background:var(--wash); padding-block:clamp(24px,3.5vw,52px)}
+.paper-top h1 {font-size:clamp(30px,3.6vw,48px); line-height:1.13; max-width:47ch; text-wrap:pretty}
+.paper-kind {margin:.85em 0; color:#35485c}
+.paper-top .authors {max-width:84ch; margin-top:1em; line-height:1.6; color:var(--ink)}
+.paper-body {display:grid; grid-template-columns:minmax(0,1.9fr) minmax(0,1fr); gap:5%; padding-block:clamp(30px,4vw,64px)}
+.paper-body h2 {font-size:clamp(25px,2.6vw,33px); margin-bottom:.65em}
+.paper-body section h2:not(:first-child) {border-top:var(--rule); margin-top:.95em; padding-top:1em}
+.paper-body p {line-height:1.6; margin:.28em 0}
+.paper-body .tools {gap:0 1.1em; font-size:16px; margin-top:.55em}
+.paper-body .exports {margin-top:.55em}
+.paper-body aside {border-left:var(--rule); padding-left:8%}
+.paper-body aside>a {display:block; padding-block:.82em; line-height:1.42; font-size:.95em}
+.paper-body aside>a+a {border-top:var(--rule)}
+@media (max-width:780px) {
+  .paper-body {display:block}
+  .paper-body aside {padding:1.5em 0 0; border:0; border-top:var(--rule); margin-top:1.5em}
 }

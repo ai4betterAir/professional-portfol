@@ -172,3 +172,62 @@ test('the full archive and appointment details are present in static HTML', () =
   assert.equal(experience.match(/class="location"/g).length,7)
   assert.match(experience,/publications.html#doctoral-thesis-2022/)
 })
+
+test('individual records, structured metadata and reference downloads match the archive', () => {
+  const sitemap=load('sitemap.xml')
+  const archive=load('publications.html')
+  assert.equal(sitemap.match(/<loc>/g).length,data.publications.length+5)
+  for (const p of data.publications) {
+    const path='papers/'+p.id
+    const html=load(path+'.html')
+    const schema=JSON.parse(html.match(/application\/ld\+json">(.+?)<\/script>/)[1])
+    assert.equal(schema.headline,p.title)
+    assert.ok(schema['@type'].includes('ScholarlyArticle'))
+    assert.ok(sitemap.includes('<loc>'+schema.url+'</loc>'))
+    assert.ok(archive.includes('href="'+path+'.html"'))
+    assert.equal(html.match(/name="citation_author"/g).length,p.authors.split(',').length)
+    assert.ok(html.includes('name="citation_publication_date" content="'+p.year))
+    assert.ok(html.includes('rel="canonical" href="'+schema.url+'"'))
+    assert.ok(html.includes('name="citation_title"'))
+    const bib=load(path+'.bib'),ris=load(path+'.ris')
+    assert.match(bib,/^@(article|inproceedings|misc|phdthesis)\{/)
+    assert.ok(bib.includes('{'+p.id+','))
+    assert.ok(ris.includes('TI  - '+p.title+'\n'))
+    assert.equal(ris.match(/^AU  -/gm).length,schema.author.length)
+    if (p.doi) {
+      assert.ok(html.includes('name="citation_doi" content="'+p.doi+'"'))
+      assert.ok(bib.includes('doi = {'+p.doi+'}'))
+      assert.ok(ris.includes('DO  - '+p.doi+'\n'))
+    }
+    for(const [,href] of html.matchAll(/(?:href|src)="([^"]+)"/g)){
+      if (/^(https:|mailto:)/.test(href)) continue
+      const url=new URL(href,'https://portfolio.test/'+path+'.html')
+      const file=url.pathname.slice(1)||'index.html'
+      assert.ok(existsSync('dist/'+file),href)
+      if(url.hash)assert.ok(load(file).includes('id="'+url.hash.slice(1)+'"'),href)
+    }
+    for (const ext of ['.bib','.ris','.html']) assert.equal(load(path+ext),readFileSync(path+ext,'utf8'))
+  }
+  for (const ext of ['.bib','.ris']) {
+    const collection=load('papers/collection'+ext)
+    assert.equal(collection,data.publications.map(p=>load('papers/'+p.id+ext)).join('\n'))
+  }
+})
+
+test('profile links, original artwork, share previews and fallbacks remain usable', () => {
+  for(const name of pages) {
+    const html=load(name+'.html')
+    const share=html.match(/property="og:image" content=".*?assets\/([^"]+)"/)[1]
+    assert.equal(share,'share-'+(name==='index'?'home':name)+'.jpg')
+    assert.ok(existsSync('dist/assets/'+share))
+    assert.equal(html.match(/srcset=/g).length,html.match(/<figcaption>/g).length)
+  }
+  const details=load('papers/nox-dhaka-2012.html')
+  assert.match(details,/href="https:\/\/www.oalib.com\/research\/1364580"/)
+  assert.doesNotMatch(details,/href="https:\/\/doi.org\/10.5923\/j.ajee.20120202.07"/)
+  assert.ok(load('research.html').includes('experience.html#nsw-science'))
+  assert.ok(load('experience.html').includes('id="nsw-science" open'))
+  assert.ok(load('contact.html').includes('researchgate.net/profile/Masrur-Ahmed-3'))
+  assert.ok(load('publications.html').includes('select name="kind"'))
+  assert.ok(load('index.html').includes('Last verified'))
+})

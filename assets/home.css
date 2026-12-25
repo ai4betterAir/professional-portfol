@@ -32,7 +32,7 @@
 .home .columns a {color:inherit; font-weight:400}
 .home .columns a:hover {text-decoration:none}
 .home .columns a:hover h3 {color:var(--green); text-decoration:underline; text-underline-offset:.16em}
-.home .columns img {aspect-ratio:4/3; margin:0; max-height:none}
+.home .columns img {aspect-ratio:1.6; margin:0; max-height:none}
 .home .columns figcaption {padding-top:.36em; margin-bottom:.55em}
 .home .columns h3 {font-size:clamp(20px,2.36vw,29px)}
 .home .columns p {font-size:clamp(16px,1.65vw,18px)}
@@ -73,7 +73,7 @@
   .home .metrics dl {width:100%}
   .home .metrics dd {font-size:clamp(24px,6.3vw,34px)}
   .home .columns h3 {font-size:24px}
-  .home .columns img {aspect-ratio:1.55}
+  .home .columns img {aspect-ratio:1.6}
 }
 @media (min-width:571px) and (max-width:780px) {
   .home .columns>div {display:flow-root}
@@ -89,4 +89,19 @@
 @media print {
   .intro figure {display:none}
   .intro-copy {width:auto; padding:1em 0}
+}
+.home .columns .icon {color:var(--green); width:.8em; height:.8em; vertical-align:-.05em}
+.highlights {margin-top:1.25em; border-top:var(--rule); padding-top:.65em}
+.highlights summary {display:flex; align-items:center; justify-content:space-between; color:var(--ink); list-style:none; font:bold clamp(22px,2.25vw,29px)/1.25 var(--serif)}
+.highlights summary::-webkit-details-marker {display:none}
+.highlights ul {max-width:80ch; margin:.5rem 0}
+
+@media (max-width:780px) {
+  .home .intro-copy {padding-top:1.2rem}
+  .home .intro .bio {margin-block:.7em}
+  .home .intro figure {padding-bottom:.7rem}
+  .home .intro img {height:clamp(192px,55vw,340px)}
+  .home .metrics {padding-block:1em .7em}
+  .home .interests,.home .selected {padding-block:1.35rem}
+  .home .columns {gap:1.1rem; margin-top:1rem}
 }
