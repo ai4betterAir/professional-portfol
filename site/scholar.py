@@ -198,19 +198,37 @@ def decode_html(data, charset=None):
     except UnicodeDecodeError:
         return data.decode('windows-1252')
 
+def read_records(path=DATA):
+    # The scheduled workflow commits only the snapshot and its review.
+    profile = json.loads(path.read_text(encoding='utf-8'))
+    papers = json.loads(path.with_name('publications.json').read_text(encoding='utf-8'))
+    metrics = profile.pop('paperMetrics')
+    for paper in papers:
+        paper.update(metrics.get(paper['id'], {}))
+    profile['publications'] = papers
+    return profile
+
+def save_snapshot(profile, path=DATA):
+    snapshot = {k:v for k,v in profile.items() if k != 'publications'}
+    snapshot['paperMetrics'] = {
+        p['id']:{k:p[k] for k in ('scholarId','scholarCitations') if k in p}
+        for p in profile['publications'] if 'scholarId' in p or 'scholarCitations' in p
+    }
+    path.write_text(json.dumps(snapshot,ensure_ascii=False,indent=2)+'\n', encoding='utf-8')
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--html', type=Path, help='Use an owner-saved public profile page')
     parser.add_argument('--apply', action='store_true', help='Save the validated metrics and matches')
     args = parser.parse_args()
     metrics, rows, more = parse(decode_html(args.html.read_bytes()) if args.html else get_page())
-    profile = json.loads(DATA.read_text())
+    profile = read_records()
     report = reconcile(profile, metrics, rows, more)
     print('Scholar rows',len(rows),'matched',report['matched'],'requiring review',len(report['review']))
     if more or len(rows)==100:
         print('Additional rows may exist. Check an expanded profile before claiming completeness.')
     if args.apply:
-        DATA.write_text(json.dumps(profile,ensure_ascii=False,indent=2)+'\n')
+        save_snapshot(profile)
         Path('site/scholar-review.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
     else:
         print(json.dumps({'metrics':metrics,**report},ensure_ascii=False,indent=2))

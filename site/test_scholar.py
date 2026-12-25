@@ -1,6 +1,25 @@
 import unittest
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from scholar import read_records, save_snapshot
 from copy import deepcopy
 from scholar import PROFILE, parse, reconcile, decode_html
+
+class SectionStorage(unittest.TestCase):
+    def test_snapshot_keeps_reviewed_records_separate(self):
+        with TemporaryDirectory() as folder:
+            snapshot = Path(folder)/'profile.json'
+            publications = Path(folder)/'publications.json'
+            snapshot.write_text('{"paperMetrics":{},"personal":{"name":"Test"}}')
+            papers = '[{"id":"one","title":"Reviewed title","topic":"air-quality"}]'
+            publications.write_text(papers)
+            profile = read_records(snapshot)
+            profile['publications'][0].update(scholarCitations=3,scholarId='example')
+            save_snapshot(profile,snapshot)
+            self.assertNotIn('publications',json.loads(snapshot.read_text()))
+            self.assertEqual(publications.read_text(),papers)
+            self.assertEqual(read_records(snapshot),profile)
 
 def example():
     labels = [('Citations','1,234'),('h-index','13'),('i10-index','16')]

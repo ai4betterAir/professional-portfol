@@ -5,7 +5,7 @@ This directory contains logo files for various institutions (universities, compa
 ## Adding New Logos
 
 1. Place your logo file (SVG, PNG, or JPG) in this directory
-2. Update the corresponding entry in `/src/data/profile.json`
+2. Update the corresponding entry in `/src/data/experience.json` or `/src/data/education.json`
 3. Add the `logo` field with the path: `/src/assets/images/logos/your-logo.svg`
 
 ## Example

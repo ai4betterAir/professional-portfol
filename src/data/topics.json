@@ -1,0 +1,83 @@
+[
+  {
+    "id": "air-quality",
+    "label": "Air quality",
+    "title": "Air Quality Monitoring & Forecasting",
+    "description": "I use satellite observations and weather data to forecast the air quality index. My work also covers short-term pollution forecasts and the calibration of low-cost particulate matter sensors.",
+    "highlight": true,
+    "color": "sky",
+    "overview": "Developing state-of-the-art deep learning models for air quality prediction and monitoring, with focus on real-time forecasting systems and sensor calibration using satellite data and atmospheric variables."
+  },
+  {
+    "id": "deep-learning-hydrology",
+    "label": "Hydrological forecasting",
+    "title": "Deep Learning for Hydrological Predictions",
+    "description": "I combine climate indices, rainfall and other observations to forecast streamflow, soil moisture and flood risk. My doctoral research explored how well these models work across different forecast periods.",
+    "highlight": true,
+    "color": "purple",
+    "overview": "Pioneering hybrid deep learning methods combining multiple architectures (LSTM, GRU, CNN) with feature decomposition techniques (EEMD, CEEMDAN) for accurate hydrological forecasting across various temporal scales."
+  },
+  {
+    "id": "water-resources",
+    "label": "Water resources",
+    "title": "Water Resources & Demand Forecasting",
+    "description": "I study water demand and river health. In the southern Murray–Darling Basin, I worked on estimating monthly irrigation demand from annual totals. My earlier work looked at dissolved oxygen in the Surma River.",
+    "highlight": true,
+    "color": "emerald",
+    "overview": "Developing advanced models for water demand disaggregation, crop coefficient determination, and water quality forecasting to support sustainable water management under climate change scenarios."
+  },
+  {
+    "id": "climate-energy",
+    "label": "Climate and energy",
+    "title": "Climate Science & Energy Forecasting",
+    "description": "I study how errors in weather forecasts affect solar energy estimates. Other projects cover electricity demand, electricity prices and the ultraviolet index.",
+    "highlight": true,
+    "color": "amber",
+    "overview": "Applying advanced ML techniques for solar energy forecasting, cloud cover bias correction, energy consumption prediction, and ultraviolet index modeling with optimization algorithms."
+  },
+  {
+    "id": "remote-sensing",
+    "label": "Remote sensing",
+    "title": "Remote Sensing & Satellite Applications",
+    "description": "I use satellite observations to predict crop yields and examine how growing conditions vary across regions.",
+    "highlight": false,
+    "color": "indigo",
+    "overview": "Leveraging satellite data (MODIS, Sentinel) for crop yield prediction, soil moisture estimation, and vegetation monitoring using machine learning approaches."
+  },
+  {
+    "id": "ocean-climate",
+    "label": "Sea level trends",
+    "title": "Ocean & Sea Level Monitoring",
+    "description": "I have worked on estimating and forecasting long-term sea level trends across the South Pacific.",
+    "highlight": false,
+    "color": "cyan",
+    "overview": "Analyzing and forecasting sea level changes using reanalysis datasets and hybrid deep learning models."
+  },
+  {
+    "id": "materials-engineering",
+    "label": "Materials science",
+    "title": "Materials Science Applications",
+    "description": "I have investigated how the composition of cement composites affects their compressive strength using interpretable machine learning models.",
+    "highlight": false,
+    "color": "rose",
+    "overview": "Applying hybrid intelligence models and SHAP algorithms for material property prediction and parametric analysis."
+  },
+  {
+    "id": "education-analytics",
+    "label": "Education analytics",
+    "title": "Educational Data Analytics",
+    "description": "I study how machine learning can identify students at risk of falling behind and which aspects of their learning help explain a prediction.",
+    "highlight": false,
+    "color": "violet",
+    "overview": "Developing novel multivariate adaptive regression models for student performance prediction."
+  },
+  {
+    "id": "environmental-legacy",
+    "label": "Environmental engineering",
+    "title": "Environmental assessment and civil engineering",
+    "description": "My earlier work in Bangladesh examined air pollution, waste management, environmental impacts and civil engineering.",
+    "highlight": false,
+    "color": "slate",
+    "overview": "Foundational work in environmental impact assessment, solid waste management, and pollution control for industrial and urban areas."
+  }
+]

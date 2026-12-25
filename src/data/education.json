@@ -1,0 +1,24 @@
+[
+  {
+    "degree": "PhD in Applied Artificial Intelligence",
+    "institution": "University of Southern Queensland, Australia",
+    "period": "2019 – 2022",
+    "thesis": "Development of Deep Learning Hybrid Models for Hydrological Predictions",
+    "logo": "/src/assets/images/logos/usq.svg",
+    "paper": "doctoral-thesis-2022"
+  },
+  {
+    "degree": "MSc in Civil & Environmental Engineering",
+    "institution": "Shahjalal University of Science & Technology",
+    "period": "2011 – 2017",
+    "thesis": "Development of ANN model to predict the DO concentration of the Surma River",
+    "logo": "/src/assets/images/logos/sust.svg"
+  },
+  {
+    "degree": "BSc in Civil & Environmental Engineering",
+    "institution": "Shahjalal University of Science & Technology",
+    "period": "2005 – 2009",
+    "thesis": "",
+    "logo": "/src/assets/images/logos/sust.svg"
+  }
+]

@@ -1,0 +1,158 @@
+{
+  "intro": "My work spans atmospheric science, water resource modelling and civil engineering education.",
+  "appointments": [
+    {
+      "title": "Scientist, Climate & Atmospheric Science",
+      "organization": "NSW Department of Climate Change, Energy, the Environment and Water",
+      "location": "Lidcombe, New South Wales, Australia (Hybrid)",
+      "period": "JAN/2024 – Present",
+      "type": "Full-time",
+      "description": "I develop air quality forecasts and model emissions from wood heaters and vehicle activity across New South Wales.",
+      "highlights": [],
+      "logo": "/src/assets/images/logos/nsw-dcceew.svg",
+      "id": "nsw-science",
+      "additional": "I developed PM₂.₅ and ozone forecasts for the next 3–12 hours and built a dashboard to help NSW teams interpret them. I combine monitoring data with weather and atmospheric model forecasts."
+    },
+    {
+      "title": "Postdoctoral Research Fellow",
+      "organization": "University of Melbourne",
+      "location": "Melbourne, Victoria, Australia",
+      "period": "FEB/2022 – JAN/2024",
+      "type": "Full-time",
+      "description": "I developed a method to estimate monthly irrigation demand from annual totals for the southern Murray–Darling Basin. This work was part of the ARC Linkage project on water availability and demand.",
+      "highlights": [
+        "Developed a monthly water demand model from annual demand",
+        "Probabilistic deep learning model for water demand prediction",
+        "Crop Coefficient (Kc) determination",
+        "Water demand under global warming scenarios",
+        "Reviewing Kc values for Australian crops",
+        "Using the output of agricultural water market of sMDB"
+      ],
+      "logo": "/src/assets/images/logos/unimelb.svg"
+    },
+    {
+      "title": "Doctoral Researcher",
+      "organization": "University of Southern Queensland",
+      "location": "Springfield Lakes, Queensland, Australia (On-site)",
+      "period": "FEB/2019 – FEB/2022",
+      "type": "Full-time",
+      "description": "I developed hybrid deep learning models to forecast water levels, rainfall and soil moisture in the Murray–Darling Basin.",
+      "supervisor": "Prof Dr Ravinesh C Deo, USQ, AUS",
+      "skills": [
+        "PyTorch"
+      ],
+      "highlights": [
+        "Predicting hydrological variables (water level, rainfall, and soil moisture)",
+        "Developed hybrid deep learning models (i.e., LSTM, GRU, CNN-LSTM)",
+        "Worked with multiple ML methods (i.e., MLA, MARS, SVR and RF)",
+        "Applied multiple feature selection approaches (i.e., PSO, GA and GWO)",
+        "Used different feature decomposition methods (EEMD and CEEMDAN)",
+        "Used different datasets from ECMWF, GCM, AWRA, SILO and BOM"
+      ],
+      "logo": "/src/assets/images/logos/usq.svg"
+    },
+    {
+      "title": "Research Intern",
+      "organization": "CS Energy",
+      "location": "Brisbane, Queensland, Australia",
+      "period": "FEB/2021",
+      "type": "Internship",
+      "description": "I compared methods for correcting bias in cloud cover forecasts from the Global Forecast System at Queensland solar farms.",
+      "supervisors": {
+        "academic": "Prof Dr Ravinesh C Deo, USQ, AUS",
+        "industry": "Yanshan YU, Sr Quantitative Risk Analyst, CS Energy"
+      },
+      "highlights": [
+        "Developed cutting edge machine learning models for bias correction of cloud cover",
+        "Used Global Forecast System Model datasets for solar farms of QLD, Australia"
+      ],
+      "logo": "/src/assets/images/logos/cs-energy.svg"
+    },
+    {
+      "title": "Research Assistant, Sea Level Forecasting",
+      "organization": "University of Southern Queensland",
+      "location": "Queensland, Australia",
+      "period": "NOV/2020 – OCT/2021",
+      "description": "I combined satellite observations and reanalysis data to forecast mean sea level and study long-term trends in the South Pacific.",
+      "logo": "/src/assets/images/logos/usq.svg"
+    },
+    {
+      "title": "Research Assistant, Water Quality",
+      "organization": "Shahjalal University of Science and Technology",
+      "location": "Sylhet, Bangladesh",
+      "period": "JUL/2012 – JUN/2013",
+      "description": "I developed a neural network to estimate dissolved oxygen in the Surma River from water quality measurements.",
+      "logo": "/src/assets/images/logos/sust.svg"
+    },
+    {
+      "title": "Assistant Professor",
+      "organization": "Leading University",
+      "location": "Sylhet, Bangladesh",
+      "period": "NOV/2013 – MAR/2022",
+      "type": "Full-time",
+      "description": "I taught hydrology, fluid mechanics, water resources engineering and research methods. I also led research projects and served as acting head of Civil Engineering.",
+      "highlights": [],
+      "logo": "/src/assets/images/logos/leading-university.svg"
+    },
+    {
+      "title": "Adviser, Leading University Sports Club",
+      "organization": "Leading University",
+      "location": "Sylhet, Bangladesh",
+      "period": "OCT/2014 – JUN/2018",
+      "type": "Full-time",
+      "description": "Led and advised the university sports club, organizing tournaments and team building activities.",
+      "highlights": [],
+      "logo": "/src/assets/images/logos/leading-university.svg"
+    },
+    {
+      "title": "Head, Civil Engineering Self-Assessment Committee",
+      "organization": "Leading University",
+      "location": "Sylhet, Bangladesh",
+      "period": "APR/2017 – APR/2018",
+      "type": "Contract",
+      "description": "Led the self-assessment committee for departmental evaluation and quality assurance.",
+      "highlights": [],
+      "logo": "/src/assets/images/logos/leading-university.svg"
+    },
+    {
+      "title": "Acting Head, Department of Civil Engineering",
+      "organization": "Leading University",
+      "location": "Sylhet, Bangladesh",
+      "period": "JAN/2015 – JAN/2018",
+      "type": "Full-time",
+      "description": "Served as acting department head, overseeing academic programs, faculty coordination, and departmental administration.",
+      "highlights": [],
+      "logo": "/src/assets/images/logos/leading-university.svg"
+    },
+    {
+      "title": "Assistant Proctor",
+      "organization": "Leading University",
+      "location": "Sylhet, Bangladesh",
+      "period": "JAN/2014 – JAN/2017",
+      "type": "Full-time",
+      "description": "Maintained discipline and coordinated student affairs across the university.",
+      "highlights": [],
+      "logo": "/src/assets/images/logos/leading-university.svg"
+    },
+    {
+      "title": "Senior Lecturer",
+      "organization": "Leading University",
+      "location": "Sylhet, Bangladesh",
+      "period": "NOV/2011 – NOV/2013",
+      "type": "Full-time",
+      "description": "Taught undergraduate civil engineering courses and supervised student research projects.",
+      "highlights": [],
+      "logo": "/src/assets/images/logos/leading-university.svg"
+    },
+    {
+      "title": "Lecturer",
+      "organization": "Leading University",
+      "location": "Sylhet, Bangladesh",
+      "period": "NOV/2009 – NOV/2011",
+      "type": "Full-time",
+      "description": "Taught undergraduate civil engineering courses and participated in departmental activities.",
+      "highlights": [],
+      "logo": "/src/assets/images/logos/leading-university.svg"
+    }
+  ]
+}

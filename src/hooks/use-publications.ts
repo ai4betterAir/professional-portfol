@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { useKV } from '@github/spark/hooks'
-import profileData from '../data/profile.json'
+import profileData from '../data/portfolio.js'
 
 export interface Publication {
   id: string

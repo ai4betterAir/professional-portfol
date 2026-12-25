@@ -1,0 +1,53 @@
+{
+  "intro": "How far ahead can we forecast air pollution, river levels and water demand?",
+  "areas": [
+    {
+      "id": "air-quality",
+      "description": "Forecasting pollution and calibrating low-cost particle sensors.",
+      "question": "How can we improve estimates where reference monitors are scarce?",
+      "method": "I compare low-cost sensors against reference instruments and combine satellite data with weather observations.",
+      "result": "In NSW tests, a Bayesian calibration model reduced PurpleAir errors relative to the US EPA correction, including at sites without a local reference monitor.",
+      "example": "bayesian-purpleair-2024"
+    },
+    {
+      "id": "emissions",
+      "name": "Emissions modelling",
+      "description": "Mapping emissions from wood heaters and vehicle traffic across NSW.",
+      "question": "How do road traffic and residential heating affect NSW emissions?",
+      "method": "I combine vehicle activity, weather, population and household data to estimate emissions across the state.",
+      "result": "The estimates describe where and when emissions occur, providing inputs for air quality modelling and government planning."
+    },
+    {
+      "id": "deep-learning-hydrology",
+      "description": "Predicting streamflow, soil moisture and flood risk.",
+      "question": "How far ahead can river flows and soil moisture be predicted?",
+      "method": "I tested recurrent networks, signal decomposition and feature selection using climate, rainfall and satellite data.",
+      "result": "The models produced forecasts at different lead times for the Murray–Darling Basin, supporting river monitoring and early warning research.",
+      "example": "streamflow-boruta-2021"
+    },
+    {
+      "id": "water-resources",
+      "description": "Estimating irrigation demand and monitoring river health.",
+      "question": "How can annual irrigation totals inform monthly planning?",
+      "method": "I modelled nine irrigation activities and compared the estimates with measured river diversions.",
+      "result": "The method produced monthly demand estimates for seven regions in the southern Murray–Darling Basin.",
+      "example": "water-demand-2024"
+    },
+    {
+      "id": "climate-energy",
+      "description": "Studying how weather forecasts affect solar energy estimates.",
+      "question": "How do cloud forecast errors affect solar power planning?",
+      "method": "I used kernel ridge regression to correct bias in Global Forecast System cloud forecasts.",
+      "result": "The work produced corrected cloud forecasts for solar farms in Queensland, where changes in cloud cover affect expected generation.",
+      "example": "solar-bias-correction-2023"
+    },
+    {
+      "id": "remote-sensing",
+      "description": "Using satellite data to predict crop yields.",
+      "question": "What can satellite observations tell us about crop yields?",
+      "method": "I combined satellite predictors with kernel ridge regression for wheat and random forests for tea.",
+      "result": "The studies produced crop yield predictions that can be compared across growing regions and seasons.",
+      "example": "wheat-yield-2022"
+    }
+  ]
+}

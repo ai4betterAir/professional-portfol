@@ -1,0 +1,28 @@
+{
+  "programming": [
+    "Python",
+    "R",
+    "MATLAB",
+    "SQL"
+  ],
+  "frameworks": [
+    "TensorFlow",
+    "PyTorch",
+    "Torch",
+    "Keras",
+    "Theano"
+  ],
+  "tools": [
+    "Git",
+    "AWS",
+    "PySpark",
+    "Microsoft Azure",
+    "Power BI",
+    "MySQL"
+  ],
+  "languages": [
+    "English",
+    "Bengali",
+    "Hindi"
+  ]
+}

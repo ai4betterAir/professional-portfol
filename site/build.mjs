@@ -1,3 +1,4 @@
+import profile from '../src/data/portfolio.js'
 import { reference, kinds } from './references.mjs'
 import { renderMetrics } from './metrics.mjs'
 import { readFileSync, writeFileSync, cpSync, mkdirSync, rmSync, existsSync } from 'node:fs'
@@ -5,7 +6,22 @@ import { basename } from 'node:path'
 import assert from 'node:assert/strict'
 
 const read = path => readFileSync(path, 'utf8')
-const profile = JSON.parse(read('src/data/profile.json'))
+const {home, contact, researchPage} = profile
+for (const [section,items,fields] of [
+  ['experience',profile.experience,['title','organization','period','description']],
+  ['education',profile.education,['degree','institution','period']],
+  ['training',profile.training,['name']],
+  ['topics',profile.researchFocusAreas,['id','label','title']],
+  ['research',researchPage.areas,['id','description','question','method','result']]
+]) {
+  assert.ok(Array.isArray(items),section+' must be a list')
+  for (const [index,item] of items.entries()) {
+    for (const key of fields) assert.ok(typeof item[key]==='string' && item[key].trim(),section+' item '+(index+1)+' needs '+key)
+  }
+}
+for (const items of [profile.memberships,profile.awards,profile.research.roles,...Object.values(profile.skills)]) {
+  assert.ok(Array.isArray(items) && items.every(item=>typeof item==='string' && item.trim()),'Expected a list of text entries')
+}
 const { personal, research, experience, education, publications, researchFocusAreas: topics } = profile
 const { email, workEmail, linkedin } = personal.contact
 const base = 'https://ai4betterair.github.io/professional-portfol/'
@@ -34,7 +50,15 @@ const icons = {
   up: 'M16 28V4M6 14 16 4l10 10'
 }
 const icon = key => `<svg class="icon" width="20" height="20" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${icons[key]}"/></svg>`
-const researchGate='https://www.researchgate.net/profile/Masrur-Ahmed-3'
+const researchGate=contact.researchGate
+for (const url of [researchGate,scholar,orcid,'https://'+linkedin]) assert.equal(new URL(url).protocol,'https:')
+for (const address of [email,workEmail]) assert.match(address,/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/)
+for (const item of home.highlights) assert.match(item.href,/^[a-z0-9/-]+\.html(?:#[a-z0-9-]+)?$/)
+for (const item of [...topics,...researchPage.areas,...home.interests]) assert.match(item.id,/^[a-z0-9-]+$/)
+assert.equal(new Set(topics.map(t=>t.id)).size,topics.length)
+assert.equal(experience.filter(r=>r.id==='nsw-science').length,1)
+for (const role of experience) if(role.id) assert.match(role.id,/^[a-z0-9-]+$/)
+
 person.sameAs.push(researchGate)
 const profiles = [['Google Scholar',scholar],['ORCID',orcid],['LinkedIn','https://'+linkedin]]
 const badges = [icon('scholar'),'<span aria-hidden="true" class="badge">iD</span>','<span aria-hidden="true" class="badge linkedin">in</span>']
@@ -46,6 +70,7 @@ rmSync('dist', {recursive:true, force:true})
 mkdirSync('dist/assets', {recursive:true})
 cpSync('site/assets', 'dist/assets', {recursive:true})
 for (const role of [...experience, ...education]) {
+  if (!role.logo) continue
   const logo = basename(role.logo)
   cpSync('src/assets/images/logos/' + logo, 'dist/assets/' + logo)
 }
@@ -54,9 +79,11 @@ assert.equal(new Set(publications.map(p=>p.id)).size, publications.length)
 assert.deepEqual(topics.flatMap(t=>t.papers).sort(), publications.map(p=>p.id).sort())
 for (const p of publications) {
   assert.ok(Object.hasOwn(kinds,p.type))
+  assert.match(String(p.year),/^\d{4}$/)
+  for (const field of ['title','authors','journal']) assert.ok(p[field]?.trim(),p.id+' needs '+field)
   assert.match(p.id,/^[a-z0-9-]+$/)
   if (p.record) assert.equal(new URL(p.record).protocol,'https:')
-  if (p.doi) assert.match(p.doi, /^10\.\d{4,9}\/\S+$/)
+  if (p.doi) assert.match(p.doi, /^10\.\d{4,9}\/[^\s"<>]+$/)
   if (p.url) assert.equal(new URL(p.url).protocol, 'https:')
 }
 
@@ -95,7 +122,7 @@ function page(name, description, main, record) {
   const nav = Object.entries(pages)
     .map(([key,url])=>`<a href="${url}"${key===name?' aria-current="page"':''}>${key}</a>`).join(' ')
 
-  const title = record ? record.p.title+' | Dr Masrur Ahmed' : name==='Home' ? 'Dr Masrur Ahmed | Climate & Atmospheric Science' : name + ' | Dr Masrur Ahmed'
+  const title = record ? record.p.title+' | '+personal.name : name==='Home' ? personal.name+' | Climate & Atmospheric Science' : name + ' | '+personal.name
   const schema = JSON.stringify(record?.schema || {'@context':'https://schema.org','@type':name==='Home'?'ProfilePage':'WebPage',
     url:base+path, name:title, mainEntity:person}).replaceAll('<','\\u003c')
   const pageAssets = name==='Home'
@@ -106,7 +133,7 @@ function page(name, description, main, record) {
     : ''
   const metadata=record ? Object.entries(record.meta).flatMap(([key,values])=>[values].flat().filter(Boolean)
     .map(v=>`<meta name="citation_${key}" content="${esc(v)}">`)).join('\n  ')+'\n  ' : verification
-  const fields = {pageAssets,cover:name.toLowerCase(),coverAlt:esc(covers[name]),metadata,ogType:record?'article':'website',
+  const fields = {name:esc(personal.name),footerLocation:esc(contact.footerLocation),pageAssets,cover:name.toLowerCase(),coverAlt:esc(covers[name]),metadata,ogType:record?'article':'website',
     download:icon('download'),layout:record?'detail paper':name==='Home'?'home':'detail '+(name==='Contact'?'connect':name.toLowerCase()),nav, title:esc(title), description:esc(description), url:base+path, base, main:record ? main : main+'\n'+cvBanner(name), schema,
     year:new Date().getUTCFullYear()}
   let html=template.replace(/\{\{(\w+)\}\}/g, (_,key)=>fields[key])
@@ -115,16 +142,7 @@ function page(name, description, main, record) {
 }
 const searchPaper = p => 'https://scholar.google.com/scholar?q=' + encodeURIComponent(p.title)
 
-const selected = [
-  ['tsp-prediction-2025','Explainable deep learning for suspended particle prediction'],
-  ['advanced-aqi-2024','Forecasting air quality with satellite-derived variables'],
-  ['streamflow-boruta-2021', 'Hybrid deep learning for streamflow forecasting']
-]
-const interests = [
-  ['Air quality','Forecasting pollution from ground sensors, satellites and weather models.','air-quality'],
-  ['Emissions modelling','Mapping emissions from vehicle traffic and household wood heaters.','emissions'],
-  ['Water resources','Predicting streamflow and irrigation demand in a changing climate.','water-resources']
-]
+const {interests,selected} = home
 page('Home',personal.bio,`
 <section class="intro">
   <div class="intro-copy">
@@ -141,29 +159,27 @@ page('Home',personal.bio,`
 ${renderMetrics(research.scholar,scholar,esc,publications.length)}
 <section class="interests">
   <div class="heading"><h2>Research areas</h2><a href="research.html">All research ${icon('right')}</a></div>
-  <div class="columns">${interests.map(([name,description,id])=>`
+  <div class="columns">${interests.map(({name,description,id})=>`
     <div>
       <a href="research.html#${id}" aria-labelledby="topic-${id}">
-        <h3 id="topic-${id}">${name} ${icon('right')}</h3>
+        <h3 id="topic-${id}">${esc(name)} ${icon('right')}</h3>
       </a>
-      <p>${description}</p>
+      <p>${esc(description)}</p>
     </div>`).join('')}
   </div>
   <details class="highlights"><summary>Research highlights</summary>
     <ul>
-      <li><a href="papers/ensemble-air-nowcast-2025.html">Air quality forecasts</a> · I built a system to predict PM₂.₅ and ozone 3–12 hours ahead and a dashboard for NSW decision-makers.</li>
-      <li><a href="experience.html#nsw-science">NSW emissions</a> · I use weather, population and household data to estimate emissions from wood heaters and road traffic.</li>
-      <li><a href="papers/water-demand-2024.html">Irrigation demand</a> · I developed a method to estimate monthly water use across seven regions of the southern Murray–Darling Basin.</li>
+      ${home.highlights.map(h=>`<li><a href="${h.href}">${esc(h.label)}</a> · ${esc(h.text)}</li>`).join('\n      ')}
     </ul>
   </details>
 </section>
 <section class="selected">
   <div class="heading"><h2>Selected publications</h2><a href="publications.html">All publications ${icon('right')}</a></div>
-  ${selected.map(([id,label])=>{
+  ${selected.map(({id,label})=>{
     const paper = publications.find(p=>p.id===id)
     assert(paper.doi)
-    return `<a class="selection" href="${byId.get(id).external}" aria-label="${esc(paper.title)}" title="${esc(paper.title)}">
-      <span class="year">${paper.year}</span><span><strong>${label}</strong><cite>${esc(paper.journal)}</cite></span>${arrow}</a>`
+    return `<a class="selection" href="${esc(byId.get(id).external)}" aria-label="${esc(paper.title)}" title="${esc(paper.title)}">
+      <span class="year">${paper.year}</span><span><strong>${esc(label)}</strong><cite>${esc(paper.journal)}</cite></span>${arrow}</a>`
   }).join('')}
 </section>`)
 
@@ -172,59 +188,35 @@ const indexLinks = (title, entries) => `<aside class="contents" aria-label="${ti
   <button type="button" hidden aria-expanded="false" aria-controls="contents-links">${title}</button>
   <div id="contents-links"><p>${title}</p>${entries.map(([id,label])=>`<a href="#${id}">${esc(label)}</a>`).join('')}</div>
 </aside>`
-const topicNames={
-  'air-quality':'Air quality',
-  'deep-learning-hydrology':'Hydrological forecasting',
-  'water-resources':'Water resources',
-  'climate-energy':'Climate and energy',
-  'remote-sensing':'Remote sensing',
-  'ocean-climate':'Sea level trends',
-  'materials-engineering':'Materials science',
-  'education-analytics':'Education analytics',
-  'environmental-legacy':'Environmental engineering'
-}
-const studies = [
-  ['air-quality','Forecasting pollution and calibrating low-cost particle sensors.'],
-  ['emissions','Mapping emissions from wood heaters and vehicle traffic across NSW.'],
-  ['deep-learning-hydrology','Predicting streamflow, soil moisture and flood risk.'],
-  ['water-resources','Estimating irrigation demand and monitoring river health.'],
-  ['climate-energy','Studying how weather forecasts affect solar energy estimates.'],
-  ['remote-sensing','Using satellite data to predict crop yields.']
-]
-const findings={
-  'air-quality':['How can we improve estimates where reference monitors are scarce?', 'I compare low-cost sensors against reference instruments and combine satellite data with weather observations.', 'In NSW tests, a Bayesian calibration model reduced PurpleAir errors relative to the US EPA correction, including at sites without a local reference monitor.', 'bayesian-purpleair-2024'],
-  emissions:['How do road traffic and residential heating affect NSW emissions?', 'I combine vehicle activity, weather, population and household data to estimate emissions across the state.', 'The estimates describe where and when emissions occur, providing inputs for air quality modelling and government planning.'],
-  'deep-learning-hydrology':['How far ahead can river flows and soil moisture be predicted?', 'I tested recurrent networks, signal decomposition and feature selection using climate, rainfall and satellite data.', 'The models produced forecasts at different lead times for the Murray–Darling Basin, supporting river monitoring and early warning research.', 'streamflow-boruta-2021'],
-  'water-resources':['How can annual irrigation totals inform monthly planning?', 'I modelled nine irrigation activities and compared the estimates with measured river diversions.', 'The method produced monthly demand estimates for seven regions in the southern Murray–Darling Basin.', 'water-demand-2024'],
-  'climate-energy':['How do cloud forecast errors affect solar power planning?', 'I used kernel ridge regression to correct bias in Global Forecast System cloud forecasts.', 'The work produced corrected cloud forecasts for solar farms in Queensland, where changes in cloud cover affect expected generation.', 'solar-bias-correction-2023'],
-  'remote-sensing':['What can satellite observations tell us about crop yields?', 'I combined satellite predictors with kernel ridge regression for wheat and random forests for tea.', 'The studies produced crop yield predictions that can be compared across growing regions and seasons.', 'wheat-yield-2022']
-}
-function studyDetail(id) {
-  const [question,method,result,example]=findings[id]
+const topicNames=Object.fromEntries(topics.map(t=>[t.id,t.label]))
+const studies=researchPage.areas
+function studyDetail({question,method,result,example}) {
   return `<p><strong>${esc(question)}</strong></p><p>${esc(method)}</p><p>${esc(result)}</p>${example?`<a class="study-link" href="${byId.get(example).path}">Featured study ${icon('right')}</a>`:''}`
 }
-const other = topics.filter(t=>!studies.some(([id])=>id===t.id))
+const other = topics.filter(t=>!studies.some(area=>area.id===t.id))
 const topicLink = t => `publications.html?topic=${t.id}`
-const fold = (id,title,body) => `<details class="fold" id="${id}"><summary>${title}</summary><div>${body}</div></details>`
+const fold = (id,title,body) => `<details class="fold" id="${id}"><summary>${esc(title)}</summary><div>${body}</div></details>`
 page('Research','Environmental forecasting, atmospheric emissions, hydrology and applications of machine learning.',`
-${introduction('Research',`<p>How far ahead can we forecast air pollution, river levels and water demand?</p>
+${introduction('Research',`<p>${esc(researchPage.intro)}</p>
 <a class="action" href="publications.html">View publications ${icon('right')}</a>`)}
 <div class="frame studies">
   <h2>Research areas</h2>
-  <div class="study-grid">${studies.map(([id,description])=>{
+  <div class="study-grid">${studies.map(area=>{
+    const {id,description}=area
     const topic=topics.find(t=>t.id===id)
-    const title=topicNames[id] || 'Emissions modelling'
+    assert(topic || id==='emissions','Unknown research area '+id)
+    const title=topic?.label || area.name
     const target=topic ? topicLink(topic) : 'experience.html#nsw-science'
     return `<section id="${id}">
-      <details class="study-note"><summary>${title}</summary>
-        ${studyDetail(id)}
+      <details class="study-note"><summary>${esc(title)}</summary>
+        ${studyDetail(area)}
       </details>
-      <p>${description}</p>
+      <p>${esc(description)}</p>
       <a class="action" href="${target}">${topic ? topic.papers.length+' publications' : 'My work in NSW'} ${icon('right')}</a>
     </section>`
   }).join('')}</div>
   <section class="other"><h2>Other research</h2>
-    <div>${other.map(t=>`<a id="${t.id}" href="${topicLink(t)}" title="${esc(t.description)}">${topicNames[t.id] || esc(t.title)} ${icon('right')}</a>`).join('')}</div>
+    <div>${other.map(t=>`<a id="${t.id}" href="${topicLink(t)}" title="${esc(t.description)}">${esc(t.label || t.title)} ${icon('right')}</a>`).join('')}</div>
   </section>
   ${fold('editorial','Editorial roles',list(research.roles))}
 </div>`)
@@ -250,7 +242,7 @@ function publication(p) {
   const r=byId.get(p.id)
   const {topic,location,authors,path}=r
   const preview=authors.length>3 ? [authors[0],authors.find(a=>/Masrur Ahmed|^AAM? Ahmed$|^A\.A\.M\. Ahmed$/i.test(a)&&a!==authors[0])||authors[1]] : authors
-  return `<article id="${p.id}" data-year="${p.year}" data-topic="${topic.id}" data-kind="${p.type}" data-doi="${p.doi||''}" data-keywords="${esc(r.terms+' '+topic.title)}">
+  return `<article id="${p.id}" data-year="${p.year}" data-topic="${topic.id}" data-kind="${p.type}" data-doi="${esc(p.doi||'')}" data-keywords="${esc(r.terms+' '+topic.title)}">
     <h3><a href="${path}">${esc(p.title)}</a></h3>
     <details class="citation"><summary title="Show authors and export citations"><cite>${esc(p.journal)}</cite></summary>
       <p class="authors">${authorLine(authors)}</p>
@@ -299,7 +291,7 @@ const years = [...new Set(publications.map(p=>p.year))].sort((a,b)=>b-a)
 page('Publications','Search research papers by year, author, topic, journal or title. Open publication records and copy citations.',`
 ${introduction('Publications',`<p>Research articles, conference papers and theses</p>
   <a class="action" href="${esc(scholar)}">Google Scholar ${arrow}</a>
-  <a class="action" href="${orcid}">ORCID ${arrow}</a>`)}
+  <a class="action" href="${esc(orcid)}">ORCID ${arrow}</a>`)}
 ${renderMetrics(research.scholar,scholar,esc,publications.length)}
 <div class="frame archive">
   <form id="archive-search" role="search" hidden>
@@ -323,12 +315,12 @@ ${renderMetrics(research.scholar,scholar,esc,publications.length)}
   <div class="exports collection-links">Download all references ${downloads('collection')}</div>
 </div>`)
 
-const period = str => str.replace(/([A-Z])([A-Z]{2})\//g, (_,a,b)=>a+b.toLowerCase()+' ')
+const period = str => esc(str).replace(/([A-Z])([A-Z]{2})\//g, (_,a,b)=>a+b.toLowerCase()+' ')
 const leading = experience.filter(x=>x.organization==='Leading University')
-const monthKey = s => Number(s.slice(-4))*12 + 'JANFEBMARAPRMAYJUNJULAUGSEPOCTNOVDEC'.indexOf(s.slice(0,3))/3
+const monthKey = s => s==='Present' ? Infinity : Number(s.slice(-4))*12 + 'JANFEBMARAPRMAYJUNJULAUGSEPOCTNOVDEC'.indexOf(s.slice(0,3).toUpperCase())/3
 const order = (a,b)=>monthKey(a)-monthKey(b)
 const dates = leading.flatMap(r=>r.period.split(' – ')).sort(order)
-const careerSpan = period(dates[0]+' – '+dates.at(-1))
+const careerSpan = dates[0]+' – '+dates.at(-1)
 const dateRail = (item,body) => `<div class="position">
   <div class="date">${period(item.period)}</div>
   <div>${body}</div>
@@ -338,27 +330,27 @@ const careerSections = [
   ['training','Training'],['awards','Recognition'],['memberships','Memberships']
 ]
 page('Experience','Professional appointments, academic qualifications, skills and awards of Dr Masrur Ahmed.',`
-${introduction('Experience',`<p>My work spans atmospheric science, water resource modelling and civil engineering education.</p>
+${introduction('Experience',`<p>${esc(profile.experienceIntro)}</p>
   <a class="primary" href="${cv}" download>Download CV ↓</a>`)}
 <div class="frame timeline">
   ${indexLinks('On this page',careerSections)}
   <div class="roles">
     <section id="appointments"><h2>Appointments</h2>
-      ${experience.filter(r=>!leading.includes(r)).map(r=>dateRail(r,`<details class="role-info"${r===experience[0]?' id="nsw-science" open':''}>
-        <summary>${esc(r.title==='APR.Intern'?'Research Intern':r.title)}</summary>
+      ${experience.filter(r=>!leading.includes(r)).map(r=>dateRail(r,`<details class="role-info"${r.id?` id="${r.id}"`:''}${r===experience[0]?' open':''}>
+        <summary>${esc(r.title)}</summary>
         <p>${esc(r.description)}</p>
-        ${r===experience[0]?'<p>I developed PM₂.₅ and ozone forecasts for the next 3–12 hours and built a dashboard to help NSW teams interpret them. I combine monitoring data with weather and atmospheric model forecasts.</p>':''}</details>
-        <p>${esc(r.organization)}</p><p class="location">${esc(r.location.split(' (')[0].replace('New South Wales','NSW'))}</p>`)).join('')}
-      ${dateRail({period:careerSpan},`<h3>Teaching and academic leadership</h3>
+        ${r.additional?`<p>${esc(r.additional)}</p>`:''}</details>
+        <p>${esc(r.organization)}</p><p class="location">${esc((r.location||'').split(' (')[0].replace('New South Wales','NSW'))}</p>`)).join('')}
+      ${leading.length?dateRail({period:careerSpan},`<h3>Teaching and academic leadership</h3>
         <p>Leading University</p><p class="location">Sylhet, Bangladesh</p>
         <details class="leading"><summary><span>View ${leading.length} appointments</span><span>Hide ${leading.length} appointments</span></summary>
         ${leading.sort((a,b)=>order(b.period.split(' – ')[0],a.period.split(' – ')[0])).map(r=>`<h3>${esc(r.title)}</h3><p class="muted">${period(r.period)}</p><p>${esc(r.description)}</p>`).join('')}
-        </details>`)}
+        </details>`):''}
     </section>
     ${fold('education','Education',education.map(e=>dateRail(e,`<h3>${esc(e.degree)}</h3><p>${esc(e.institution)}</p>
-      ${e.thesis?`<p class="thesis">${e.degree.startsWith('PhD')?`<a href="publications.html#doctoral-thesis-2022">${esc(e.thesis)} ${icon('right')}</a>`:esc(e.thesis)}</p>`:''}`)).join(''))}
-    ${fold('skills','Skills and languages',`<dl class="skills">${Object.entries(profile.skills).map(([key,items])=>`<div><dt>${({programming:'Programming',frameworks:'Frameworks',tools:'Tools and platforms',languages:'Languages'})[key]}</dt><dd>${esc(items.join(', '))}</dd></div>`).join('')}</dl>`)}
-    ${fold('training','Training',list(profile.training.map(t=>[t.name,t.date].filter(Boolean).join(' · '))))}
+      ${e.thesis?`<p class="thesis">${e.paper?`<a href="publications.html#${esc(e.paper)}">${esc(e.thesis)} ${icon('right')}</a>`:esc(e.thesis)}</p>`:''}`)).join(''))}
+    ${fold('skills','Skills and languages',`<dl class="skills">${Object.entries(profile.skills).map(([key,items])=>`<div><dt>${({programming:'Programming',frameworks:'Frameworks',tools:'Tools and platforms',languages:'Languages'})[key] ?? esc(key)}</dt><dd>${esc(items.join(', '))}</dd></div>`).join('')}</dl>`)}
+    ${fold('training','Training',list(profile.training.map(t=>[t.name,t.showOrganizer ? t.organizer : '',t.date].filter(Boolean).join(' · '))))}
     ${fold('awards','Recognition',list(profile.awards.filter(x=>!x.includes('Declined'))))}
     ${fold('memberships','Memberships',list(profile.memberships))}
   </div>
@@ -369,8 +361,8 @@ const address = (title,value) => `<div class="mail-row">
   <button type="button" aria-label="Copy ${value}" title="Copy address" data-email="${value}" hidden>${icon('copy')} Copy</button><span role="status"></span>
 </div>`
 page('Contact','Contact Dr Masrur Ahmed in Sydney for research collaboration and professional enquiries.',`
-${introduction('Contact',`<p>I welcome research collaborations on air quality, emissions modelling, water resources and applied machine learning.</p>
-  <strong>${icon('pin')} Sydney, New South Wales, Australia</strong>`)}
+${introduction('Contact',`<p>${esc(contact.intro)}</p>
+  <strong>${icon('pin')} ${esc(contact.location)}</strong>`)}
 <div class="frame reach">
   <section><h2>Email</h2>
     ${address('Research and collaboration',email)}
@@ -378,7 +370,7 @@ ${introduction('Contact',`<p>I welcome research collaborations on air quality, e
   </section>
   <section><h2>Professional profiles</h2>
     ${profiles.map(([name,url],i)=>`<a href="${esc(url)}">${badges[i]} ${name} ${arrow}</a>`).join('')}
-    <a href="${researchGate}"><span class="badge rg" aria-hidden="true">RG</span> ResearchGate ${arrow}</a>
+    <a href="${esc(researchGate)}"><span class="badge rg" aria-hidden="true">RG</span> ResearchGate ${arrow}</a>
     <p class="profile-help">If a profile requires sign-in, <a href="publications.html">browse my publications ${icon('right')}</a> or email me for a paper.</p>
   </section>
 </div>`)

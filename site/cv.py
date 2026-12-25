@@ -6,7 +6,13 @@ from reportlab.lib.pagesizes import A4
 from reportlab.pdfgen import canvas
 from reportlab.lib.utils import simpleSplit
 
-profile = json.loads(Path('src/data/profile.json').read_text())
+def section(name):
+    return json.loads(Path('src/data', name+'.json').read_text(encoding='utf-8'))
+
+profile = {key:section(key) for key in ('education','skills','memberships','publications')}
+profile['experience'] = section('experience')['appointments']
+profile['personal'] = {'contact':section('contact'), 'bio':section('home')['bio']}
+profile['research'] = section('contact')
 pdf = canvas.Canvas('site/assets/Masrur-Ahmed-CV.pdf',pagesize=A4)
 pdf.setTitle('Dr Masrur Ahmed | Curriculum vitae')
 pdf.setAuthor('Dr Masrur Ahmed')

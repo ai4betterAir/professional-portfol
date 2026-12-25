@@ -5,7 +5,7 @@ import { Button } from './ui/button'
 import { Wind, Brain, Drop, Lightning, Atom, Waves, Flask, GraduationCap, TreeEvergreen, ArrowRight } from '@phosphor-icons/react'
 import { motion } from 'framer-motion'
 import { ResearchAreaDialog } from './ResearchAreaDialog'
-import profileData from '@/data/profile.json'
+import profileData from '@/data/portfolio.js'
 
 interface ResearchArea {
   id: string

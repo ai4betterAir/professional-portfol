@@ -93,16 +93,47 @@ function enableArchive(form) {
 const archiveForm=document.querySelector('#archive-search')
 if (archiveForm) enableArchive(archiveForm)
 
+// Reveal Experience entries once. A reader can still collapse any entry.
+const pending = new Set(document.querySelectorAll('.timeline .roles details:not([open])'))
+const revealPanel = panel => {
+  pending.delete(panel)
+  panel.open = true
+}
 function openSection() {
-  const panel=document.getElementById(location.hash.slice(1))
-  if (panel?.matches('details.fold,details.role-info')) {
-    panel.open=true
-    panel.scrollIntoView({block:'start'})
+  const panel = document.getElementById(location.hash.slice(1))
+  if (!panel?.matches('details.fold,details.role-info')) return
+  // Settle the height above a deep link and fill the viewport below it
+  // before scrolling. Otherwise the page can initially be too short.
+  revealPanel(panel)
+  for (const entry of pending) {
+    if (entry.getBoundingClientRect().top >= panel.getBoundingClientRect().top + innerHeight) break
+    revealPanel(entry)
   }
+  panel.scrollIntoView({block:'start'})
 }
 openSection()
 window.addEventListener('hashchange',openSection)
 document.querySelectorAll('.contents a').forEach(link=>link.addEventListener('click',()=>{
   const panel=document.getElementById(link.hash.slice(1))
-  if (panel?.matches('details.fold,details.role-info')) panel.open=true
+  if (panel?.matches('details.fold,details.role-info')) revealPanel(panel)
 }))
+
+if (pending.size && 'IntersectionObserver' in window) {
+  const reveal = new IntersectionObserver(entries => {
+    for (const {target, isIntersecting} of entries) {
+      if (!isIntersecting) continue
+      reveal.unobserve(target)
+      if (pending.has(target.parentElement)) revealPanel(target.parentElement)
+    }
+  })
+  for (const panel of pending) {
+    const heading = panel.querySelector('summary')
+    reveal.observe(heading)
+    panel.addEventListener('toggle', () => {
+      pending.delete(panel)
+      reveal.unobserve(heading)
+    }, {once:true})
+  }
+} else {
+  for (const panel of pending) revealPanel(panel)
+}

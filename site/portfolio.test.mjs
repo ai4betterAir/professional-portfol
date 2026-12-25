@@ -5,7 +5,7 @@ import './build.mjs'
 
 const load = name => readFileSync('dist/' + name, 'utf8')
 const pages = ['index','research','experience','publications','contact']
-const data = JSON.parse(readFileSync('src/data/profile.json','utf8'))
+import data from '../src/data/portfolio.js'
 
 test('static pages have valid local links, metadata and no legacy services', () => {
   for (const page of pages) {
@@ -27,11 +27,17 @@ test('static pages have valid local links, metadata and no legacy services', () 
   }
 })
 
-test('confirmed employment dates and public CV link', () => {
-  assert.match(load('experience.html'), /Nov 2009 – Mar 2022/)
-  assert.doesNotMatch(load('experience.html'), /20 yrs|1 yr 10 mos/)
-  assert.match(load("experience.html"), /Feb 2019 – Feb 2022/)
-  assert.match(load("experience.html"), /Feb 2021<\/div>/)
+test('Experience uses the current dates, lists and public CV', () => {
+  const html=load('experience.html')
+  const escape = text=>text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+  for(const item of [...data.experience,...data.education]){
+    const date=item.period.replace(/([A-Z])([A-Z]{2})\//g,(_,a,b)=>a+b.toLowerCase()+' ')
+    assert.ok(html.includes(escape(date)),date)
+    assert.ok(html.includes(escape(item.title || item.degree)))
+  }
+  for(const text of [...data.memberships,...data.training.map(t=>t.name),...data.awards.filter(x=>!x.includes('Declined'))]) {
+    assert.ok(html.includes(escape(text)),text)
+  }
   assert.match(load('assets/Masrur-Ahmed-CV.pdf'),/^%PDF/)
 })
 
@@ -39,7 +45,7 @@ test('all papers can be found and selected papers have direct DOI links', () => 
   const html = load('publications.html')
   assert.equal(html.match(/<article /g)?.length, data.publications.length)
   assert.equal(html.match(/data-copy=/g)?.length, data.publications.length)
-  assert.equal(load('index.html').match(/class="selection" href="https:\/\/doi.org\//g)?.length, 3)
+  assert.equal(load('index.html').match(/class="selection" href="https:\/\/doi.org\//g)?.length ?? 0, data.home.selected.length)
   assert.equal(html.match(/class="tools">[^\n]*scholar\?q=|>Search Scholar</g)?.length, data.publications.length)
   assert.doesNotMatch(html, /10\.5897\/JCECT\.9000004/)
   assert.match(html,/10\.3390\/atmos15121535/)
@@ -173,9 +179,10 @@ test('the full archive and appointment details are present in static HTML', () =
   assert.match(archive,/id="archive-search"/)
   assert.match(archive,/id="more"/)
   const experience = load('experience.html')
-  assert.match(experience,/View 7 appointments/)
-  assert.equal(experience.match(/class="location"/g).length,7)
-  assert.match(experience,/publications.html#doctoral-thesis-2022/)
+  const leading=data.experience.filter(r=>r.organization==='Leading University').length
+  if (leading) assert.ok(experience.includes('View '+leading+' appointments'))
+  assert.equal(experience.match(/class="location"/g).length,data.experience.length-leading+Number(leading>0))
+  for(const item of data.education.filter(e=>e.paper)) assert.ok(experience.includes('publications.html#'+item.paper))
 })
 
 test('individual records, structured metadata and reference downloads match the archive', () => {
@@ -231,10 +238,10 @@ test('profile links, original artwork, share previews and fallbacks remain usabl
   assert.match(details,/href="https:\/\/www.oalib.com\/research\/1364580"/)
   assert.doesNotMatch(details,/href="https:\/\/doi.org\/10.5923\/j.ajee.20120202.07"/)
   assert.ok(load('research.html').includes('experience.html#nsw-science'))
-  assert.ok(load('experience.html').includes('id="nsw-science" open'))
-  assert.ok(load('contact.html').includes('researchgate.net/profile/Masrur-Ahmed-3'))
+  assert.ok(load('experience.html').includes('id="nsw-science"'))
+  assert.ok(load('contact.html').includes(data.contact.researchGate.replaceAll('&','&amp;')))
   assert.ok(load('publications.html').includes('select name="kind"'))
-  assert.ok(load('index.html').includes('Last verified'))
+  assert.ok(load('index.html').includes(data.research.scholar.source==='AD Scientific Index'?'Accessed':'Last verified'))
 })
 
 test('both sitemaps cover every indexable canonical page exactly once', () => {

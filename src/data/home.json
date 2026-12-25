@@ -1,0 +1,51 @@
+{
+  "bio": "I use machine learning to forecast air quality, estimate emissions and predict water demand across Australia.",
+  "interests": [
+    {
+      "id": "air-quality",
+      "name": "Air quality",
+      "description": "Forecasting pollution from ground sensors, satellites and weather models."
+    },
+    {
+      "id": "emissions",
+      "name": "Emissions modelling",
+      "description": "Mapping emissions from vehicle traffic and household wood heaters."
+    },
+    {
+      "id": "water-resources",
+      "name": "Water resources",
+      "description": "Predicting streamflow and irrigation demand in a changing climate."
+    }
+  ],
+  "highlights": [
+    {
+      "href": "papers/ensemble-air-nowcast-2025.html",
+      "label": "Air quality forecasts",
+      "text": "I built a system to predict PM₂.₅ and ozone 3–12 hours ahead and a dashboard for NSW decision-makers."
+    },
+    {
+      "href": "experience.html#nsw-science",
+      "label": "NSW emissions",
+      "text": "I use weather, population and household data to estimate emissions from wood heaters and road traffic."
+    },
+    {
+      "href": "papers/water-demand-2024.html",
+      "label": "Irrigation demand",
+      "text": "I developed a method to estimate monthly water use across seven regions of the southern Murray–Darling Basin."
+    }
+  ],
+  "selected": [
+    {
+      "id": "tsp-prediction-2025",
+      "label": "Explainable deep learning for suspended particle prediction"
+    },
+    {
+      "id": "advanced-aqi-2024",
+      "label": "Forecasting air quality with satellite-derived variables"
+    },
+    {
+      "id": "streamflow-boruta-2021",
+      "label": "Hybrid deep learning for streamflow forecasting"
+    }
+  ]
+}

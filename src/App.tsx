@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import profileData from './data/profile.json'
+import profileData from './data/portfolio.js'
 import { usePublications } from './hooks/use-publications'
 import { Hero } from './components/Hero'
 import { ResearchFocus } from './components/ResearchFocus'
