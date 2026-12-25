@@ -101,6 +101,12 @@ const revealPanel = panel => {
 }
 function openSection() {
   const panel = document.getElementById(location.hash.slice(1))
+  const note = panel?.querySelector(':scope > details.study-note')
+  if (note) {
+    note.open = true
+    panel.scrollIntoView({block:'start'})
+    return
+  }
   if (!panel?.matches('details.fold,details.role-info')) return
   // Settle the height above a deep link and fill the viewport below it
   // before scrolling. Otherwise the page can initially be too short.

@@ -35,7 +35,8 @@
     "pages": "35-44",
     "type": "journal",
     "topic": "air-quality",
-    "relatedOrder": 2
+    "relatedOrder": 2,
+    "record": "https://openurl.ebsco.com/contentitem/gcd%3A179113457"
   },
   {
     "id": "bayesian-purpleair-2024",
@@ -242,7 +243,8 @@
     "pages": "",
     "type": "journal",
     "topic": "water-resources",
-    "relatedOrder": 5
+    "relatedOrder": 5,
+    "record": "https://openurl.ebsco.com/contentitem/gcd%3A97789789"
   },
   {
     "id": "water-quality-ccme-2013",
@@ -267,7 +269,8 @@
     "pages": "",
     "type": "conference",
     "topic": "water-resources",
-    "relatedOrder": 7
+    "relatedOrder": 7,
+    "record": "https://www.researchgate.net/publication/230794587_Deterioration_of_water_quality_of_Surma_River_influenced_by_Natural_canals_passing_through_Sylhet_City_of_Bangladesh"
   },
   {
     "id": "surma-factor-2010",
@@ -434,7 +437,8 @@
     "pages": "61–70",
     "type": "journal",
     "topic": "environmental-legacy",
-    "relatedOrder": 3
+    "relatedOrder": 3,
+    "record": "https://openurl.ebsco.com/contentitem/gcd%3A90508015"
   },
   {
     "id": "nox-dhaka-2012",
@@ -473,7 +477,8 @@
     "pages": "",
     "type": "conference",
     "topic": "environmental-legacy",
-    "relatedOrder": 6
+    "relatedOrder": 6,
+    "record": "https://www.academia.edu/1481663/Solid_Waste_Management_through_Bartering_A_case_study_in_sylhet"
   },
   {
     "id": "stone-dust-2010",
@@ -564,7 +569,8 @@
     "pages": "",
     "type": "conference",
     "topic": "environmental-legacy",
-    "relatedOrder": 13
+    "relatedOrder": 13,
+    "record": "https://www.researchgate.net/publication/271504574_EVALUATION_OF_SANITATION_HYGIENE_A_CASE_STUDY_OF_SLUMS_IN_SYLHET"
   },
   {
     "id": "doctoral-thesis-2022",

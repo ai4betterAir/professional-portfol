@@ -1,4 +1,9 @@
-/* Interior pages and individual publication records. */
+/* Keep the footer at the viewport edge on short pages without fixing it over text. */
+@media screen {
+  body.detail {display:flex; flex-direction:column; min-height:100vh; min-height:100dvh}
+  .detail main {flex:1 0 auto; display:flex; flex-direction:column}
+  .detail main>.panorama {margin-top:auto}
+}
 .detail {
   --accent:#064f3c; --ink:#0c1931; --wash:#eef8f4;
   --side:max(4.4%, (100% - 1190px)/2);
@@ -221,18 +226,20 @@
 }
 
 /* Bibliography */
-#archive-search {grid-template-columns:1.85fr 1.08fr .94fr .72fr auto; gap:.75rem}
+#archive-search {grid-template-columns:1.85fr minmax(15.5rem,1.08fr) .94fr .72fr auto; gap:.75rem}
 .archive .byline {font-size:.93em; color:#35485c; margin:.08em 0 .12em}
 .citation[open]+.byline {display:none}
 .citation summary {min-height:34px}
+.archive .results select {min-width:8rem}
 .archive .results {flex-wrap:wrap; gap:.25em .8em; font-size:1em}
 :is(.archive,.paper-body) .tools {line-height:1.35}
 .exports {display:flex; gap:0 1.2rem; align-items:center; flex-wrap:wrap; font-size:.95em}
 .exports a {display:inline-flex; align-items:center; gap:.4em; min-height:44px}
 .collection-links {border-top:var(--rule); margin-top:1.25rem; padding-top:.8em; color:#35485c}
 #more[hidden]+.collection-links {border:0; margin-top:0}
-@media (min-width:781px) and (max-width:1040px) {
-  #archive-search {grid-template-columns:1.45fr 1fr .95fr .72fr auto; gap:.4rem}
+@media (min-width:781px) and (max-width:1140px) {
+  #archive-search {grid-template-columns:minmax(16rem,1.5fr) 1fr .8fr auto; gap:.65rem}
+  #archive-search label:first-child {grid-column:1/-1}
   #archive-search :is(select,input,button) {font-size:15px}
   #archive-search select {padding-inline:.3em}
 }
@@ -243,12 +250,14 @@
   .archive .metrics-source {margin-top:.45em}
   .archive .results select {font-size:15px}
 }
-@media (max-width:630px) {
+@media (max-width:760px) {
   #archive-search {grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
   #archive-search button {justify-self:end; padding-inline:.35em}
   #archive-search select {padding-inline:.4em}
   .archive .results {font-size:15px}
   .archive .results select {margin:0; max-width:100%}
+  #archive-search label:nth-child(2) {grid-column:1/-1}
+  #archive-search button {grid-column:1/-1}
 }
 @media (max-width:380px) {
   #archive-search {grid-template-columns:1fr}
@@ -258,7 +267,12 @@
 /* Individual publication records */
 .paper-top {background:var(--wash); padding-block:clamp(16px,2vw,32px) clamp(24px,3.5vw,48px)}
 .paper-top h1 {font-size:clamp(26px,calc(20px + 1.6vw),46px); line-height:1.13; max-width:47ch; text-wrap:pretty}
-.paper-kind {margin:.45em 0 .85em; color:#35485c; line-height:1.55}
+.paper-kind {margin:.25em 0 .6em; color:#35485c; line-height:1.55}
+.paper-kind a {display:inline-flex; align-items:center; min-height:44px; max-width:100%; gap:.3em; vertical-align:middle}
+@media (max-width:520px) {
+  .paper-kind a {display:flex; width:fit-content}
+  .paper-kind .topic-separator {display:none}
+}
 .paper-top .authors {max-width:84ch; margin-top:1em; line-height:1.6; color:var(--ink)}
 .paper-body {display:grid; grid-template-columns:minmax(0,1.9fr) minmax(0,1fr); gap:5%; padding-block:clamp(30px,4vw,64px)}
 .paper-body h2 {font-size:clamp(25px,2.6vw,33px); margin-bottom:.65em}

@@ -19,7 +19,6 @@ interface Publication {
 }
 
 interface ContactInfo {
-  phone: string
   email: string
   workEmail: string
   linkedin: string

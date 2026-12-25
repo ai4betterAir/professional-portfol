@@ -142,6 +142,7 @@ test('the only landscape is the captioned CV section directly above the footer',
     assert.ok(banner.includes('<span class="banner-label">'+label+'</span>'))
     assert.ok(banner.includes('<img src="assets/'+image+'.webp"'))
     assert.ok(banner.includes('<figcaption>'+caption+'</figcaption>'))
+    assert.ok(html.includes('property="og:image:alt" content="'+caption+'"'))
     assert.match(banner, /<h2>Curriculum vitae<\/h2><a [^>]*download>Download CV/)
     assert.match(banner, /loading="lazy"/)
     assert.match(banner, /<\/figure>\s*<\/section>\s*<\/main>\s*<footer>/)
@@ -234,6 +235,14 @@ test('profile links, original artwork, share previews and fallbacks remain usabl
     assert.ok(existsSync('dist/assets/'+share))
     assert.match(html, /<img src="assets\/cv-[a-z]+\.webp" width="812" height="\d+" alt="[^"]+" loading="lazy">/)
   }
+  for (const p of data.publications) {
+    const record = load('papers/'+p.id+'.html')
+    if (!p.record && !p.doi && !p.url) {
+      assert.ok(record.includes('mailto:'+data.contact.email+'?subject=Paper%20request'))
+      assert.ok(record.includes('Request a copy'))
+    }
+    if (p.record) assert.ok(record.includes('href="'+p.record.replaceAll('&','&amp;')+'"'))
+  }
   const details=load('papers/nox-dhaka-2012.html')
   assert.match(details,/href="https:\/\/www.oalib.com\/research\/1364580"/)
   assert.doesNotMatch(details,/href="https:\/\/doi.org\/10.5923\/j.ajee.20120202.07"/)
@@ -258,4 +267,10 @@ test('both sitemaps cover every indexable canonical page exactly once', () => {
   const xml = [...load('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1])
   assert.deepEqual([...xml].sort(), [...expected].sort())
   assert.equal(load('portfolio-urls.txt'), xml.join('\n')+'\n')
+})
+
+test('public profile and contact files omit phone data',()=>{
+  for(const file of ['profile','contact']){
+    assert.doesNotMatch(readFileSync('src/data/'+file+'.json','utf8'), /"(?:phone|mobile|telephone)"\s*:|(?:\+61[ .-]?4|04)(?:[ .-]?\d){8}\b/i)
+  }
 })

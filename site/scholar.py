@@ -105,7 +105,13 @@ class ProfileHTML(HTMLParser):
             self.rows.append(self.row)
             self.row = None
 
+class AccessUnavailable(ValueError):
+    """A public request returned an access challenge instead of a profile."""
+
 def parse(html):
+    if 'gsc_prf_in' not in html and re.search(
+            r'unusual traffic|recaptcha|/sorry/|access denied|automated queries', html, re.I):
+        raise AccessUnavailable('Public profile access declined')
     page = ProfileHTML()
     page.feed(html)
     page.close()
@@ -129,11 +135,11 @@ def parse(html):
         row['count'] = number(raw) if raw else None
     return metrics, page.rows, page.more
 
-def reconcile(profile, metrics, rows, more):
+def reconcile(profile, metrics, rows, more, as_of=TODAY):
     validate(metrics)
     before = profile['research'].get('scholar',{})
-    if before.get('date','') > TODAY.isoformat():
-        raise ValueError('A newer snapshot is already on file')
+    if as_of > TODAY or before.get('date','') > as_of.isoformat():
+        raise ValueError('Snapshot date is in the future or older than the published data')
     if before.get('source') in ('AD Scientific Index', 'Academic CV'):
         for k in ('citations','hIndex','i10Index'):
             if metrics[k] < before[k]:
@@ -143,6 +149,8 @@ def reconcile(profile, metrics, rows, more):
     by_id = {p['scholarId']:p for p in papers if p.get('scholarId')}
     matched = set()
     review = []
+    # Stage changes until all checks pass, including the drop threshold.
+    updates = []
     for row in rows:
         title = norm(row['title'])
         paper = by_id.get(row['id']) or existing.get(title)
@@ -153,18 +161,20 @@ def reconcile(profile, metrics, rows, more):
         if paper['id'] in matched or SequenceMatcher(None,norm(paper['title']),title).ratio() < .80:
             review.append(row)
             continue
-        paper['scholarId'] = row['id']
-        if row.get('count') is not None:
-            paper['scholarCitations'] = row['count']
-        else:
-            paper.pop('scholarCitations',None)
+        updates.append((paper, row))
         matched.add(paper['id'])
     if len(matched) < 8:
         raise ValueError('Insufficient independent title matches to verify author')
     for k in ('citations','hIndex','i10Index'):
         if metrics[k] < before.get(k,0) * .85:
             raise ValueError('Large drop in metrics requires review')
-    snapshot = dict(metrics, authorId=PROFILE, date=TODAY.isoformat(), source='Google Scholar')
+    for paper, row in updates:
+        paper['scholarId'] = row['id']
+        if row.get('count') is not None:
+            paper['scholarCitations'] = row['count']
+        else:
+            paper.pop('scholarCitations',None)
+    snapshot = dict(metrics, authorId=PROFILE, date=as_of.isoformat(), source='Google Scholar')
     profile['research']['scholar'] = snapshot
     for p in papers:
         if p['id'] not in matched:
@@ -220,10 +230,15 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--html', type=Path, help='Use an owner-saved public profile page')
     parser.add_argument('--apply', action='store_true', help='Save the validated metrics and matches')
+    parser.add_argument('--as-of', type=dt.date.fromisoformat, help='Date of saved Scholar page (YYYY-MM-DD)')
     args = parser.parse_args()
+    if args.html and args.apply and not args.as_of:
+        parser.error('Supply --as-of YYYY-MM-DD when applying a saved page')
+    if args.as_of and not args.html:
+        parser.error('--as-of applies only to a saved page')
     metrics, rows, more = parse(decode_html(args.html.read_bytes()) if args.html else get_page())
     profile = read_records()
-    report = reconcile(profile, metrics, rows, more)
+    report = reconcile(profile, metrics, rows, more, args.as_of or TODAY)
     print('Scholar rows',len(rows),'matched',report['matched'],'requiring review',len(report['review']))
     if more or len(rows)==100:
         print('Additional rows may exist. Check an expanded profile before claiming completeness.')
@@ -236,6 +251,9 @@ def main():
 if __name__ == '__main__':
     try:
         main()
+    except AccessUnavailable:
+        print('Scholar access declined. Previous records retained.', file=sys.stderr)
+        sys.exit(3)
     except HTTPError as exc:
         print('Scholar HTTP status', exc.code, 'Previous records retained.', file=sys.stderr)
         sys.exit(3 if exc.code in (403, 429) else 1)

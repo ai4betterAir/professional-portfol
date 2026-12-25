@@ -110,11 +110,6 @@ function introduction(name, copy) {
   return `<div class="page-intro"><h1>${name}</h1><div>${copy}</div></div>`
 }
 
-const covers = {
-  Home:'Sydney Harbour · Sydney, Australia', Research:'Tea gardens · Sylhet, Bangladesh',
-  Publications:'Murray–Darling Basin · Australia', Experience:'Keane Bridge and Ali Amjad’s Clock Tower · Sylhet, Bangladesh',
-  Contact:'Sydney Harbour · Sydney, Australia'
-}
 const records = publications.map(p=>reference(p,topics.find(t=>t.papers.includes(p.id)),base))
 const byId = new Map(records.map(r=>[r.p.id,r]))
 function page(name, description, main, record) {
@@ -133,7 +128,7 @@ function page(name, description, main, record) {
     : ''
   const metadata=record ? Object.entries(record.meta).flatMap(([key,values])=>[values].flat().filter(Boolean)
     .map(v=>`<meta name="citation_${key}" content="${esc(v)}">`)).join('\n  ')+'\n  ' : verification
-  const fields = {name:esc(personal.name),footerLocation:esc(contact.footerLocation),pageAssets,cover:name.toLowerCase(),coverAlt:esc(covers[name]),metadata,ogType:record?'article':'website',
+  const fields = {name:esc(personal.name),footerLocation:esc(contact.footerLocation),pageAssets,cover:name.toLowerCase(),coverAlt:esc(banners[name][3]),metadata,ogType:record?'article':'website',
     download:icon('download'),layout:record?'detail paper':name==='Home'?'home':'detail '+(name==='Contact'?'connect':name.toLowerCase()),nav, title:esc(title), description:esc(description), url:base+path, base, main:record ? main : main+'\n'+cvBanner(name), schema,
     year:new Date().getUTCFullYear()}
   let html=template.replace(/\{\{(\w+)\}\}/g, (_,key)=>fields[key])
@@ -226,8 +221,9 @@ function authorLine(names) {
     `<strong>${esc(name)}</strong>`:esc(name)).join(', ')
 }
 function paperLinks({p,external,citation}) {
-  const label=p.record?'Publication record':p.doi?'DOI':p.url?.endsWith('.pdf')?'Full text (PDF)':'Publication record'
-  return `<div class="tools">${external?`<a href="${esc(external)}">${label} ${arrow}</a>`:''}<a href="${searchPaper(p)}">${icon('scholar')} Google Scholar ${arrow}</a>
+  const label=p.record?.startsWith('https://openurl.ebsco.com/')?'EBSCO record':p.record?.startsWith('https://www.researchgate.net/')?'ResearchGate':p.record?'Publication record':p.doi?'DOI':p.url?.endsWith('.pdf')?'Full text (PDF)':'Publication record'
+  const request = external ? '' : `<a href="mailto:${email}?subject=${encodeURIComponent('Paper request – '+p.title)}">${icon('mail')} Request a copy</a>`
+  return `<div class="tools">${external?`<a href="${esc(external)}">${label} ${arrow}</a>`:request}<a href="${searchPaper(p)}">${icon('scholar')} Google Scholar ${arrow}</a>
       <button hidden type="button" data-copy="${esc(citation)}">${icon('copy')} Copy citation</button><span role="status"></span>
     </div>`
 }
@@ -265,7 +261,7 @@ for (const r of records) {
   page('Publications',p.title+' · '+p.year+' · '+location,`
     <div class="paper-top"><div class="frame">
       <a class="action" href="publications.html#${p.id}">← All publications</a>
-      <p class="paper-kind">${kinds[p.type]} · ${p.year} · <a href="${topicLink(topic)}">${esc(topicNames[topic.id])} ${icon('right')}</a></p>
+      <p class="paper-kind">${kinds[p.type]} · ${p.year}<span class="topic-separator"> · </span><a href="${topicLink(topic)}">${esc(topicNames[topic.id])} ${icon('right')}</a></p>
       <h1>${esc(p.title)}</h1>
       <p class="authors">${authorLine(authors)}</p>
     </div></div>

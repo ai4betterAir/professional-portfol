@@ -23,7 +23,7 @@ const researchFocusAreas = topics.map(topic => ({
 
 export default {
   ...profile, home, contact, researchPage, publications, researchFocusAreas,
-  personal: {...profile.personal, bio:home.bio, contact:{...profile.personal.contact,...contact}},
+  personal: {...profile.personal, bio:home.bio, contact},
   research: {...profile.research, orcid:contact.orcid, googleScholar:contact.googleScholar, roles},
   experience:career.appointments, experienceIntro:career.intro,
   education, skills, training, awards, memberships

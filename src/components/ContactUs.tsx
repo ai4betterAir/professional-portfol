@@ -8,7 +8,6 @@ import { EnvelopeSimple, LinkedinLogo, PaperPlaneTilt, CheckCircle } from '@phos
 import { toast } from 'sonner'
 
 interface ContactInfo {
-  phone: string
   email: string
   workEmail: string
   linkedin: string

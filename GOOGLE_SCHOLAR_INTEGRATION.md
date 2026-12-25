@@ -10,7 +10,7 @@ A validated [Google Scholar profile](https://scholar.google.com/citations?user=i
 
 ## Automatic refresh
 
-The **Refresh public Scholar profile** workflow runs on Mondays in Sydney (Sunday 21:17 UTC) and supports manual dispatch on main. It makes one public request for up to 100 results, with no credentials or retries. HTTP 403 and 429 leave a warning in the run summary and skip publication. Other errors fail the job. Check the source and date on the live site to confirm freshness.
+The **Refresh public Scholar profile** workflow runs on Mondays in Sydney (Sunday 21:17 UTC) and supports manual dispatch on main. It makes one public request for up to 100 results, with no credentials or retries. HTTP 403, HTTP 429 and recognised access challenges leave a warning in the run summary and skip publication. Other errors fail the job. Check the source and date on the live site to confirm freshness.
 
 The importer checks the author, profile IDs, at least eight title matches, metric consistency and large decreases. It records individual citation counts only for matched papers. The workflow builds and tests before committing and deploying. It needs write access to repository contents for the refresh job and Pages permissions for the publish job.
 
@@ -18,11 +18,11 @@ After a successful import, review `site/scholar-review.json`. Check any unmatche
 
 ## Offline checks
 
-For a freshly saved, fully expanded public profile in HTML, run these commands from the repository root. Review the first command's output before applying. Keep raw exports outside the repository. Check PDF exports manually against the All column and the publication list.
+For a freshly saved, fully expanded public profile in HTML, run these commands from the repository root. Replace YYYY-MM-DD with the date the profile was saved. Review the first command's output before applying. The importer rejects future dates and snapshots older than the published data. Keep raw exports outside the repository. Check PDF exports manually against the All column and the publication list.
 
 ```sh
-python3 -B site/scholar.py --html /path/to/profile.html
-python3 -B site/scholar.py --html /path/to/profile.html --apply
+python3 -B site/scholar.py --html /path/to/profile.html --as-of YYYY-MM-DD
+python3 -B site/scholar.py --html /path/to/profile.html --as-of YYYY-MM-DD --apply
 python3 -B site/test_scholar.py
 npm run build
 npm test

@@ -1,4 +1,6 @@
 import unittest
+import datetime as dt
+from scholar import AccessUnavailable, TODAY
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -66,6 +68,27 @@ class ProfileTests(unittest.TestCase):
         self.assertEqual(profile['research']['scholar']['source'],'Google Scholar')
         with self.assertRaises(ValueError):
             parse(example().replace('</table>', '<tr><td>Citations</td><td>1000</td></tr></table>',1))
+
+    def test_saved_date_and_no_partial_writes(self):
+        stats,rows,more = parse(example())
+        saved = TODAY - dt.timedelta(days=2)
+        original = {'research':{'scholar':dict(stats,date=saved.isoformat())},
+                    'publications':[{'id':str(i),'title':f'Example paper {i}'} for i in range(20)]}
+        for when, counts in ((saved-dt.timedelta(days=1),stats),
+                             (TODAY+dt.timedelta(days=1),stats),
+                             (TODAY,dict(stats,citations=850))):
+            profile = deepcopy(original)
+            with self.assertRaises(ValueError):
+                reconcile(profile,counts,rows,more,when)
+            self.assertEqual(profile,original)
+        report = reconcile(original,stats,rows,more,saved)
+        self.assertEqual(report['date'],saved.isoformat())
+        self.assertEqual(original['research']['scholar']['date'],saved.isoformat())
+
+    def test_blocked_html(self):
+        for message in ('unusual traffic','reCAPTCHA','automated queries'):
+            with self.assertRaises(AccessUnavailable):
+                parse('<html>'+message+'</html>')
 
     def test_bad_response_rejected(self):
         for s in ['<html>Access denied</html>',example().replace('Masrur','Other'),

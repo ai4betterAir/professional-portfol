@@ -29,7 +29,6 @@ interface HeroProps {
     bio: string
   }
   contact: {
-    phone: string
     email: string
     workEmail: string
     linkedin: string
