@@ -3,9 +3,6 @@ on:
   workflow_dispatch:
   schedule:
     - cron: '17 21 * * 0'
-  push:
-    branches: [main]
-    paths: ['site/scholar.py']
 concurrency:
   group: pages
   cancel-in-progress: false
@@ -17,6 +14,8 @@ jobs:
     timeout-minutes: 5
     permissions:
       contents: write
+    outputs:
+      updated: ${{ steps.commit.outputs.updated }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -27,12 +26,25 @@ jobs:
       - name: Validate the importer
         run: python3 -B site/test_scholar.py
       - name: Read the public profile once and match the reviewed collection
-        run: python3 -B site/scholar.py --apply
+        id: read
+        run: |
+          if python3 -B site/scholar.py --apply; then
+            echo 'validated=true' >> "$GITHUB_OUTPUT"
+            echo 'Verified a fresh public profile. See site/scholar-review.json for matches.' >> "$GITHUB_STEP_SUMMARY"
+          else
+            status=$?
+            if [ "$status" != 3 ]; then exit "$status"; fi
+            echo "::warning::Scholar access unavailable. Keeping the last snapshot."
+            echo 'Scholar declined access. No refresh or deployment occurred.' >> "$GITHUB_STEP_SUMMARY"
+          fi
       - name: Render and test both publishing paths
+        if: steps.read.outputs.validated == 'true'
         run: |
           npm run build
           npm test
       - name: Commit only validated profile changes
+        if: steps.read.outputs.validated == 'true'
+        id: commit
         run: |
           git config user.email 41898282+github-actions[bot]@users.noreply.github.com
           git config user.name 'github-actions[bot]'
@@ -40,12 +52,15 @@ jobs:
           if ! git diff --cached --quiet; then
             git commit -m 'Refresh verified Google Scholar metrics and publication matches'
             git push origin HEAD:main
+            echo 'updated=true' >> "$GITHUB_OUTPUT"
           fi
       - uses: actions/upload-pages-artifact@v3
+        if: steps.commit.outputs.updated == 'true'
         with:
           path: dist
   publish:
     needs: refresh
+    if: needs.refresh.outputs.updated == 'true'
     environment: github-pages
     runs-on: ubuntu-latest
     permissions:

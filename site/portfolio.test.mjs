@@ -57,6 +57,11 @@ test('only dated, source-checked all-time metrics appear',async()=>{
   const markup=renderMetrics(sample,url,String)
   assert.match(markup,/1,934/)
   assert.match(markup,/31 January 2026/)
+  assert.doesNotMatch(markup,/AD Scientific Index/)
+  const indirect=renderMetrics({...sample,source:'AD Scientific Index'},url,String)
+  assert.match(indirect,/4307604\/">AD Scientific Index/)
+  assert.match(indirect,/Accessed <time/)
+  assert.throws(()=>renderMetrics({...sample,source:'other'},url,String))
   assert.throws(()=>renderMetrics({...sample,authorId:'x'},url,String))
   assert.throws(()=>renderMetrics({...sample,i10Index:null},url,String))
   for (const name of ['index','publications']){

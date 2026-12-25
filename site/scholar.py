@@ -6,6 +6,7 @@ import re
 import sys
 import unicodedata
 import urllib.request
+from urllib.error import HTTPError
 from difflib import SequenceMatcher
 from html.parser import HTMLParser
 from pathlib import Path
@@ -113,7 +114,10 @@ def parse(html):
     if not page.table or not any(len(r)>1 and r[1].lower()=='all' for r in page.table):
         raise ValueError('All-time statistics column not found, rows: '+str(len(page.table)))
     labels = {'citations':'citations', 'hindex':'hIndex', 'i10index':'i10Index'}
-    metrics = {labels[norm(r[0])]: number(r[1]) for r in page.table if len(r)>1 and norm(r[0]) in labels}
+    values = [(labels[norm(r[0])],number(r[1])) for r in page.table if len(r)>1 and norm(r[0]) in labels]
+    if len(values) != 3:
+        raise ValueError('Expected one row per all-time metric')
+    metrics = dict(values)
     validate(metrics)
     seen = set()
     for row in page.rows:
@@ -128,6 +132,12 @@ def parse(html):
 def reconcile(profile, metrics, rows, more):
     validate(metrics)
     before = profile['research'].get('scholar',{})
+    if before.get('date','') > TODAY.isoformat():
+        raise ValueError('A newer snapshot is already on file')
+    if before.get('source') == 'AD Scientific Index':
+        for k in ('citations','hIndex','i10Index'):
+            if metrics[k] < before[k]:
+                raise ValueError('First direct snapshot below published baseline. Review required.')
     papers = profile['publications']
     existing = {norm(p['title']):p for p in papers}
     by_id = {p['scholarId']:p for p in papers if p.get('scholarId')}
@@ -208,6 +218,9 @@ def main():
 if __name__ == '__main__':
     try:
         main()
+    except HTTPError as exc:
+        print('Scholar HTTP status', exc.code, 'Previous records retained.', file=sys.stderr)
+        sys.exit(3 if exc.code in (403, 429) else 1)
     except (ValueError, OSError) as exc:
         print('Scholar refresh skipped. Previous verified records retained.', str(exc), file=sys.stderr)
         sys.exit(1)

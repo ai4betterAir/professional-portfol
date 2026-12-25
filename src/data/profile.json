@@ -13,6 +13,14 @@
   "research": {
     "orcid": "0000-0002-7941-3902",
     "googleScholar": "https://scholar.google.com/citations?user=i7GuBkUAAAAJ&hl=en",
+    "scholar": {
+      "authorId": "i7GuBkUAAAAJ",
+      "source": "AD Scientific Index",
+      "date": "2026-12-24",
+      "citations": 1747,
+      "hIndex": 20,
+      "i10Index": 30
+    },
     "roles": [
       "Review/Guest Editor: Frontiers in Artificial Intelligence",
       "Journal of Land (Special Edition)"

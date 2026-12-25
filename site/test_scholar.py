@@ -36,6 +36,18 @@ class ProfileTests(unittest.TestCase):
             self.assertEqual(parse(converted)[1][0]['detail'][0],'José Ahmed')
         self.assertEqual(decode_html(html.encode()),html)
 
+    def test_secondary_snapshot_safeguards(self):
+        stats,rows,more = parse(example())
+        profile = {'research':{'scholar':dict(stats,source='AD Scientific Index',date='2025-10-10')},
+                   'publications':[{'id':str(i),'title':f'Example paper {i}'} for i in range(20)]}
+        with self.assertRaises(ValueError):
+            reconcile(profile,dict(stats,citations=1233),rows,more)
+        self.assertEqual(profile['research']['scholar']['source'],'AD Scientific Index')
+        reconcile(profile,stats,rows,more)
+        self.assertEqual(profile['research']['scholar']['source'],'Google Scholar')
+        with self.assertRaises(ValueError):
+            parse(example().replace('</table>', '<tr><td>Citations</td><td>1000</td></tr></table>',1))
+
     def test_bad_response_rejected(self):
         for s in ['<html>Access denied</html>',example().replace('Masrur','Other'),
                   example().replace('1,234',''),example().replace('1,234','34'),
