@@ -26,9 +26,8 @@ header,footer,.heading,nav,.links,.mast,.tools,.results {display:flex; align-ite
 header {border-bottom:var(--rule); min-height:84px; gap:clamp(20px,3vw,38px)}
 .brand {color:var(--ink); font-size:clamp(26px,2.6vw,31px); font-weight:700; margin-right:auto}
 nav {gap:clamp(18px,2.45vw,32px)}
-nav a,.cv {display:flex; align-items:center; min-height:44px; color:var(--ink); font-size:16px; font-weight:500}
+nav a {display:flex; align-items:center; min-height:44px; color:var(--ink); font-size:16px; font-weight:500}
 nav a[aria-current] {color:var(--accent); font-weight:700; box-shadow:inset 0 -2px}
-.cv {gap:.3em; color:var(--accent); font-weight:bold; position:relative}
 footer {border-top:var(--rule); padding:1.6rem 0 2rem; color:var(--grey); font-size:15px; gap:1rem}
 footer div {display:flex; gap:1.5rem}
 footer span:nth-child(2) {margin-right:auto}
@@ -161,7 +160,7 @@ figcaption .icon {color:var(--accent); margin-right:.2rem}
 }
 @media (max-width:900px) {
   header {gap:19px}
-  nav a,.cv {font-size:15px}
+  nav a {font-size:15px}
   nav {gap:16px}
   .links {column-gap:.86em}
   .columns h3 {font-size:20px}
@@ -179,10 +178,9 @@ figcaption .icon {color:var(--accent); margin-right:.2rem}
 }
 @media (max-width:780px) {
   body {width:90%}
-  header {display:grid; grid-template-columns:1fr auto; gap:.3rem; padding-top:.65rem}
+  header {display:grid; grid-template-columns:1fr; gap:.3rem; padding-top:.65rem}
   nav {grid-row:2; grid-column:1/-1; gap:.35em}
   nav a {font-size:clamp(13px,3.45vw,16px)}
-  .cv {grid-column:2; grid-row:1}
   .columns {grid-template-columns:1fr; margin-top:1.5rem; gap:1.55rem}
   .columns h3 {font-size:24px; margin-bottom:.25em}
   .heading {gap:.2rem 1em}
@@ -272,8 +270,6 @@ figcaption .icon {color:var(--accent); margin-right:.2rem}
 /* Shared navigation and footer */
 .brand {display:flex; gap:.48em; align-items:center; white-space:nowrap}
 .brand svg {color:var(--accent); width:1.38em; height:auto}
-.cv {border:1.5px solid; border-radius:4px; padding:0 .75em; min-height:40px}
-.cv:hover {color:white; background:var(--accent); text-decoration:none}
 footer {background:#0c1b32; box-shadow:0 0 0 100vmax #0c1b32; clip-path:inset(0 -100vmax); border:0; color:#f6fbff}
 footer a {color:white}
 footer a:focus-visible {outline-color:white}
@@ -282,11 +278,9 @@ footer span+span {padding-left:1.3em; border-left:1px solid #7792a9}
   header {gap:14px}
   nav {gap:13px}
   .brand {font-size:24px}
-  .cv {padding:0 .5em}
 }
 @media (max-width:540px){
   .brand {font-size:clamp(20px,6vw,25px)}
-  .cv {min-height:36px; font-size:14px; padding:0 .5em}
   footer {gap:.6em}
   footer span+span {padding-left:.7em}
 }
@@ -300,7 +294,6 @@ footer span+span {padding-left:1.3em; border-left:1px solid #7792a9}
 .intro .affiliation {max-width:45ch; line-height:1.42; color:var(--ink)}
 .intro .bio {max-width:39ch; line-height:1.46; margin:1em 0}
 .actions {display:flex; align-items:center; flex-wrap:wrap; gap:1.7em; margin-bottom:1em}
-.actions .action {margin-top:0}
 .intro .links {font-size:clamp(14px,1.3vw,16px); gap:0}
 .intro .links a {gap:.32em}
 .intro .links a+a:before {content:""; height:1.15em; margin:0 .5em 0 .82em; border-left:1px solid var(--line)}
@@ -400,7 +393,7 @@ body:is(.home,.detail) {
 }
 body:is(.home,.detail) main :is(h1,h2,h3,summary), .home .selection strong {color:var(--accent)}
 
-/* Only the CV section above the footer carries a landscape. */
+/* Captioned landscapes above the footer. Only Contact also has a download. */
 .panorama {display:grid; align-items:center; background:var(--wash); isolation:isolate}
 .panorama>* {grid-area:1/1; min-width:0}
 .panorama figure {width:min(67%,calc(50% + 188px),960px); justify-self:end; z-index:-1}
@@ -420,8 +413,16 @@ body:is(.home,.detail) main :is(h1,h2,h3,summary), .home .selection strong {colo
 }
 body:is(.home,.detail) main .panorama h2 {color:var(--ink); font-size:clamp(26px,3.18vw,42px)}
 .panorama .banner-copy .action {font-size:clamp(17px,1.8vw,23px); margin-top:.26em}
+.scenery figure {justify-self:center}
+.scenery figcaption {text-align:center; padding-inline:1rem}
+@media (min-width:701px) {
+  .scenery img {
+    mask-image:linear-gradient(90deg,transparent,black 7%,black 93%,transparent),linear-gradient(black 94%,transparent);
+  }
+}
 @media (max-width:700px) {
   .panorama {display:block; padding-top:1.15rem}
+  .panorama.scenery {padding-top:0}
   .panorama .banner-copy {padding:0}
   .panorama .banner-label {margin-bottom:.25em}
   body:is(.home,.detail) main .panorama h2 {font-size:30px}

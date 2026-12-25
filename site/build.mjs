@@ -40,7 +40,6 @@ const icons = {
   air: 'M2 11h14a4 4 0 1 0-4-4M3 16h19a4 4 0 1 0-4-4M7 21h10a4 4 0 1 1-4 4',
   emissions: 'M2 27h28M5 27V16l7 4v-4l7 4 1-9h5l1 16M22 7c0-5 7-1 7-6M9 24h1m4 0h1m6 0h1',
   water: 'M2 12q4 3.5 7 0t7 0 7 0 7 0M2 19q4 3.5 7 0t7 0 7 0 7 0M2 26q4 3.5 7 0t7 0 7 0 7 0',
-  download: 'M16 3v17m-7-7 7 7 7-7M5 20v7h22v-7',
   copy: 'M11 11h16v17H11zM6 21H4V4h16v2',
   mail: 'M3 6h26v20H3zM4 7l12 10L28 7',
   scholar: 'M1 12 16 5 31 12 16 19ZM7 15v9q9 6 18 0v-9M30 13v10',
@@ -95,15 +94,17 @@ const banners = {
   Contact: ['cv-bridge',812,227,'Keane Bridge and Ali Amjad’s Clock Tower · Sylhet, Bangladesh','A covered boat on the Surma River below the steel truss bridge and clock tower']
 }
 
-function cvBanner(name) {
+function landscape(name) {
   const [image,width,height,label,alt] = banners[name]
-  assert(existsSync('dist/assets/'+image+'.webp'), 'Missing CV illustration for '+name)
+  assert(existsSync('dist/assets/'+image+'.webp'), 'Missing landscape for '+name)
+  const figure = `<figure><img src="assets/${image}.webp" width="${width}" height="${height}" alt="${alt}" loading="lazy"><figcaption>${label}</figcaption></figure>`
+  if (name !== 'Contact') return `<div class="panorama scenery">${figure}</div>`
   return `<section class="panorama ${image}">
     <div class="banner-copy">
       <span class="banner-label">${name}</span>
       <h2>Curriculum vitae</h2><a class="action" href="${cv}" download>Download CV ↓</a>
     </div>
-    <figure><img src="assets/${image}.webp" width="${width}" height="${height}" alt="${alt}" loading="lazy"><figcaption>${label}</figcaption></figure>
+    ${figure}
   </section>`
 }
 function introduction(name, copy) {
@@ -129,7 +130,7 @@ function page(name, description, main, record) {
   const metadata=record ? Object.entries(record.meta).flatMap(([key,values])=>[values].flat().filter(Boolean)
     .map(v=>`<meta name="citation_${key}" content="${esc(v)}">`)).join('\n  ')+'\n  ' : verification
   const fields = {name:esc(personal.name),footerLocation:esc(contact.footerLocation),pageAssets,cover:name.toLowerCase(),coverAlt:esc(banners[name][3]),metadata,ogType:record?'article':'website',
-    download:icon('download'),layout:record?'detail paper':name==='Home'?'home':'detail '+(name==='Contact'?'connect':name.toLowerCase()),nav, title:esc(title), description:esc(description), url:base+path, base, main:record ? main : main+'\n'+cvBanner(name), schema,
+    layout:record?'detail paper':name==='Home'?'home':'detail '+(name==='Contact'?'connect':name.toLowerCase()),nav, title:esc(title), description:esc(description), url:base+path, base, main:record ? main : main+'\n'+landscape(name), schema,
     year:new Date().getUTCFullYear()}
   let html=template.replace(/\{\{(\w+)\}\}/g, (_,key)=>fields[key])
   if (record) html=html.replace(/(src|href)="(?!https?:|mailto:|#)/g,'$1="../').replaceAll('href=".././"','href="../"')
@@ -147,7 +148,7 @@ page('Home',personal.bio,`
   </div>
   <div class="intro-about">
     <p class="bio">${esc(personal.bio)}</p>
-    <div class="actions"><a class="primary" href="research.html">Explore research ${icon('right')}</a><a class="action" href="${cv}">View CV ${arrow}</a></div>
+    <div class="actions"><a class="primary" href="research.html">Explore research ${icon('right')}</a></div>
     ${links}
   </div>
 </section>
@@ -326,8 +327,7 @@ const careerSections = [
   ['training','Training'],['awards','Recognition'],['memberships','Memberships']
 ]
 page('Experience','Professional appointments, academic qualifications, skills and awards of Dr Masrur Ahmed.',`
-${introduction('Experience',`<p>${esc(profile.experienceIntro)}</p>
-  <a class="primary" href="${cv}" download>Download CV ↓</a>`)}
+${introduction('Experience',`<p>${esc(profile.experienceIntro)}</p>`)}
 <div class="frame timeline">
   ${indexLinks('On this page',careerSections)}
   <div class="roles">

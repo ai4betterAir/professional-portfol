@@ -21,6 +21,6 @@ export function renderMetrics(snapshot, url, esc, outputs) {
   return `<div class="metrics" role="group" aria-label="All-time research metrics">
     <dl>${count}${[['Citations',citations],['h-index',hIndex],['i10-index',i10Index]].map(([label,n]) =>
       `<div><dt>${label}</dt><dd>${n.toLocaleString('en-AU')}</dd></div>`).join('')}</dl>
-    <p class="metrics-source"><a href="${esc(url)}">Google Scholar</a>${via}<br>${fromCV ? '<a href="assets/Masrur-Ahmed-CV.pdf">Academic CV</a>' : ''}<span class="verified">${secondary?'Accessed':'Last verified'} <time datetime="${date}">${asOf}</time></span></p>
+    <p class="metrics-source"><a href="${esc(url)}">Google Scholar</a>${via}<br><span class="verified">${fromCV?'Reported':secondary?'Accessed':'Last verified'} <time datetime="${date}">${asOf}</time></span></p>
   </div>`
 }

@@ -27,7 +27,7 @@ test('static pages have valid local links, metadata and no legacy services', () 
   }
 })
 
-test('Experience uses the current dates, lists and public CV', () => {
+test('Experience uses the current dates and lists', () => {
   const html=load('experience.html')
   const escape = text=>text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
   for(const item of [...data.experience,...data.education]){
@@ -38,7 +38,6 @@ test('Experience uses the current dates, lists and public CV', () => {
   for(const text of [...data.memberships,...data.training.map(t=>t.name),...data.awards.filter(x=>!x.includes('Declined'))]) {
     assert.ok(html.includes(escape(text)),text)
   }
-  assert.match(load('assets/Masrur-Ahmed-CV.pdf'),/^%PDF/)
 })
 
 test('all papers can be found and selected papers have direct DOI links', () => {
@@ -85,9 +84,24 @@ test('each page has consistent primary navigation and a single current page', ()
     assert.equal(nav.match(/<a /g).length,5)
     assert.equal(nav.match(/aria-current="page"/g).length,1)
     assert.ok(nav.includes('href="'+(name==='index'?'./':name+'.html')+'" aria-current="page"'))
-    assert.ok(html.includes('class="cv" href="assets/Masrur-Ahmed-CV.pdf"'))
   }
   assert.equal(load('contact.html').match(/data-email=/g).length,2)
+})
+
+test('the only CV download is at the bottom of Contact', () => {
+  assert.match(load('assets/Masrur-Ahmed-CV.pdf'),/^%PDF/)
+  const paths = [...pages, ...data.publications.map(p=>'papers/'+p.id)]
+  for (const name of paths) {
+    const html = load(name+'.html')
+    const offset = name === 'contact' ? html.indexOf('<section class="panorama ') : html.length
+    assert.ok(offset >= 0)
+    const other = html.slice(0,offset) + (name === 'contact' ? html.slice(html.indexOf('</main>')) : '')
+    assert.doesNotMatch(other,/Masrur-Ahmed-CV\.pdf|curriculum vitae|\bCV\b(?!-)/i,name)
+    if (name === 'contact') {
+      assert.equal(html.split('Masrur-Ahmed-CV.pdf').length,2)
+      assert.match(html.slice(offset), /<h2>Curriculum vitae<\/h2><a class="action" href="assets\/Masrur-Ahmed-CV\.pdf" download>Download CV/)
+    }
+  }
 })
 
 test('publication years group all records and research links use each topic once', () => {
@@ -104,10 +118,9 @@ test('publication years group all records and research links use each topic once
     assert.equal(research.split('href="publications.html?topic='+t.id+'"').length,2)
 })
 
-test('homepage research count matches the archive and the CV remains accessible', () => {
+test('homepage research count matches the archive', () => {
   const home = load('index.html')
   assert.ok(home.includes('href="publications.html">Research outputs</a></dt><dd>'+data.publications.length+'</dd>'))
-  assert.ok(home.includes('href="assets/Masrur-Ahmed-CV.pdf">View CV'))
   assert.match(home,/class="primary" href="research.html"/)
   assert.equal(home.match(/<img /g).length,1)
   const doi = data.publications.filter(p=>p.doi).map(p=>p.doi.toLowerCase())
@@ -118,12 +131,12 @@ test('CV metrics label the reported month and can be replaced by a direct snapsh
   const {renderMetrics} = await import('./metrics.mjs')
   const snapshot = {authorId:'i7GuBkUAAAAJ',source:'Academic CV',date:'2026-08',citations:1809,hIndex:20,i10Index:30}
   const render = dataSet => renderMetrics(dataSet,data.research.googleScholar,String,49)
-  assert.match(render(snapshot),/Academic CV.*August 2026/)
+  assert.match(render(snapshot),/Reported.*August 2026/)
   assert.throws(()=>render({...snapshot,date:'2026-08-01'}))
   assert.doesNotMatch(render({...snapshot,source:'Google Scholar',date:'2026-12-24'}),/Academic CV/)
 })
 
-test('the only landscape is the captioned CV section directly above the footer', () => {
+test('each main page has one captioned landscape directly above the footer', () => {
   const bridge = 'Keane Bridge and Ali Amjad’s Clock Tower · Sylhet, Bangladesh'
   const expected = {
     index:['cv-sydney','Sydney Harbour · Sydney, Australia'],
@@ -135,17 +148,14 @@ test('the only landscape is the captioned CV section directly above the footer',
   for (const name of pages) {
     const [image,caption] = expected[name]
     const html = load(name+'.html')
-    const banner = html.slice(html.indexOf('<section class="panorama '))
+    const banner = html.slice(html.indexOf('class="panorama '))
     assert.equal(html.match(/<img /g)?.length, 1)
     assert.equal(html.match(/<figure>/g)?.length, 1)
-    const label = name === 'index' ? 'Home' : name[0].toUpperCase()+name.slice(1)
-    assert.ok(banner.includes('<span class="banner-label">'+label+'</span>'))
     assert.ok(banner.includes('<img src="assets/'+image+'.webp"'))
     assert.ok(banner.includes('<figcaption>'+caption+'</figcaption>'))
     assert.ok(html.includes('property="og:image:alt" content="'+caption+'"'))
-    assert.match(banner, /<h2>Curriculum vitae<\/h2><a [^>]*download>Download CV/)
     assert.match(banner, /loading="lazy"/)
-    assert.match(banner, /<\/figure>\s*<\/section>\s*<\/main>\s*<footer>/)
+    assert.match(banner, /<\/figure>\s*<\/(?:section|div)>\s*<\/main>\s*<footer>/)
     assert.doesNotMatch(html, /fetchpriority="high"/)
     assert.ok(!html.includes('assets/home-'))
   }
@@ -250,7 +260,7 @@ test('profile links, original artwork, share previews and fallbacks remain usabl
   assert.ok(load('experience.html').includes('id="nsw-science"'))
   assert.ok(load('contact.html').includes(data.contact.researchGate.replaceAll('&','&amp;')))
   assert.ok(load('publications.html').includes('select name="kind"'))
-  assert.ok(load('index.html').includes(data.research.scholar.source==='AD Scientific Index'?'Accessed':'Last verified'))
+  assert.ok(load('index.html').includes({'Academic CV':'Reported','AD Scientific Index':'Accessed','Google Scholar':'Last verified'}[data.research.scholar.source]))
 })
 
 test('both sitemaps cover every indexable canonical page exactly once', () => {
