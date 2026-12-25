@@ -1,0 +1,99 @@
+{
+  "i7GuBkUAAAAJ:CRzUtm-VnGAC": {
+    "title": "Deep learning forecasts of soil moisture: convolutional neural network and gated recurrent unit models coupled with satellite-derived MODIS, observations and synoptic-scale …",
+    "authors": "AAM Ahmed, RC Deo, N Raj, A Ghahramani, Q Feng, Z Yin, L Yang",
+    "status": "match",
+    "publication": "soil-moisture-cnn-gru-2021",
+    "reason": "Title truncated by Scholar. All seven authors, year, journal, volume, issue and article number agree with the published article and ORCID.",
+    "evidence": "https://doi.org/10.3390/rs13040554"
+  },
+  "i7GuBkUAAAAJ:vofGIMt6cyEC": {
+    "title": "Academic Writing: Types, Elements, and Strategies. IJLHE: International Journal of Language, Humanities, and Education, 5 (2), 60–70",
+    "authors": "AAM Ahmed, M Ahmed",
+    "status": "other-author",
+    "reason": "The IJLHE byline is Abdulaziz Ahmed Mohammed Ahmed.",
+    "evidence": "https://doi.org/10.52217/ijlhe.v5i2.989"
+  },
+  "i7GuBkUAAAAJ:bCjgOgSFrM0C": {
+    "title": "diaa, NM, Karim, MM, Toghraie, D., & Alawadi, AH (2023). Statistical analysis and Neural Network Modeling of functionally graded porous nanobeams vibration in an elastic medium …",
+    "authors": "X Cheng, SH Al-Khafaji, M Hashemian, M Ahmed, SA Eftekhari, ...",
+    "status": "other-author",
+    "reason": "The journal article names Mariem Ahmed. The Scholar entry starts with a broken citation.",
+    "evidence": "https://doi.org/10.1016/j.engappai.2023.106313"
+  },
+  "i7GuBkUAAAAJ:WM2K3OHRCGMC": {
+    "title": "Media laws and regulations in Bangladesh: press freedom and its constraints",
+    "authors": "AM Ahmed",
+    "status": "other-author",
+    "reason": "The Oslo media degree, year and subject correspond to Abul Mansur Ahmed, a journalism academic. No link to this researcher was found.",
+    "evidence": "https://www.du.ac.bd/body/faculty_details/MCJ/580"
+  },
+  "i7GuBkUAAAAJ:RJNGbXJAtMsC": {
+    "title": "Association of vitamin D status with acute respiratory infection and diarrhoea in children less than two years of age in an urban slum of Bangladesh",
+    "authors": "AM Ahmed",
+    "status": "other-author",
+    "reason": "The University of Queensland names A M Shamsir Ahmed for this doctoral project.",
+    "evidence": "https://public-health.uq.edu.au/event/session/415"
+  },
+  "i7GuBkUAAAAJ:pxXbYLTb8EgC": {
+    "title": "Performance Evaluation of Natural Coagulants (Cicer arietinum and Abelmoschus Esculentus) Comparing with Alum in Coagulation Process",
+    "authors": "MM Rahman, AAM Ahmed, MSA Khan, SS Joy",
+    "status": "match",
+    "publication": "natural-coagulants-2016",
+    "reason": "KUET proceedings, pages 393–400, list A A Masrur Ahmed as the second author and Assistant Professor at Leading University.",
+    "evidence": "https://iccesd.kuet.ac.bd/2016/Papers/ICCESD-2016-571.pdf"
+  },
+  "i7GuBkUAAAAJ:Ul_CLA4dPeMC": {
+    "title": "Hybrid Deep Learning for Week-Ahead Evapotranspiration Forecasting",
+    "authors": "AM Ahmed, RC Deo, Q Feng, A Ghahramani, N Raj, Z Yin, L Yang",
+    "status": "version",
+    "publication": "evapotranspiration-2022",
+    "reason": "Research Square manuscript. The seven authors and model for forecasting evapotranspiration one to four weeks ahead correspond to the journal article.",
+    "evidence": "https://doi.org/10.21203/rs.3.rs-424493/v1"
+  },
+  "i7GuBkUAAAAJ:s1ouQE5r0WUC": {
+    "title": "Research Article Outcome of Management of Complex Posterior Urethral Disruption by Abdomino-Perineal Urethroplasty, OMH, Sudan",
+    "authors": "AM Ahmed, RA Nasr, HA Aamir, HK Nyagan",
+    "status": "other-author",
+    "reason": "The paper lists Ahmed A.M. as a senior registrar in general surgery in a Sudanese clinical team. The byline and affiliations do not support portfolio attribution.",
+    "evidence": "https://doi.org/10.36347/sjams.2015.v03i08.022"
+  },
+  "i7GuBkUAAAAJ:o9ULDYDKYbIC": {
+    "title": "Biomedizinische Technik· Band 40· Ergänzungsband 1· 1995",
+    "authors": "G Ackermann, J Ahlers, M Ahmed, K Albert, M Amon, M Anders, M Annen, ...",
+    "status": "insufficient",
+    "reason": "The entry identifies a 1995 journal supplement and a list of contributors. It lacks an attributable article title. The link identifies the supplement context only.",
+    "evidence": "https://doi.org/10.1515/bmte.1995.40.s1.u"
+  },
+  "i7GuBkUAAAAJ:4E1Y8I9HL1wC": {
+    "title": "CONSUMPTION, AND UTILIZATION",
+    "authors": "AAM Ahmed, N Bailek, L Abualigah, K Bouchouicha",
+    "status": "insufficient",
+    "reason": "Only a title fragment and four authors. The names also occur on the linked Energy Reports article, but a distinct work or duplicate cannot be established.",
+    "evidence": "https://doi.org/10.1016/j.egyr.2023.08.076"
+  },
+  "i7GuBkUAAAAJ:4oJvMfeQlr8C": {
+    "title": "Convolutional Neural Network-Long Short-Term Memory-Bidirectional Gated Recurrent Unit Forecasting System for Multi-Step Significant Wave Height Prediction in Australia's Wave …",
+    "authors": "AA Ahmed, S Jui, MS Musaylh, N Raj, R Saha, RC Deo, SK Saha",
+    "status": "version",
+    "publication": "wave-height-2024",
+    "reason": "SSRN manuscript. The same seven authors, Australian wave-height model and four forecast horizons appear in the published article.",
+    "evidence": "https://doi.org/10.2139/ssrn.4500555"
+  },
+  "i7GuBkUAAAAJ:oynPyU19kbsC": {
+    "title": "Remote Satellite-Derived Hydro-Climatological Variables and Deep Learning Predictive Model for Air Quality Index Forecasting",
+    "authors": "E Sharma, AA Ahmed, S Jui, MH Ahmed, N Raj, A Bose",
+    "status": "version",
+    "publication": "advanced-aqi-2024",
+    "reason": "SSRN manuscript. Same six authors in a different order, topic and seven Bangladesh study sites as the published air quality index study.",
+    "evidence": "https://doi.org/10.2139/ssrn.4421458"
+  },
+  "i7GuBkUAAAAJ:C-Rn0OCouf8C": {
+    "title": "AN APPLICATION OF WATER HYACINTH FOR ENHANCING THE QUALITY OF POND WATER IN SYLHET CITY",
+    "authors": "TD Chowdhury, AAM Ahmed, A Shahriar, RC Biswas",
+    "status": "match",
+    "publication": "pond-water-hyacinth-2016",
+    "reason": "KUET proceedings, pages 288–295, list A.A. Masrur Ahmed as second author at Leading University in Sylhet.",
+    "evidence": "https://iccesd.kuet.ac.bd/2016/Papers/ICCESD-2016-507.pdf"
+  }
+}

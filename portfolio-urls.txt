@@ -52,3 +52,5 @@ https://ai4betterair.github.io/professional-portfol/papers/ghdfloodnet-2026.html
 https://ai4betterair.github.io/professional-portfol/papers/modular-forecast-2024.html
 https://ai4betterair.github.io/professional-portfol/papers/wrf-cmaq-dust-2024.html
 https://ai4betterair.github.io/professional-portfol/papers/irrigation-modsim-2023.html
+https://ai4betterair.github.io/professional-portfol/papers/natural-coagulants-2016.html
+https://ai4betterair.github.io/professional-portfol/papers/pond-water-hyacinth-2016.html

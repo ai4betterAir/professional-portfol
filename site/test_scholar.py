@@ -104,6 +104,42 @@ class SerpApiTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'SERPAPI_KEY is missing'):
                 fetch_api()
 
+class PublicationDecisions(unittest.TestCase):
+    def test_reviewed_matches_versions_and_exclusions(self):
+        decisions = json.loads(Path(__file__).with_name('scholar-decisions.json').read_text())
+        profile = read_records()
+        pubs = {p['id']:p for p in profile['publications']}
+        # Use unrelated control rows for the minimum author check.
+        stats,rows,more = parse_api(api_example())
+        controls = [{'id':str(i),'title':f'Example paper {i}'} for i in range(len(rows))]
+        original = {'research':{}, 'publications':controls+list(pubs.values())}
+        for key,entry in decisions.items():
+            self.assertIn(entry['status'], {'match','version','other-author','insufficient'})
+            if entry['status'] in ('version','match'):
+                self.assertIn(entry['publication'], pubs)
+            rows.append({'id':key,'title':entry['title'],'detail':[entry['authors']],'count':12})
+        check = deepcopy(original)
+        report = reconcile(check,stats,rows,more)
+        self.assertEqual(len(report['review'])+len(report['excluded'])+report['matched'],len(rows))
+        for key,entry in decisions.items():
+            status = entry['status']
+            if status == 'match':
+                work = next(p for p in check['publications'] if p['id']==entry['publication'])
+                self.assertEqual(work['scholarId'],key)
+                self.assertEqual(work['scholarCitations'],12)
+            elif status == 'insufficient':
+                self.assertIn(key,[r['id'] for r in report['review']])
+            else:
+                self.assertEqual(report['excluded'][key],status)
+                if status=='version':
+                    work = next(p for p in check['publications'] if p['id']==entry['publication'])
+                    self.assertNotIn('scholarCitations',work)
+        for row in rows[len(controls):]:
+            row['detail'] = ['A different byline']
+        changed = reconcile(original,stats,rows,more)
+        self.assertEqual(len(changed['review']),len(decisions))
+        self.assertFalse(changed['excluded'])
+
 class ProfileTests(unittest.TestCase):
     def test_all_time_and_preservation(self):
         stats,rows,more = parse(example())

@@ -151,13 +151,33 @@ def reconcile(profile, metrics, rows, more, as_of=TODAY):
     papers = profile['publications']
     existing = {norm(p['title']):p for p in papers}
     by_id = {p['scholarId']:p for p in papers if p.get('scholarId')}
+    by_paper = {p['id']:p for p in papers}
+    decisions = json.loads(Path(__file__).with_name('scholar-decisions.json').read_text(encoding='utf-8'))
     matched = set()
     review = []
+    excluded = {}
     # Stage changes until all checks pass, including the drop threshold.
     updates = []
     for row in rows:
         title = norm(row['title'])
-        paper = by_id.get(row['id']) or existing.get(title)
+        decision = decisions.get(row['id'])
+        if decision:
+            # A Scholar ID can be reassigned or edited. Recheck changed metadata.
+            authors = next(iter(row.get('detail', [])), '')
+            status = decision['status']
+            target = by_paper.get(decision.get('publication'))
+            if title != norm(decision['title']) or norm(authors) != norm(decision['authors']):
+                review.append(row)
+                continue
+            if status == 'other-author' or (status == 'version' and target):
+                excluded[row['id']] = status
+                continue
+            if status != 'match' or not target:
+                review.append(row)
+                continue
+            paper = target
+        else:
+            paper = by_id.get(row['id']) or existing.get(title)
         if paper is None:
             # A new record or an alternative title requires an authorship/duplicate check.
             review.append(row)
@@ -184,7 +204,7 @@ def reconcile(profile, metrics, rows, more, as_of=TODAY):
         if p['id'] not in matched:
             p.pop('scholarCitations',None)
     return {'date':snapshot['date'], 'rows':len(rows), 'matched':len(matched),
-            'more':more, 'review':review,
+            'more':more, 'review':review, 'excluded':excluded,
             'unmatchedPortfolio':[p['id'] for p in papers if p['id'] not in matched]}
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):

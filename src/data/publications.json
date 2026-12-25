@@ -629,5 +629,29 @@
     "type": "conference",
     "topic": "water-resources",
     "relatedOrder": 9
+  },
+  {
+    "id": "natural-coagulants-2016",
+    "title": "Performance evaluation of natural coagulants (Cicer arietinum and Abelmoschus esculentus) comparing with alum in coagulation process",
+    "authors": "M. M. Rahman, A. A. Masrur Ahmed, M. S. A. Khan, S. S. Joy",
+    "year": 2016,
+    "journal": "Proceedings of the 3rd International Conference on Civil Engineering for Sustainable Development (ICCESD 2016), Khulna, Bangladesh",
+    "pages": "393–400",
+    "url": "https://iccesd.kuet.ac.bd/2016/Papers/ICCESD-2016-571.pdf",
+    "type": "conference",
+    "topic": "water-resources",
+    "relatedOrder": 10
+  },
+  {
+    "id": "pond-water-hyacinth-2016",
+    "title": "An application of water hyacinth for enhancing the quality of pond water in Sylhet City",
+    "authors": "T. D. Chowdhury, A. A. Masrur Ahmed, Adnan Shahriar, R. C. Biswas",
+    "year": 2016,
+    "journal": "Proceedings of the 3rd International Conference on Civil Engineering for Sustainable Development (ICCESD 2016), Khulna, Bangladesh",
+    "pages": "288–295",
+    "url": "https://iccesd.kuet.ac.bd/2016/Papers/ICCESD-2016-507.pdf",
+    "type": "conference",
+    "topic": "water-resources",
+    "relatedOrder": 11
   }
 ]

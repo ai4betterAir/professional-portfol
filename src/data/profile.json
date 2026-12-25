@@ -64,6 +64,10 @@
       "scholarId": "i7GuBkUAAAAJ:adHtZc2wMuEC",
       "scholarCitations": 86
     },
+    "soil-moisture-cnn-gru-2021": {
+      "scholarId": "i7GuBkUAAAAJ:CRzUtm-VnGAC",
+      "scholarCitations": 118
+    },
     "water-level-decomp-2022": {
       "scholarId": "i7GuBkUAAAAJ:HqhvjgTjE9cC",
       "scholarCitations": 91
@@ -209,6 +213,13 @@
     },
     "irrigation-modsim-2023": {
       "scholarId": "i7GuBkUAAAAJ:GtqhT-R7ZnwC"
+    },
+    "natural-coagulants-2016": {
+      "scholarId": "i7GuBkUAAAAJ:pxXbYLTb8EgC",
+      "scholarCitations": 1
+    },
+    "pond-water-hyacinth-2016": {
+      "scholarId": "i7GuBkUAAAAJ:C-Rn0OCouf8C"
     }
   }
 }
