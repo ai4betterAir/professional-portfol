@@ -120,11 +120,11 @@ test('CV metrics label the reported month and can be replaced by a direct snapsh
 test('the only landscape is the captioned CV section directly above the footer', () => {
   const bridge = 'Keane Bridge and Ali Amjad’s Clock Tower · Sylhet, Bangladesh'
   const expected = {
-    index:['sydney-harbour','Sydney Harbour · Sydney, Australia'],
-    research:['tea-gardens','Tea gardens · Sylhet, Bangladesh'],
-    publications:['murray-basin','Murray–Darling Basin · Australia'],
-    experience:['keane-bridge',bridge],
-    contact:['surma-river',bridge]
+    index:['cv-sydney','Sydney Harbour · Sydney, Australia'],
+    research:['cv-tea','Tea gardens · Sylhet, Bangladesh'],
+    publications:['cv-basin','Murray–Darling Basin · Australia'],
+    experience:['cv-sisters','Three Sisters · Blue Mountains, Australia'],
+    contact:['cv-bridge',bridge]
   }
   for (const name of pages) {
     const [image,caption] = expected[name]
@@ -132,6 +132,8 @@ test('the only landscape is the captioned CV section directly above the footer',
     const banner = html.slice(html.indexOf('<section class="panorama '))
     assert.equal(html.match(/<img /g)?.length, 1)
     assert.equal(html.match(/<figure>/g)?.length, 1)
+    const label = name === 'index' ? 'Home' : name[0].toUpperCase()+name.slice(1)
+    assert.ok(banner.includes('<span class="banner-label">'+label+'</span>'))
     assert.ok(banner.includes('<img src="assets/'+image+'.webp"'))
     assert.ok(banner.includes('<figcaption>'+caption+'</figcaption>'))
     assert.match(banner, /<h2>Curriculum vitae<\/h2><a [^>]*download>Download CV/)
@@ -212,7 +214,7 @@ test('profile links, original artwork, share previews and fallbacks remain usabl
     const share=html.match(/property="og:image" content=".*?assets\/([^"]+)"/)[1]
     assert.equal(share,'share-'+(name==='index'?'home':name)+'.jpg')
     assert.ok(existsSync('dist/assets/'+share))
-    assert.equal(html.match(/srcset=/g).length,html.match(/<figcaption>/g).length)
+    assert.match(html, /<img src="assets\/cv-[a-z]+\.webp" width="812" height="\d+" alt="[^"]+" loading="lazy">/)
   }
   const details=load('papers/nox-dhaka-2012.html')
   assert.match(details,/href="https:\/\/www.oalib.com\/research\/1364580"/)

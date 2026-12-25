@@ -60,19 +60,22 @@ for (const p of publications) {
   if (p.url) assert.equal(new URL(p.url).protocol, 'https:')
 }
 
-const sylhet='Keane Bridge and Ali Amjad’s Clock Tower · Sylhet, Bangladesh'
 const banners = {
-  Research: ['tea-gardens',912,311,'Tea gardens · Sylhet, Bangladesh','Rows of tea bushes and tall shade trees on rolling hills'],
-  Publications: ['murray-basin',907,284,'Murray–Darling Basin · Australia','A winding river through irrigated fields with a satellite overhead'],
-  Experience: ['keane-bridge',851,270,sylhet,'Steel truss bridge, clock tower and a covered boat on the Surma River'],
-  Home: ['sydney-harbour',1007,432,'Sydney Harbour · Sydney, Australia','Harbour Bridge and the Opera House above a passing ferry'],
-  Contact: ['surma-river',1014,209,sylhet,'A covered boat on the Surma River under Keane Bridge']
+  Home: ['cv-sydney',812,234,'Sydney Harbour · Sydney, Australia','A ferry passing the Harbour Bridge and Sydney Opera House'],
+  Research: ['cv-tea',812,233,'Tea gardens · Sylhet, Bangladesh','Curving rows of tea bushes, shade trees and a hillside bungalow'],
+  Publications: ['cv-basin',812,231,'Murray–Darling Basin · Australia','A river winding past eucalyptus trees and cultivated fields'],
+  Experience: ['cv-sisters',812,215,'Three Sisters · Blue Mountains, Australia','Three sandstone pillars overlooking a forested valley and distant cliffs'],
+  Contact: ['cv-bridge',812,227,'Keane Bridge and Ali Amjad’s Clock Tower · Sylhet, Bangladesh','A covered boat on the Surma River below the steel truss bridge and clock tower']
 }
 
 function cvBanner(name) {
   const [image,width,height,label,alt] = banners[name]
+  assert(existsSync('dist/assets/'+image+'.webp'), 'Missing CV illustration for '+name)
   return `<section class="panorama ${image}">
-    <div class="banner-copy"><h2>Curriculum vitae</h2><a class="action" href="${cv}" download>Download CV ↓</a></div>
+    <div class="banner-copy">
+      <span class="banner-label">${name}</span>
+      <h2>Curriculum vitae</h2><a class="action" href="${cv}" download>Download CV ↓</a>
+    </div>
     <figure><img src="assets/${image}.webp" width="${width}" height="${height}" alt="${alt}" loading="lazy"><figcaption>${label}</figcaption></figure>
   </section>`
 }
@@ -107,10 +110,6 @@ function page(name, description, main, record) {
     download:icon('download'),layout:record?'detail paper':name==='Home'?'home':'detail '+(name==='Contact'?'connect':name.toLowerCase()),nav, title:esc(title), description:esc(description), url:base+path, base, main:record ? main : main+'\n'+cvBanner(name), schema,
     year:new Date().getUTCFullYear()}
   let html=template.replace(/\{\{(\w+)\}\}/g, (_,key)=>fields[key])
-  html=html.replace(/<img src="assets\/([\w-]+)\.webp"/g,(tag,image)=>{
-    assert(existsSync('dist/assets/'+image+'-2x.webp'))
-    return tag+` srcset="assets/${image}.webp 1x, assets/${image}-2x.webp 2x"`
-  })
   if (record) html=html.replace(/(src|href)="(?!https?:|mailto:|#)/g,'$1="../').replaceAll('href=".././"','href="../"')
   out(path || 'index.html', html.replace(/^ +$/gm,''))
 }

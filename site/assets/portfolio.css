@@ -1,13 +1,13 @@
 * {box-sizing:border-box}
 :root {
-  --ink:#0c1528; --green:#06574b; --grey:#495563; --pale:#f1f7f5; --rule:1px solid #cdd8d7;
+  --ink:#0c1528; --accent:#06574b; --grey:#495563; --pale:#f1f7f5; --line:#cdd8d7; --rule:1px solid var(--line);
   --serif:Georgia,"Times New Roman",serif;
 }
 body {width:min(1090px,90%); margin:0 auto; color:var(--ink); background:white; font:17px/1.55 Arial,Helvetica,sans-serif; overflow-wrap:anywhere}
 h1,h2,h3,p,dl,dd,figure {margin:0}
-a,button,summary {color:var(--green); font-weight:600; text-decoration:none; cursor:pointer}
+a,button,summary {color:var(--accent); font-weight:600; text-decoration:none; cursor:pointer}
 a:hover,button:hover,summary:hover {text-decoration:underline; text-underline-offset:.2em}
-a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible {outline:3px solid #007569; outline-offset:3px}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible {outline:3px solid var(--accent); outline-offset:3px}
 button {font:inherit; font-weight:600; background:none; border:0; min-height:44px; padding:0}
 [hidden] {display:none!important}
 .skip {position:absolute; left:4%; top:-100px; padding:.5rem; background:white; z-index:5}
@@ -21,18 +21,18 @@ h1,h2,h3 {text-wrap:balance}
 p {text-wrap:pretty}
 img {display:block; max-width:100%; height:auto}
 .arrow,.icon {display:inline-block; width:1.2em; height:1.2em; vertical-align:-.22em; flex-shrink:0}
-.arrow {color:var(--green); width:.85em; height:.85em; vertical-align:-.03em}
+.arrow {color:var(--accent); width:.85em; height:.85em; vertical-align:-.03em}
 header,footer,.heading,nav,.links,.mast,.tools,.results {display:flex; align-items:center; justify-content:space-between}
 header {border-bottom:var(--rule); min-height:84px; gap:clamp(20px,3vw,38px)}
 .brand {color:var(--ink); font-size:clamp(26px,2.6vw,31px); font-weight:700; margin-right:auto}
 nav {gap:clamp(18px,2.45vw,32px)}
 nav a,.cv {display:flex; align-items:center; min-height:44px; color:var(--ink); font-size:16px; font-weight:500}
-nav a[aria-current] {color:var(--green); font-weight:700; box-shadow:inset 0 -2px}
-.cv {gap:.3em; color:var(--green); font-weight:bold; position:relative}
+nav a[aria-current] {color:var(--accent); font-weight:700; box-shadow:inset 0 -2px}
+.cv {gap:.3em; color:var(--accent); font-weight:bold; position:relative}
 footer {border-top:var(--rule); padding:1.6rem 0 2rem; color:var(--grey); font-size:15px; gap:1rem}
 footer div {display:flex; gap:1.5rem}
 footer span:nth-child(2) {margin-right:auto}
-.role {color:var(--green); font-size:clamp(19px,2vw,24px); line-height:1.28; font-weight:700; margin:.6em 0 .36em; letter-spacing:-.02em}
+.role {color:var(--accent); font-size:clamp(19px,2vw,24px); line-height:1.28; font-weight:700; margin:.6em 0 .36em; letter-spacing:-.02em}
 .affiliation,.muted,.year,.authors,.collection,figcaption {color:var(--grey)}
 .affiliation {font-size:clamp(16px,1.55vw,18px); max-width:46ch}
 .bio,.lead {font-size:clamp(18px,1.72vw,20px); line-height:1.55}
@@ -51,7 +51,7 @@ footer span:nth-child(2) {margin-right:auto}
 .selection {display:grid; grid-template-columns:10% 1fr auto; padding:1.25em 0; border-bottom:var(--rule); color:inherit; font-weight:400; line-height:1.4}
 .selection:last-child {border:0; padding-bottom:0}
 .selection strong {font-size:1.16em; letter-spacing:-.015em}
-.selection:hover {color:var(--green); text-decoration:none}
+.selection:hover {color:var(--accent); text-decoration:none}
 .selection:hover strong {text-decoration:underline}
 .selection .arrow {margin:.22em 0 0 .6em; width:1em; height:1em}
 cite {display:block; color:#29394a; margin-top:.25em}
@@ -59,7 +59,7 @@ cite {display:block; color:#29394a; margin-top:.25em}
 .metrics dl,.metrics dl div {display:flex; align-items:baseline; flex-wrap:wrap; margin:0}
 .metrics dl {gap:.5em clamp(20px,3.5vw,44px)}
 .metrics dl div {gap:.45em}
-.metrics dd {font:bold 1.78em var(--serif); color:var(--green); order:-1; font-variant-numeric:tabular-nums}
+.metrics dd {font:bold 1.78em var(--serif); color:var(--accent); order:-1; font-variant-numeric:tabular-nums}
 .metrics dt {font-size:.94em}
 .metrics-source,.cites {font-size:14px; line-height:1.55; color:var(--grey)}
 time {white-space:nowrap}
@@ -71,8 +71,8 @@ time {white-space:nowrap}
 .split {display:grid; grid-template-columns:24% minmax(0,1fr); gap:6%; align-items:start}
 .contents {position:sticky; top:1.25rem; margin-top:2.75rem}
 .contents p,.contents button {text-transform:uppercase; letter-spacing:.1em; font-size:13px; font-weight:700; color:var(--grey); margin-bottom:.9rem}
-.contents a {display:block; color:var(--grey); border-left:2px solid #dfe8e6; font-size:16px; font-weight:400; padding:.48rem 0 .48rem 1.05rem; line-height:1.32}
-.contents a:hover,.contents a[aria-current] {color:var(--green); border-color:var(--green)}
+.contents a {display:block; color:var(--grey); border-left:2px solid var(--line); font-size:16px; font-weight:400; padding:.48rem 0 .48rem 1.05rem; line-height:1.32}
+.contents a:hover,.contents a[aria-current] {color:var(--accent); border-color:var(--accent)}
 .contents a[aria-current] {font-weight:700}
 .sections section {padding:2.45rem 0 2.15rem; scroll-margin-top:.5rem}
 .sections section:last-child {padding-bottom:0}
@@ -81,15 +81,15 @@ time {white-space:nowrap}
 .action {font-size:16px; margin-top:.45rem}
 .action .icon,.heading .icon {width:1.1em}
 ul {margin:1em 0 0; padding-left:1.2em}
-li::marker {color:var(--green)}
+li::marker {color:var(--accent)}
 li+li {margin-top:.55em}
-.primary {padding:.8em 1.25em; background:var(--green); border-radius:4px; color:white; white-space:nowrap; font-size:16px; gap:.55em}
-.primary:hover {background:#08443b}
-.position {position:relative; margin-left:5px; padding:.1em 0 1.95rem 1.65em; border-left:1px solid #b4ccc6}
+.primary {padding:.8em 1.25em; background:var(--accent); border-radius:4px; color:white; white-space:nowrap; font-size:16px; gap:.55em}
+.primary:hover {background:var(--ink)}
+.position {position:relative; margin-left:5px; padding:.1em 0 1.95rem 1.65em; border-left:1px solid var(--line)}
 .position:last-child {padding-bottom:.3rem; border-left-color:transparent}
-.position:before {content:""; position:absolute; left:-6px; top:.48em; width:9px; height:9px; border-radius:50%; background:white; border:1px solid var(--green); box-shadow:0 0 0 4px white}
-#appointments .position:first-of-type:before {background:var(--green)}
-.date {color:var(--green); font-weight:bold; font-size:.92em; margin-bottom:.35em}
+.position:before {content:""; position:absolute; left:-6px; top:.48em; width:9px; height:9px; border-radius:50%; background:white; border:1px solid var(--accent); box-shadow:0 0 0 4px white}
+#appointments .position:first-of-type:before {background:var(--accent)}
+.date {color:var(--accent); font-weight:bold; font-size:.92em; margin-bottom:.35em}
 .sections .org {margin-top:.24em; font-weight:600; font-size:1em}
 .sections .muted {font-size:.91em; margin:.12em 0 .6em}
 .sections .position p:not([class]),.sections .thesis {font-size:1em; margin-top:.45em}
@@ -117,17 +117,17 @@ select {text-overflow:ellipsis; cursor:pointer}
 input {padding-left:2.45rem}
 .results {margin:1em 0; color:var(--grey); gap:1rem}
 .results label {display:flex; align-items:center; gap:.25rem; font-weight:400; white-space:nowrap}
-.results select {display:inline-block; font-weight:600; color:var(--green); width:auto; margin:0; border:none; padding:.25rem; font-size:15px}
+.results select {display:inline-block; font-weight:600; color:var(--accent); width:auto; margin:0; border:none; padding:.25rem; font-size:15px}
 .by-year {display:grid; grid-template-columns:14% minmax(0,1fr); align-items:start}
-.by-year h2 {margin:1.65rem 0 0; position:sticky; top:1rem; color:var(--green)}
+.by-year h2 {margin:1.65rem 0 0; position:sticky; top:1rem; color:var(--accent)}
 article {padding:1.75rem 0 1.25rem; scroll-margin-top:1rem}
-article+article {border-top:1px solid #dfe5e4}
+article+article {border-top:1px solid var(--line)}
 article:target {background:var(--pale); box-shadow:0 0 0 .6rem var(--pale)}
 article h3 {font-size:clamp(19px,1.85vw,22px); margin-bottom:.45em}
 article .arrow {width:.7em; height:.7em}
 article p,article cite {font-size:16px}
 .authors strong {color:var(--ink)}
-.cites {color:var(--green); font-weight:600; margin-top:.4em}
+.cites {color:var(--accent); font-weight:600; margin-top:.4em}
 .tools {justify-content:flex-start; flex-wrap:wrap; gap:0 1.4em; font-size:15px; margin-top:.38em}
 .tools a {padding:.65em 0}
 .tools span,.address [role=status] {color:var(--grey); font-size:15px}
@@ -139,7 +139,7 @@ article p,article cite {font-size:16px}
 .contact h2 {font-size:clamp(23px,2.3vw,28px); margin-bottom:.2em}
 .contact figure {margin-top:.6em}
 figcaption {margin-top:.8rem; font-size:15px}
-figcaption .icon {color:var(--green); margin-right:.2rem}
+figcaption .icon {color:var(--accent); margin-right:.2rem}
 .address div {display:flex; align-items:center; flex-wrap:wrap; gap:0 .75em}
 .address a {margin-right:auto}
 .address button {font-size:15px; min-width:44px; justify-content:center}
@@ -198,7 +198,7 @@ figcaption .icon {color:var(--green); margin-right:.2rem}
   .research-mast img {width:min(490px,100%); margin:1rem auto 0}
   .split {display:block}
   .contents {position:static; margin:0; border-bottom:var(--rule)}
-  .contents button {width:100%; margin:0; text-align:left; color:var(--green); padding:.9rem 0}
+  .contents button {width:100%; margin:0; text-align:left; color:var(--accent); padding:.9rem 0}
   .contents button:after {content:"+"; float:right; font-size:20px; line-height:1rem}
   .contents button[aria-expanded=true]:after {content:"−"}
   .contents button[aria-expanded=false]:not([hidden]) + div {display:none}
@@ -271,9 +271,9 @@ figcaption .icon {color:var(--green); margin-right:.2rem}
 
 /* Shared navigation and footer */
 .brand {display:flex; gap:.48em; align-items:center; white-space:nowrap}
-.brand svg {color:var(--green); width:1.38em; height:auto}
+.brand svg {color:var(--accent); width:1.38em; height:auto}
 .cv {border:1.5px solid; border-radius:4px; padding:0 .75em; min-height:40px}
-.cv:hover {color:white; background:var(--green); text-decoration:none}
+.cv:hover {color:white; background:var(--accent); text-decoration:none}
 footer {background:#0c1b32; box-shadow:0 0 0 100vmax #0c1b32; clip-path:inset(0 -100vmax); border:0; color:#f6fbff}
 footer a {color:white}
 footer a:focus-visible {outline-color:white}
@@ -303,21 +303,21 @@ footer span+span {padding-left:1.3em; border-left:1px solid #7792a9}
 .actions .action {margin-top:0}
 .intro .links {font-size:clamp(14px,1.3vw,16px); gap:0}
 .intro .links a {gap:.32em}
-.intro .links a+a:before {content:""; height:1.15em; margin:0 .5em 0 .82em; border-left:1px solid #adbdbb}
-.badge {display:inline-grid; place-items:center; background:var(--green); color:white; border-radius:50%; width:1.6em; height:1.6em; font-size:.76em; line-height:1}
+.intro .links a+a:before {content:""; height:1.15em; margin:0 .5em 0 .82em; border-left:1px solid var(--line)}
+.badge {display:inline-grid; place-items:center; background:var(--accent); color:white; border-radius:50%; width:1.6em; height:1.6em; font-size:.76em; line-height:1}
 .linkedin {border-radius:2px}
-.home .metrics {display:flex; gap:2%; align-items:center; background:#eaf5f2; padding:1.4rem var(--inset)}
+.home .metrics {display:flex; gap:2%; align-items:center; background:var(--wash); padding:1.4rem var(--inset)}
 .home .metrics dl {display:grid; grid-template-columns:1.25fr 1fr 1fr 1fr; width:80%; gap:0}
-.home .metrics dl div {display:flex; flex-direction:column; gap:.22em; padding-left:clamp(16px,3.5vw,54px); border-right:1px solid #abc8bd}
+.home .metrics dl div {display:flex; flex-direction:column; gap:.22em; padding-left:clamp(16px,3.5vw,54px); border-right:1px solid var(--line)}
 .home .metrics dd {font-size:clamp(30px,3.5vw,44px); line-height:1}
 .home .metrics dt a {color:inherit; font-weight:400}
 .home .metrics-source {margin:auto; font-size:clamp(14px,1.26vw,16px)}
 .home .metrics-source time {display:inline-block}
 .columns .arrow {width:.6em; height:.6em; vertical-align:.06em; margin-left:.15em}
 .columns p {line-height:1.45; max-width:39ch}
-.columns a:hover {color:var(--green)}
+.columns a:hover {color:var(--accent)}
 .home .selection strong {font:700 clamp(19px,1.88vw,23px)/1.3 var(--serif)}
-.home .selection .year {font:700 1.22em var(--serif); color:var(--green)}
+.home .selection .year {font:700 1.22em var(--serif); color:var(--accent)}
 .home .selection:not(:last-child) {padding-block:1.08em}
 .home .selection cite {margin-top:.1em}
 @media (min-width:781px) and (max-width:1000px) {
@@ -363,7 +363,7 @@ footer span+span {padding-left:1.3em; border-left:1px solid #7792a9}
 }
 /* Shared controls and legible source dates at all widths. */
 body.home,body.detail {
-  --ink:#0c1931; --green:#045743; --wash:#eef8f4;
+  --ink:#0c1931; --accent:#045743; --wash:#eef8f4;
   --inset:max(4.4%, (100% - 1190px)/2); --side:var(--inset);
 }
 body.home header,body.detail header {min-height:clamp(64px,6vw,76px); line-height:1.35}
@@ -375,7 +375,7 @@ body .metrics-source time {margin-left:0}
 body .metrics-source br+a::before {display:none}
 :is(.study-note,.role-info,.citation,.leading,.fold,.highlights)>summary::after {
   display:inline-block; content:""; margin-left:.58em; width:.36em; height:.36em;
-  border:solid var(--green); border-width:0 1.6px 1.6px 0; transform:rotate(45deg);
+  border:solid var(--accent); border-width:0 1.6px 1.6px 0; transform:rotate(45deg);
   vertical-align:.18em; flex-shrink:0;
 }
 :is(.study-note,.role-info,.citation,.leading,.fold,.highlights)[open]>summary::after {transform:rotate(225deg); vertical-align:middle}
@@ -388,30 +388,46 @@ body .metrics-source br+a::before {display:none}
 }
 @media (max-width:380px) {body.home,body.detail {--inset:4%}}
 
+/* The five landscape inks also identify each page in the navigation and content. */
+body.home {--accent:#103777; --wash:#e8f5fe}
+body.detail.research {--accent:#154b29; --wash:#eff8ef}
+body.detail.publications {--accent:#823717; --wash:#fdf5ed}
+body.detail.experience {--accent:#652151; --wash:#f5edf9}
+body.detail.connect {--accent:#074955; --wash:#e9f9f9}
+body:is(.home,.detail):not(.paper) {
+  --line:color-mix(in srgb,var(--accent) 23%,white);
+  --rule:1px solid var(--line); --pale:var(--wash);
+}
+body:not(.paper) main :is(h1,h2,h3,summary), .home .selection strong {color:var(--accent)}
+
 /* Only the CV section above the footer carries a landscape. */
-.panorama {
-  display:grid; align-items:center; isolation:isolate; background:var(--wash);
-  --art:74%;
-}
+.panorama {display:grid; align-items:center; background:var(--wash); isolation:isolate}
 .panorama>* {grid-area:1/1; min-width:0}
-.panorama figure {width:min(var(--art),1080px); justify-self:end; align-self:end; z-index:-1}
-.panorama img {width:100%; mask-image:linear-gradient(90deg,transparent,black 23%)}
-.panorama figcaption {
-  padding:.32em max(2.6vw,1rem) .45em .6em; text-align:right;
-  color:var(--green); font:italic 600 clamp(14px,1.37vw,17px)/1.25 var(--serif); text-wrap:balance;
+.panorama figure {width:min(67%,calc(50% + 188px),960px); justify-self:end; z-index:-1}
+.panorama img {
+  width:100%; height:auto;
+  mask-image:linear-gradient(90deg,transparent,black 13%),linear-gradient(black 94%,transparent);
+  mask-composite:intersect;
 }
-.panorama .banner-copy {margin-inline:var(--side); width:32%; padding:1rem 0 2.5rem}
-.panorama .banner-copy h2 {font-size:clamp(30px,3.55vw,44px)}
-.panorama .banner-copy .action {font-size:clamp(18px,1.85vw,23px); margin-top:.42em}
-.surma-river {--art:77.29%}
-.surma-river img {mask-image:linear-gradient(90deg,transparent,black 17%)}
-.sydney-harbour img {aspect-ratio:3.35; object-fit:cover; object-position:50% 80%}
-@media (max-width:780px) {
-  .panorama {display:block; padding-top:1.35rem}
-  .panorama .banner-copy {width:auto; padding:0}
+.panorama figcaption {
+  margin:0; padding:.15em max(2.6vw,1rem) .45em .6em; text-align:right;
+  color:var(--accent); font:italic 600 clamp(14px,1.45vw,18px)/1.25 var(--serif); text-wrap:balance;
+}
+.panorama .banner-copy {margin-inline-start:var(--side); justify-self:start; padding:.75rem 0 1.75rem}
+.panorama .banner-label {
+  display:block; font:bold clamp(14px,1.55vw,20px)/1.3 Arial,sans-serif;
+  color:var(--accent); text-transform:uppercase; letter-spacing:.13em; margin-bottom:.45em;
+}
+body:not(.paper) main .panorama h2 {color:var(--ink); font-size:clamp(26px,3.18vw,42px)}
+.panorama .banner-copy .action {font-size:clamp(17px,1.8vw,23px); margin-top:.26em}
+@media (max-width:700px) {
+  .panorama {display:block; padding-top:1.15rem}
+  .panorama .banner-copy {padding:0}
+  .panorama .banner-label {margin-bottom:.25em}
+  body:not(.paper) main .panorama h2 {font-size:30px}
   .panorama .banner-copy .action {margin-top:0}
-  .panorama figure {width:100%; position:relative}
-  .panorama img {mask-image:none}
-  .panorama figcaption {padding:.5em var(--side) .75em}
+  .panorama figure {width:100%}
+  .panorama img {mask-image:linear-gradient(black 94%,transparent)}
+  .panorama figcaption {padding:.35em var(--side) .75em}
 }
 @media print {.panorama {display:none}}

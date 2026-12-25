@@ -1,6 +1,6 @@
 /* Styles loaded exclusively by the four illustrated pages. */
 .detail {
-  --green:#064f3c; --ink:#0c1931; --wash:#eef8f4;
+  --accent:#064f3c; --ink:#0c1931; --wash:#eef8f4;
   --side:max(4.4%, (100% - 1190px)/2);
   width:100%; font-size:clamp(16px,1.5vw,18px); line-height:1.35;
 }
@@ -13,7 +13,7 @@
 .detail .action {font-size:1.05em; margin:0}
 .detail summary {list-style:none; padding:0}
 .detail summary::-webkit-details-marker {display:none}
-.detail summary:hover {color:var(--green)}
+.detail summary:hover {color:var(--accent)}
 .detail :is(section,details,article)[id] {scroll-margin-top:1.3rem}
 .sr {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap}
 .page-intro {
@@ -25,7 +25,7 @@
 .page-intro .action {margin-top:.3em}
 .page-intro .action+.action {margin-left:1.5em}
 .page-intro .primary {margin-top:1em}
-.page-intro strong {display:flex; align-items:center; gap:.45em; color:var(--green); margin-top:.8em}
+.page-intro strong {display:flex; align-items:center; gap:.45em; color:var(--accent); margin-top:.8em}
 .page-intro .icon {flex-shrink:0}
 .publications .page-intro {padding-bottom:1.5rem}
 @media (max-width:780px) {
@@ -56,21 +56,21 @@
 /* Publications */
 .publications .metrics {background:var(--wash); display:flex; gap:2%; align-items:center; padding:.5em var(--side) 1.35em}
 .publications .metrics dl {display:grid; grid-template-columns:1.2fr repeat(3,1fr); width:80%; gap:0}
-.publications .metrics dl div {flex-direction:column; gap:.2em; padding-left:clamp(14px,3.2vw,45px); border-right:1px solid #abc8bd}
+.publications .metrics dl div {flex-direction:column; gap:.2em; padding-left:clamp(14px,3.2vw,45px); border-right:1px solid var(--line)}
 .publications .metrics dd {font-size:clamp(30px,3.5vw,44px); line-height:1}
 .publications .metrics dt a {font-weight:400; color:inherit}
 .publications .metrics-source {margin:auto; font-size:clamp(14px,1.35vw,16px)}
 .archive {padding-block:1.4em 2.3em}
 #archive-search {display:grid; grid-template-columns:2.1fr 1fr .72fr auto; gap:1em; align-items:center}
 #archive-search :is(input,select) {margin:0; border-color:#65788b}
-#archive-search .icon {color:var(--green)}
+#archive-search .icon {color:var(--accent)}
 .archive .results {margin:.8em 0 .65em; color:var(--ink); font-size:1.08em}
 .archive .by-year h2 {font-size:clamp(28px,3.1vw,38px); margin-top:1.2rem}
 .archive article {padding:1.15em 0 .6em}
 .archive article h3 {font-size:clamp(21px,2.32vw,29px); line-height:1.13; text-wrap:pretty}
 .archive .tools {gap:0 .85em; margin:0; font-size:clamp(14px,1.37vw,16px)}
 .archive .tools a {display:inline-flex; align-items:center; min-height:44px; gap:.4em; padding:0}
-.archive .tools :is(button,a+a)::before {content:''; border-left:1px solid #9db9b8; height:1.1em; margin-right:.45em}
+.archive .tools :is(button,a+a)::before {content:''; border-left:1px solid var(--line); height:1.1em; margin-right:.45em}
 .tools span:not(:empty) {flex-basis:100%; padding-bottom:.4rem}
 .citation summary {padding:.24em 0; width:fit-content; font-weight:400}
 .citation cite {font-size:1em; display:inline; margin:0}
@@ -80,18 +80,17 @@
 #more:hover {background:var(--wash)}
 
 /* Experience */
-.experience main {background:linear-gradient(#eff8f5,#fff)}
 .timeline {display:grid; grid-template-columns:20% minmax(0,1fr); gap:3%; align-items:start; padding-block:2rem 2.25rem}
 .timeline .contents {margin:.4rem 0 0}
-.timeline .contents :is(p,button) {font-size:16px; letter-spacing:.03em; color:var(--green)}
-.timeline .contents a {padding:.47em .75em; font-size:1em; color:var(--ink)}
-.timeline .contents a[aria-current] {color:var(--green); border-color:var(--green)}
+.timeline .contents :is(p,button) {font-size:16px; letter-spacing:.03em; color:var(--accent)}
+.timeline .contents a {padding:.47em .75em; font-size:1em; color:var(--accent)}
+.timeline .contents a[aria-current] {color:var(--accent); border-color:var(--accent)}
 .roles {border-left:var(--rule); padding-left:3.6%; margin-left:-3.6%}
 .roles h2 {margin-bottom:.4em}
 .roles .position {padding:0 0 0 1.4em; line-height:1.2; display:grid; grid-template-columns:7.45em minmax(0,1fr)}
 .roles .position>div {padding:.82em 0}
 .roles .position+.position>div {border-top:var(--rule)}
-.roles .position::before {background:var(--green); top:1.1em}
+.roles .position::before {background:var(--accent); top:1.1em}
 .roles .position>div+div {padding-left:1em; position:relative}
 .roles .position>div+div::before {content:''; position:absolute; inset:.86em auto .86em 0; border-left:var(--rule)}
 .roles .date {font-size:1em; margin:0; padding-right:.4em}
@@ -109,13 +108,13 @@
 .reach section+section {border-left:var(--rule); padding-left:7.5%}
 .mail-row {display:grid; align-items:center; grid-template-columns:auto minmax(0,1fr) auto; gap:0 1.1em; padding-block:1.24em}
 .mail-row+.mail-row,.reach section>a+a {border-top:var(--rule)}
-.mail-row>.icon {color:var(--green); width:2em; height:2em}
+.mail-row>.icon {color:var(--accent); width:2em; height:2em}
 .mail-row button {display:flex; gap:.4em; align-items:center; font-size:.95em}
-.mail-row>span {grid-column:2/-1; color:var(--green)}
+.mail-row>span {grid-column:2/-1; color:var(--accent)}
 .mail-row a {display:inline-block; font-size:clamp(16px,1.74vw,22px); margin-top:.22em; overflow-wrap:anywhere}
-.reach section>a {display:flex; align-items:center; gap:.95em; padding:.69em 0; color:var(--ink); font:bold clamp(21px,2.1vw,28px)/1.25 var(--serif)}
+.reach section>a {display:flex; align-items:center; gap:.95em; padding:.69em 0; color:var(--accent); font:bold clamp(21px,2.1vw,28px)/1.25 var(--serif)}
 .reach section>a .arrow {margin-left:auto}
-.reach section>a .icon {color:var(--green)}
+.reach section>a .icon {color:var(--accent)}
 .reach section>a .badge {font-family:Arial,sans-serif}
 @media (min-width:781px) and (max-width:1040px) {
   .roles .position {grid-template-columns:6em minmax(0,1fr)}
@@ -207,7 +206,7 @@
 .roles .fold>summary::after,.fold[open]>summary::after {content:""; font-size:21px; margin-right:.35em}
 .roles .skills div {padding-block:.6rem; margin:0}
 .roles .skills div+div {border-top:var(--rule)}
-.roles .skills dt {color:var(--green)}
+.roles .skills dt {color:var(--accent)}
 .roles .skills dd {line-height:1.55}
 .roles :is(#education,#awards)>summary {padding-block:.48em}
 .reach .mail-row a {min-height:44px; display:inline-flex; align-items:center; max-width:100%}
