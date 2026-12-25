@@ -142,7 +142,18 @@ test('the only landscape is the captioned CV section directly above the footer',
     assert.doesNotMatch(html, /fetchpriority="high"/)
     assert.ok(!html.includes('assets/home-'))
   }
-  for (const p of data.publications) assert.doesNotMatch(load('papers/'+p.id+'.html'), /<img |class="panorama /)
+})
+
+test('individual papers use the Publications styles without landscape images', () => {
+  const styles = html => [...html.matchAll(/<link rel="stylesheet" href="(?:\.\.\/)?([^"]+)"/g)].map(match=>match[1])
+  const archiveStyles = styles(load('publications.html'))
+  for (const p of data.publications) {
+    const html = load('papers/'+p.id+'.html')
+    assert.deepEqual(styles(html),archiveStyles)
+    assert.match(html, /<body [^>]*class="detail paper"/)
+    assert.match(html, /<a href="\.\.\/publications\.html" aria-current="page">Publications<\/a>/)
+    assert.doesNotMatch(html, /<(?:img|figure|picture)\b|class="panorama |assets\/cv-[^"]+\.webp/)
+  }
 })
 
 test('the main pages keep their own styles and interactions', () => {

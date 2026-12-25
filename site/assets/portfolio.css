@@ -391,14 +391,14 @@ body .metrics-source br+a::before {display:none}
 /* The five landscape inks also identify each page in the navigation and content. */
 body.home {--accent:#103777; --wash:#e8f5fe}
 body.detail.research {--accent:#154b29; --wash:#eff8ef}
-body.detail.publications {--accent:#823717; --wash:#fdf5ed}
+body.detail:is(.publications,.paper) {--accent:#823717; --wash:#fdf5ed}
 body.detail.experience {--accent:#652151; --wash:#f5edf9}
 body.detail.connect {--accent:#074955; --wash:#e9f9f9}
-body:is(.home,.detail):not(.paper) {
+body:is(.home,.detail) {
   --line:color-mix(in srgb,var(--accent) 23%,white);
   --rule:1px solid var(--line); --pale:var(--wash);
 }
-body:not(.paper) main :is(h1,h2,h3,summary), .home .selection strong {color:var(--accent)}
+body:is(.home,.detail) main :is(h1,h2,h3,summary), .home .selection strong {color:var(--accent)}
 
 /* Only the CV section above the footer carries a landscape. */
 .panorama {display:grid; align-items:center; background:var(--wash); isolation:isolate}
@@ -418,13 +418,13 @@ body:not(.paper) main :is(h1,h2,h3,summary), .home .selection strong {color:var(
   display:block; font:bold clamp(14px,1.55vw,20px)/1.3 Arial,sans-serif;
   color:var(--accent); text-transform:uppercase; letter-spacing:.13em; margin-bottom:.45em;
 }
-body:not(.paper) main .panorama h2 {color:var(--ink); font-size:clamp(26px,3.18vw,42px)}
+body:is(.home,.detail) main .panorama h2 {color:var(--ink); font-size:clamp(26px,3.18vw,42px)}
 .panorama .banner-copy .action {font-size:clamp(17px,1.8vw,23px); margin-top:.26em}
 @media (max-width:700px) {
   .panorama {display:block; padding-top:1.15rem}
   .panorama .banner-copy {padding:0}
   .panorama .banner-label {margin-bottom:.25em}
-  body:not(.paper) main .panorama h2 {font-size:30px}
+  body:is(.home,.detail) main .panorama h2 {font-size:30px}
   .panorama .banner-copy .action {margin-top:0}
   .panorama figure {width:100%}
   .panorama img {mask-image:linear-gradient(black 94%,transparent)}
