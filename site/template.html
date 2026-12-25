@@ -15,21 +15,21 @@
   <meta property="og:image" content="{{base}}assets/share-{{cover}}.jpg">
   <meta property="og:image:alt" content="{{coverAlt}}">
   {{metadata}}<link rel="icon" href="assets/mark.svg">
-  <link rel="stylesheet" href="assets/portfolio.css">{{pageAssets}}
+  {{pageAssets}}
   <script type="application/ld+json">{{schema}}</script>
-  <script defer src="assets/portfolio.js"></script>
+  <script defer src="assets/{{script}}"></script>
 </head>
 <body id="top" class="{{layout}}">
   <a class="skip" href="#content">Skip to content</a>
   <header>
-    <a class="brand" href="./"><svg aria-hidden="true" width="42" height="26" viewBox="0 0 42 26" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 10C17 -2 25 15 41 2M1 17C17 5 25 22 41 9M1 24C17 12 25 29 41 16"/></svg>{{name}}</a>
+    <a class="brand" href="./">{{brandMark}}{{name}}</a>
     <nav aria-label="Main navigation">{{nav}}</nav>
   </header>
   <main id="content">{{main}}</main>
   <footer>
     <span>© {{year}} {{name}}</span>
     <span>{{footerLocation}}</span>
-    <div><a href="contact.html">Contact</a><a href="#top">Back to top ↑</a></div>
+    <div><a href="contact.html">Contact</a><a href="#top">Back to top {{topArrow}}</a></div>
   </footer>
 </body>
 </html>

@@ -1,59 +1,413 @@
-/* The opening section pairs the professional profile with the research summary. */
-.home header {min-height:clamp(64px,6vw,76px)}
-.home footer {padding-block:1.45rem}
-.intro {
-  display:grid; grid-template-columns:1.09fr 1fr; gap:5%; align-items:center;
-  padding:clamp(2rem,4.2vw,4rem) var(--inset); border-top:var(--rule);
-}
-.intro h1 {font-size:clamp(40px,5.1vw,68px)}
-.intro .role {margin:.55em 0 .35em; font-size:clamp(19px,2.05vw,27px)}
-.intro .affiliation {font-size:clamp(16px,1.62vw,18px); text-wrap:pretty}
-.intro .bio {max-width:48ch; margin:0 0 1.1em; text-wrap:pretty}
-.intro .links {font-size:clamp(14px,1.36vw,16px)}
-.intro .actions {margin-bottom:.5em}
-.home .metrics {background:var(--wash)}
-.home .metrics dl {width:78%}
-.home .metrics dd {font-size:clamp(30px,3.65vw,44px)}
-.home .interests,.home .selected {padding-block:clamp(30px,3.75vw,48px)}
-.home h2 {font-size:clamp(30px,3.75vw,45px)}
-.home .columns a {color:inherit; font-weight:400}
-.home .columns a:hover {text-decoration:none}
-.home .columns a:hover h3 {color:var(--accent); text-decoration:underline; text-underline-offset:.16em}
-.home .columns h3 {font-size:clamp(20px,2.36vw,29px)}
-.home .columns p {font-size:clamp(16px,1.65vw,18px)}
-.home .selection {padding-top:1.05em}
-.home .selection:not(:last-child) {padding-block:.82em}
+/*Copyright 2018 The Fraunces Project Authors (https://github.com/undercasetype/Fraunces)
 
-@media (min-width:781px) and (max-width:1000px) {
-  .home .metrics dl {width:75%}
-  .intro .links {display:grid; grid-template-columns:1fr 1.2fr; max-width:350px}
-  .intro .links a+a:before {display:none}
-  .intro .links .arrow {display:inline-block}
-}
-@media (max-width:780px) {
-  .home header {padding-bottom:.3rem; border-bottom:0}
-  .intro {display:block; padding-block:1.5rem 1.1rem}
-  .intro h1 {font-size:clamp(36px,10.4vw,55px)}
-  .intro .role {font-size:clamp(19px,5.15vw,25px); margin-top:.32em}
-  .intro .bio {max-width:55ch; margin:.85em 0}
-  .intro .links {font-size:15px}
-  .home .metrics dl {width:100%}
-  .home .metrics dd {font-size:clamp(24px,6.3vw,34px)}
-  .home .columns h3 {font-size:24px}
-}
-@media (max-width:380px) {
-  .intro .links {font-size:14px}
-  .intro .actions {gap:.85em}
-}
-.home .columns .icon {color:var(--accent); width:.8em; height:.8em; vertical-align:-.05em}
-.highlights {margin-top:1.25em; border-top:var(--rule); padding-top:.65em}
-.highlights summary {display:flex; align-items:center; justify-content:space-between; color:var(--ink); list-style:none; font:bold clamp(22px,2.25vw,29px)/1.25 var(--serif)}
-.highlights summary::-webkit-details-marker {display:none}
-.highlights ul {max-width:80ch; margin:.5rem 0}
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
 
-@media (max-width:780px) {
-  .home .intro-copy {padding-top:1.2rem}
-  .home .metrics {padding-block:1em .7em}
-  .home .interests,.home .selected {padding-block:1.35rem}
-  .home .columns {gap:1.1rem; margin-top:1rem}
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+*/
+@font-face {
+  font-family:"Fraunces"; font-weight:400; font-style:normal; font-display:swap;
+  src:url("fraunces-400.woff") format("woff");
 }
+@font-face {
+  font-family:"Fraunces"; font-weight:700; font-style:normal; font-display:swap;
+  src:url("fraunces-700.woff") format("woff");
+}
+@font-face {
+  font-family:"Fraunces"; font-weight:400; font-style:italic; font-display:swap;
+  src:url("fraunces-400-italic.woff") format("woff");
+}
+/*Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+*/
+@font-face {
+  font-family:"DM Sans"; font-weight:400; font-style:normal; font-display:swap;
+  src:url("dm-sans-400.woff") format("woff");
+}
+@font-face {
+  font-family:"DM Sans"; font-weight:700; font-style:normal; font-display:swap;
+  src:url("dm-sans-700.woff") format("woff");
+}
+@font-face {
+  font-family:"DM Sans"; font-weight:400; font-style:italic; font-display:swap;
+  src:url("dm-sans-400-italic.woff") format("woff");
+}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#10223d;--blue:#153e76;--forest:#104f42;--plum:#533e70;--copper:#894528;--serif:Fraunces,Georgia,serif;--edge:max(6%,(100% - 1150px)/2)}
+body{font:16px/1.5 "DM Sans",Arial,sans-serif;color:var(--ink)}
+a,button{color:inherit;font:inherit;text-decoration:none;cursor:pointer}
+button{background:none;border:0}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.skip{position:absolute;top:-100px;background:#fff;padding:12px}
+.skip:focus{top:1rem}
+[hidden]{display:none!important}
+.i{width:1.2em;height:1.2em;flex:none;vertical-align:middle}
+a:hover:not(.primary,.pub,.topiclink,.brand){text-decoration:underline;text-underline-offset:.22em}
+header,footer,main>section,.metrics{padding-inline:var(--edge)}
+header,nav,.brand,.actions,.links,.links a,.place,.heading,.heading a,.topichead,.controls,footer,footer a,.actions a,.metrics,.metrics-source a,article a{display:flex;align-items:center}
+header{justify-content:space-between;min-height:78px;border-bottom:1px solid #d6e1eb}
+.brand{font:700 24px var(--serif);letter-spacing:-.035em;gap:11px}
+.wave{width:38px;height:38px;stroke-width:2.4;color:#155793;transform:translateY(3px)}
+nav{gap:clamp(20px,2.6vw,42px);font-size:15px}
+nav a{line-height:44px}
+nav a[aria-current]{color:var(--blue);font-weight:700;box-shadow:inset 0 -2px}
+.profile{background:linear-gradient(105deg,#fcfeff 1%,#eff7ff 47%,#d3e7fa);display:grid;grid-template-columns:51fr 49fr;gap:4%;align-items:center;padding-block:clamp(40px,4.4vw,64px);color:var(--blue)}
+.place{gap:6px;text-transform:uppercase;letter-spacing:.15em;font-size:12px;font-weight:700;color:#375e81}
+.place .i{width:17px;height:17px}
+h1,h2,h3{font-family:var(--serif);line-height:1.1;text-wrap:balance}
+h1{margin:.21em 0 .23em;font-size:clamp(37px,4.97vw,65px);letter-spacing:-.045em;font-weight:700;color:#0e315f}
+.role{font-size:clamp(17px,1.65vw,22px);letter-spacing:-.025em;font-weight:700;line-height:1.3}
+.org{margin-top:8px;max-width:46ch;font-size:16px;color:#344863;text-wrap:balance}
+.intro>p{font-size:clamp(19px,1.68vw,23px);letter-spacing:-.015em;color:var(--ink);line-height:1.48;text-wrap:pretty}
+.actions{gap:1.6rem;margin:1.3rem 0 .5rem}
+.actions a{font-size:15px;font-weight:700;min-height:46px;gap:11px}
+.primary{background:#123e76;color:white;border-radius:5px;padding-inline:22px}
+.primary:hover{background:var(--ink)}
+.links{gap:clamp(.8rem,1.5vw,1.6rem);font-size:14px;font-weight:700;flex-wrap:wrap}
+.links a{gap:.42em;min-height:40px}
+.links .arrow{display:none}
+.links .icon{width:1.35em;height:1.35em}
+.badge{display:inline-grid;place-items:center;background:var(--blue);color:white;font:bold 11px Arial;width:16px;height:16px;border-radius:50%}
+.linkedin{border-radius:2px}
+.metrics{background:linear-gradient(94deg,#f4e3c1,#fcf2de 55%,#fffaf2);padding-block:25px;border-block:1px solid #93764827;color:var(--blue)}
+dl{display:grid;grid-template-columns:repeat(4,1fr);flex:1}
+dl>div{display:flex;flex-direction:column-reverse;text-align:center;border-right:1px solid #a57a3b50;gap:6px}
+dd{font:400 clamp(32px,3.35vw,47px)/1 var(--serif);letter-spacing:-.03em;font-variant-numeric:lining-nums}
+dt{font-size:15px;color:#334155}
+.metrics-source{width:20%;text-align:center;color:#465267;font-size:14px}
+.metrics-source a{font-weight:bold;font-size:16px;justify-content:center;gap:6px;color:var(--blue);min-height:32px}
+.metrics-source br{display:none}
+.research,.publications{padding-block:clamp(32px,3.25vw,46px)}
+.research{color:var(--forest);background:linear-gradient(100deg,#fcfffd,#f0f9f3 45%,#d5eddf)}
+.heading{justify-content:space-between;gap:16px;flex-wrap:wrap}
+h2{font-size:clamp(33px,3.1vw,42px);font-weight:700;letter-spacing:-.038em}
+.heading a{font-size:15px;gap:9px;font-weight:bold;min-height:40px}
+.topics{display:grid;grid-template-columns:repeat(3,1fr);margin-top:28px;--g:clamp(17px,2.55vw,38px)}
+.topiclink{padding-inline:var(--g)}
+.topiclink:first-child{padding-left:0}
+.topiclink:last-child{padding-right:0}
+.topiclink+.topiclink{border-left:1px solid #0b5c4836}
+.topichead{gap:12px}
+.topichead h3{font-size:clamp(19px,1.75vw,24px);letter-spacing:-.032em;line-height:1.24}
+.topichead .topic{width:35px;height:35px;flex:none;stroke-width:1.8}
+.topichead .i{width:18px;height:18px}
+.topiclink p{color:#2f4544;margin-top:10px;font-size:clamp(15px,1.27vw,17px);text-wrap:pretty;max-width:37ch}
+.topiclink:hover h3,.pub:hover strong{text-decoration:underline;text-underline-offset:.2em}
+.highlights{display:grid;grid-template-columns:26% 1fr auto;color:var(--plum);background:linear-gradient(96deg,#e7dff4,#f2eefa 58%,#faf9ff);align-items:center;padding-block:26px;gap:2.2%;border-block:1px solid #73568d20}
+.highlights h2{font-size:clamp(23px,2.07vw,29px);letter-spacing:-.038em}
+#studies{border-left:1px solid #82689756;padding-left:clamp(22px,2.6vw,34px);padding-right:10px}
+article a{gap:8px;font-weight:700;width:fit-content;font-size:17px;margin-bottom:3px}
+article p{color:#343249;font-size:16px;text-wrap:pretty}
+.controls{gap:12px}
+.controls button{display:grid;place-items:center;width:40px;height:40px;border:1px solid #ad9bbd;border-radius:50%}
+.controls button:first-child svg{transform:rotate(180deg)}
+.controls button:hover{color:white;background:var(--plum)}
+#counter{font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}
+.publications{background:linear-gradient(104deg,#fffefd,#fff7f1 50%,#f9e3d7);color:#13345f;padding-bottom:clamp(22px,2.5vw,37px)}
+.publications .heading{margin-bottom:20px}
+.publications .heading a,.pub>span,.pub .i{color:var(--copper)}
+.pub{display:grid;grid-template-columns:7% 1fr 25% auto;align-items:center;gap:1.35%;border-top:1px solid #92532a40;padding-block:19px}
+.pub>span{font-weight:700;font-size:16px;letter-spacing:.025em}
+.pub strong{font:400 clamp(18px,1.56vw,21px)/1.3 var(--serif);letter-spacing:-.023em;text-wrap:pretty}
+.pub cite{color:#4d4550;font-size:15px}
+.pub svg{width:21px;height:21px}
+figure{background:linear-gradient(95deg,#cde9ec,#e6f4f8 48%,#f6fbff);border-top:1px solid #17425b1f;isolation:isolate}
+figure img{width:min(74%,890px);height:auto;display:block;margin:auto;mix-blend-mode:multiply;mask-image:linear-gradient(90deg,transparent,black 10%,black 90%,transparent),linear-gradient(black 94%,transparent);mask-composite:intersect}
+figcaption{text-align:center;font:italic 16px var(--serif);color:#123862;padding:4px 0 15px}
+footer{background:#0e223b;color:white;gap:26px;font-size:14px;padding-block:14px}
+footer a{min-height:43px;gap:6px}
+footer span+span{margin-right:auto;border-left:1px solid #ffffff65;padding-left:26px}
+@media(max-width:1080px){
+:root{--edge:4.5%}
+.topics{--g:1.9vw}
+.topichead{gap:8px}
+.topichead .topic{width:29px;height:30px}
+.links{font-size:13px;gap:12px}
+.pub{grid-template-columns:8% 1fr 21% auto}
+}
+@media(max-width:925px){
+nav{gap:16px;font-size:14px}
+.brand{font-size:22px}
+.intro>p{font-size:18px}
+.profile{grid-template-columns:1.05fr 1fr}
+.links{display:grid;grid-template-columns:auto auto;gap:0 16px;justify-content:start}
+.links a{min-height:34px}
+.actions a{font-size:14px}
+.actions{gap:18px;margin-top:14px}
+.primary{padding-inline:14px}
+.metrics-source{width:23%;font-size:13px}
+.metrics-source a{font-size:14px}
+dt{font-size:14px}
+.highlights{grid-template-columns:24% 1fr auto}
+.highlights h2{max-width:10ch}
+.topichead{display:grid;grid-template-columns:1fr auto;gap:7px}
+.topichead .topic{grid-column:1/-1}
+.pub{grid-template-columns:8% 1fr auto;gap:4px 2%}
+.pub>span,.pub svg{grid-row:1/3}
+.pub svg{grid-column:3}
+.pub cite{grid-column:2}
+}
+@media(max-width:760px){
+:root{--edge:5.5%}
+header{display:block;padding-top:15px;min-height:0}
+.brand{justify-content:center;font-size:23px}
+nav{justify-content:space-between;max-width:480px;margin:auto;font-size:clamp(12px,3.5vw,15px);gap:0}
+.wave{width:33px;height:33px}
+.profile{display:block;padding-block:29px 16px}
+.place{font-size:11px}
+h1{font-size:clamp(30px,9.7vw,54px);margin:.27em 0}
+.role{font-size:clamp(15px,4.2vw,21px)}
+.org{font-size:15px;margin-top:6px;text-wrap:pretty}
+.intro>p{margin-top:20px;font-size:17px}
+.actions{margin:16px 0 7px;gap:22px}
+.actions a{font-size:14px;min-height:44px;gap:7px}
+.primary{padding-inline:16px}
+.links{display:flex;gap:0 15px;justify-content:flex-start}
+.links a{min-height:40px}
+.metrics{display:block;padding-block:20px 13px}
+dl{grid-template-columns:1.35fr 1.12fr .91fr 1fr;align-items:start}
+dl>div{flex-direction:column-reverse;justify-content:start;min-height:58px}
+dl>div:last-child{border:0}
+dd{font-size:clamp(24px,6.8vw,34px)}
+dt{font-size:clamp(12px,3vw,15px);line-height:1.2}
+.metrics-source{display:flex;align-items:center;justify-content:center;gap:11px;width:100%;margin-top:8px;font-size:12px}
+.metrics-source a{font-size:13px}
+.topics{display:block;margin-top:17px}
+.topiclink{display:block;padding:15px 0}
+.topiclink:first-child{padding-top:0}
+.topiclink+.topiclink{border-left:0;border-top:1px solid #0b5c4836}
+.topiclink:last-child{padding-bottom:0}
+.topichead{display:flex;gap:11px}
+.topichead h3{font-size:21px}
+.topichead .i{margin-left:auto}
+.topiclink p{max-width:none;margin-top:6px;font-size:15px}
+h2{font-size:clamp(25px,6.8vw,32px)}
+.heading{gap:0 8px}
+.heading a{font-size:14px;gap:4px}
+.research,.publications{padding-block:23px}
+.highlights{display:grid;grid-template-columns:1fr auto;gap:16px 8px;padding-block:22px}
+.highlights h2{max-width:none;font-size:clamp(21px,5.5vw,26px)}
+#studies{border-left:0;padding:0;grid-column:1/-1}
+.controls{grid-column:2;grid-row:1;gap:7px}
+.controls button{width:36px;height:36px}
+#counter{font-size:12px}
+article p{font-size:15px}
+.publications .heading{margin-bottom:10px}
+.pub{grid-template-columns:47px 1fr 20px;align-items:start;padding-block:16px}
+.pub>span{font-size:14px}
+.pub strong{font-size:17px}
+.pub cite{font-size:14px}
+figure img{width:100%}
+figcaption{font-size:14px;padding:5px 0 11px}
+footer{flex-wrap:wrap;justify-content:space-between;gap:0 8px;font-size:13px;text-align:center}
+footer span+span{padding-left:12px;margin:0}
+}
+@media(max-width:530px){
+footer{display:grid;grid-template-columns:1fr auto;text-align:left}
+footer span+span{padding:0;border:0}
+footer a:last-child{justify-self:end}
+}
+@media(max-width:450px){
+:root{--edge:4.7%}
+.links{display:grid;grid-template-columns:auto auto;justify-content:start;gap:0 26px}
+}
+@media(max-width:365px){
+nav{font-size:11.5px}
+.actions{gap:13px}
+.primary{padding-inline:11px}
+#counter{display:none}
+dl{grid-template-columns:1.25fr 1fr .9fr 1fr}
+}
+
+/* Without scripting, make every highlight readable. Reserve the tallest
+   entry's height when the controls are enabled so the page does not jump. */
+#studies article+article{margin-top:1em}
+@media screen{
+  #studies.ready{display:grid}
+  #studies.ready article{grid-area:1/1;margin:0}
+  #studies.ready article[hidden]{display:block!important;visibility:hidden}
+}
+@media print{
+  .controls{display:none}
+  #studies article[hidden]{display:block!important}
+}
+footer>div{display:contents}
+.nowrap{white-space:nowrap}

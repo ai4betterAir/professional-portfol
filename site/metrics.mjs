@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 
-export function renderMetrics(snapshot, url, esc, outputs) {
+export function renderMetrics(snapshot, url, esc, outputs, profileIcon='') {
   if (!snapshot) {
     return `<p class="metrics-source"><a href="${esc(url)}">Citations, h-index and i10-index on Google Scholar</a></p>`
   }
@@ -21,6 +21,6 @@ export function renderMetrics(snapshot, url, esc, outputs) {
   return `<div class="metrics" role="group" aria-label="All-time research metrics">
     <dl>${count}${[['Citations',citations],['h-index',hIndex],['i10-index',i10Index]].map(([label,n]) =>
       `<div><dt>${label}</dt><dd>${n.toLocaleString('en-AU')}</dd></div>`).join('')}</dl>
-    <p class="metrics-source"><a href="${esc(url)}">Google Scholar</a>${via}<br><span class="verified">${fromCV?'Reported':secondary?'Accessed':'Last verified'} <time datetime="${date}">${asOf}</time></span></p>
+    <p class="metrics-source"><a href="${esc(url)}">Google Scholar${profileIcon ? ' '+profileIcon : ''}</a>${via}<br><span class="verified">${fromCV?'Reported':secondary?'Accessed':'Last verified'} <time datetime="${date}">${asOf}</time></span></p>
   </div>`
 }

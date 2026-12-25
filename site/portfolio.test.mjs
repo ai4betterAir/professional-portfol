@@ -44,7 +44,7 @@ test('all papers can be found and selected papers have direct DOI links', () => 
   const html = load('publications.html')
   assert.equal(html.match(/<article /g)?.length, data.publications.length)
   assert.equal(html.match(/data-copy=/g)?.length, data.publications.length)
-  assert.equal(load('index.html').match(/class="selection" href="https:\/\/doi.org\//g)?.length ?? 0, data.home.selected.length)
+  assert.equal(load('index.html').match(/class="pub" href="https:\/\/doi.org\//g)?.length ?? 0, data.home.selected.length)
   assert.equal(html.match(/class="tools">[^\n]*scholar\?q=|>Search Scholar</g)?.length, data.publications.length)
   assert.doesNotMatch(html, /10\.5897\/JCECT\.9000004/)
   assert.match(html,/10\.3390\/atmos15121535/)
@@ -173,16 +173,40 @@ test('individual papers use the Publications styles without landscape images', (
   }
 })
 
-test('the alternating gradients load only on main pages and highlights form a separate band', () => {
-  for (const page of pages) {
+test('the four inside pages keep their palette and the homepage has its own gradients', () => {
+  for (const page of pages.filter(name=>name!=='index')) {
     const html = load(page+'.html')
     assert.equal(html.split('href="assets/palette.css"').length,2)
     assert.ok(html.indexOf('assets/palette.css') > html.indexOf('assets/portfolio.css'))
+    assert.doesNotMatch(html, /assets\/highlights\.js/)
   }
-  assert.match(load('index.html'), /<\/section>\s*<details class="highlights">[\s\S]*?<\/details>\s*<section class="selected">/)
   const palette = load('assets/palette.css')
   for (const colour of ['sky','champagne','sage','lavender','peach','teal']) {
     assert.ok(palette.includes('--'+colour+':linear-gradient('))
+  }
+  assert.doesNotMatch(load('index.html'),/assets\/(?:palette|portfolio)\.css/)
+  const css = load('assets/home.css')
+  assert.ok((css.match(/linear-gradient\(/g) ?? []).length >= 6)
+  const fonts = [...css.matchAll(/url\("([^"]+\.woff)"\)/g)]
+  assert.equal(fonts.length,6)
+  for (const [,font] of fonts) assert.ok(existsSync('dist/assets/'+font))
+})
+
+test('homepage research links, highlights and selected papers come from the editable sections', () => {
+  const html = load('index.html')
+  assert.match(html,/src="assets\/highlights\.js"/)
+  assert.match(html,/<div id="studies" aria-live="polite" aria-atomic="true">/)
+  assert.equal(html.match(/<article>/g)?.length,data.home.highlights.length)
+  for (const item of data.home.highlights) assert.ok(html.includes('href="'+item.href+'"'))
+  for (const direction of ['Previous','Next']) {
+    assert.ok(html.includes('aria-label="'+direction+' highlight" aria-controls="studies"'))
+  }
+  for (const item of data.home.interests) {
+    assert.ok(html.includes('class="topiclink" href="research.html#'+item.id+'"'))
+  }
+  for (const {id} of data.home.selected) {
+    const record = data.publications.find(p=>p.id===id)
+    assert.ok(html.includes('class="pub" href="https://doi.org/'+record.doi+'"'))
   }
 })
 

@@ -1,3 +1,4 @@
+import { homeIcon, renderHomepage } from './homepage.mjs'
 import profile from '../src/data/portfolio.js'
 import { reference, kinds } from './references.mjs'
 import { renderMetrics } from './metrics.mjs'
@@ -121,16 +122,20 @@ function page(name, description, main, record) {
   const title = record ? record.p.title+' | '+personal.name : name==='Home' ? personal.name+' | Climate & Atmospheric Science' : name + ' | '+personal.name
   const schema = JSON.stringify(record?.schema || {'@context':'https://schema.org','@type':name==='Home'?'ProfilePage':'WebPage',
     url:base+path, name:title, mainEntity:person}).replaceAll('<','\\u003c')
-  const layoutAssets = name==='Home'
-    ? '\n  <link rel="stylesheet" href="assets/home.css">'
-    : '\n  <link rel="stylesheet" href="assets/inside.css">\n  <script defer src="assets/inside.js"></script>'
-  const pageAssets = record ? layoutAssets : layoutAssets + '\n  <link rel="stylesheet" href="assets/palette.css">'
+  const isHome = name === 'Home'
+  const pageAssets = isHome
+    ? '<link rel="stylesheet" href="assets/home.css">'
+    : '<link rel="stylesheet" href="assets/portfolio.css">\n  <link rel="stylesheet" href="assets/inside.css">\n  <script defer src="assets/inside.js"></script>' +
+      (record ? '' : '\n  <link rel="stylesheet" href="assets/palette.css">')
+  const brandMark = isHome ? homeIcon('wave',46,'wave') : '<svg aria-hidden="true" width="42" height="26" viewBox="0 0 42 26" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 10C17 -2 25 15 41 2M1 17C17 5 25 22 41 9M1 24C17 12 25 29 41 16"/></svg>'
   const verification = name === 'Home'
     ? '<meta name="google-site-verification" content="sv2a_AQmCwENktJny9F7PpCJfnTPSG864wvG4T2jWpo" />\n  '
     : ''
   const metadata=record ? Object.entries(record.meta).flatMap(([key,values])=>[values].flat().filter(Boolean)
     .map(v=>`<meta name="citation_${key}" content="${esc(v)}">`)).join('\n  ')+'\n  ' : verification
-  const fields = {name:esc(personal.name),footerLocation:esc(contact.footerLocation),pageAssets,cover:name.toLowerCase(),coverAlt:esc(banners[name][3]),metadata,ogType:record?'article':'website',
+  const fields = {
+    brandMark, topArrow:isHome ? homeIcon('up') : '↑', script:isHome ? 'highlights.js' : 'portfolio.js',
+    name:esc(personal.name),footerLocation:esc(contact.footerLocation),pageAssets,cover:name.toLowerCase(),coverAlt:esc(banners[name][3]),metadata,ogType:record?'article':'website',
     layout:record?'detail paper':name==='Home'?'home':'detail '+(name==='Contact'?'connect':name.toLowerCase()),nav, title:esc(title), description:esc(description), url:base+path, base, main:record ? main : main+'\n'+landscape(name), schema,
     year:new Date().getUTCFullYear()}
   let html=template.replace(/\{\{(\w+)\}\}/g, (_,key)=>fields[key])
@@ -139,46 +144,10 @@ function page(name, description, main, record) {
 }
 const searchPaper = p => 'https://scholar.google.com/scholar?q=' + encodeURIComponent(p.title)
 
-const {interests,selected} = home
-page('Home',personal.bio,`
-<section class="intro">
-  <div class="intro-copy">
-    <h1>${esc(personal.name)}</h1>
-    <p class="role">${esc(experience[0].title)}</p>
-    <p class="affiliation">${esc(experience[0].organization)}</p>
-  </div>
-  <div class="intro-about">
-    <p class="bio">${esc(personal.bio)}</p>
-    <div class="actions"><a class="primary" href="research.html">Explore research ${icon('right')}</a></div>
-    ${links}
-  </div>
-</section>
-${renderMetrics(research.scholar,scholar,esc,publications.length)}
-<section class="interests">
-  <div class="heading"><h2>Research areas</h2><a href="research.html">All research ${icon('right')}</a></div>
-  <div class="columns">${interests.map(({name,description,id})=>`
-    <div>
-      <a href="research.html#${id}" aria-labelledby="topic-${id}">
-        <h3 id="topic-${id}">${esc(name)} ${icon('right')}</h3>
-      </a>
-      <p>${esc(description)}</p>
-    </div>`).join('')}
-  </div>
-</section>
-<details class="highlights"><summary>Research highlights</summary>
-    <ul>
-      ${home.highlights.map(h=>`<li><a href="${h.href}">${esc(h.label)}</a> · ${esc(h.text)}</li>`).join('\n      ')}
-    </ul>
-</details>
-<section class="selected">
-  <div class="heading"><h2>Selected publications</h2><a href="publications.html">All publications ${icon('right')}</a></div>
-  ${selected.map(({id,label})=>{
-    const paper = publications.find(p=>p.id===id)
-    assert(paper.doi)
-    return `<a class="selection" href="${esc(byId.get(id).external)}" aria-label="${esc(paper.title)}" title="${esc(paper.title)}">
-      <span class="year">${paper.year}</span><span><strong>${esc(label)}</strong><cite>${esc(paper.journal)}</cite></span>${arrow}</a>`
-  }).join('')}
-</section>`)
+page('Home',personal.bio,renderHomepage({
+  profile, links, byId, esc,
+  metrics:renderMetrics(research.scholar,scholar,esc,publications.length,homeIcon('external'))
+}))
 
 const list = items => '<ul>' + items.map(a=>`<li>${esc(a)}</li>`).join('') + '</ul>'
 const indexLinks = (title, entries) => `<aside class="contents" aria-label="${title}">
