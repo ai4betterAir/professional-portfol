@@ -61,16 +61,19 @@
   "i7GuBkUAAAAJ:o9ULDYDKYbIC": {
     "title": "Biomedizinische Technik· Band 40· Ergänzungsband 1· 1995",
     "authors": "G Ackermann, J Ahlers, M Ahmed, K Albert, M Amon, M Anders, M Annen, ...",
-    "status": "insufficient",
-    "reason": "The entry identifies a 1995 journal supplement and a list of contributors. It lacks an attributable article title. The link identifies the supplement context only.",
-    "evidence": "https://doi.org/10.1515/bmte.1995.40.s1.u"
+    "status": "index-artifact",
+    "reason": "The linked DOI is the supplementary material titled Sonstiges in volume 40, supplement 1. Crossref lists no authors. Scholar shows an alphabetical contributor list, not a distinct paper by Masrur Ahmed. No publication or merge target identified.",
+    "evidence": "https://doi.org/10.1515/bmte.1995.40.s1.u",
+    "metadata": "https://api.crossref.org/works/10.1515/bmte.1995.40.s1.u"
   },
   "i7GuBkUAAAAJ:4E1Y8I9HL1wC": {
     "title": "CONSUMPTION, AND UTILIZATION",
     "authors": "AAM Ahmed, N Bailek, L Abualigah, K Bouchouicha",
-    "status": "insufficient",
-    "reason": "Only a title fragment and four authors. The names also occur on the linked Energy Reports article, but a distinct work or duplicate cannot be established.",
-    "evidence": "https://doi.org/10.1016/j.egyr.2023.08.076"
+    "status": "index-artifact",
+    "reason": "The ProQuest link leads to an anonymous digest entry on household energy poverty in India (TIDEE 22(4), 435–436, December 2023). The underlying work is by Yawale, Hanaoka, Kapshe and Pandey. The four names shown by Scholar overlap the existing Energy Reports paper, but the linked source does not support a new paper or a merge.",
+    "evidence": "https://search.proquest.com/openview/7bab7c79a13017d2f69044167fa2ba24/1",
+    "underlyingStudy": "https://doi.org/10.1016/j.enpol.2023.113772",
+    "relatedPortfolioWork": "https://doi.org/10.1016/j.egyr.2023.08.076"
   },
   "i7GuBkUAAAAJ:4oJvMfeQlr8C": {
     "title": "Convolutional Neural Network-Long Short-Term Memory-Bidirectional Gated Recurrent Unit Forecasting System for Multi-Step Significant Wave Height Prediction in Australia's Wave …",

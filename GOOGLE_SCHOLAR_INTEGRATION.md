@@ -44,3 +44,31 @@ Review and commit the data, match report and generated root HTML together. The b
 The refresh log counts other-author records and separate versions still visible in the public data. An entry disappearing from the public list alone does not prove a deletion or a merge. Verify the retained journal citation and its count on Scholar. The sync cannot edit the Google account.
 
 For a targeted bibliographic check, include `[review-citations]` in the head commit message of an importer change on main. The refresh checks at most two pending records marked `insufficient` through SerpApi. The public workflow log contains selected bibliographic fields and source paths, without abstracts or URL parameters. These clues never automatically change the portfolio. Scheduled and ordinary runs still use one profile request.
+
+## Profile cleanup checklist, 25 December 2026
+
+[Open the profile](https://scholar.google.com/citations?user=i7GuBkUAAAAJ&hl=en) as its owner. These entries were still present in the public snapshot. This list records recommended actions, not edits to the Google account. See the [evidence for each record](site/scholar-decisions.json) and [Google's profile help](https://scholar.google.com/intl/en/scholar/citations.html).
+
+### Move these five entries to Trash
+
+Select only the corresponding rows and choose **Delete**. Keep Trash intact for recovery.
+
+- Academic Writing, Types, Elements, and Strategies
+- Statistical analysis and Neural Network Modeling of functionally graded porous nanobeams (the title starts with a broken reference)
+- Media laws and regulations in Bangladesh
+- Association of vitamin D status with acute respiratory infection and diarrhoea in children
+- Outcome of Management of Complex Posterior Urethral Disruption, Sudan
+
+### Merge each pair separately
+
+Select only two rows at a time, choose **Merge**, select the journal version on the right and confirm. Check the journal, year and author list before confirming. Google recalculates citations after merging.
+
+| Earlier version to select | Journal record to keep |
+| --- | --- |
+| Hybrid Deep Learning for Week-Ahead Evapotranspiration Forecasting | [Hybrid deep learning method for a week-ahead evapotranspiration forecasting](https://doi.org/10.1007/s00477-021-02078-x) |
+| Convolutional Neural Network-Long Short-Term Memory-Bidirectional Gated Recurrent Unit Forecasting System for Multi-Step Significant Wave Height Prediction | [Hybrid deep learning model for wave height prediction in Australia's wave energy region](https://doi.org/10.1016/j.asoc.2023.111003) |
+| Remote Satellite-Derived Hydro-Climatological Variables and Deep Learning Predictive Model for Air Quality Index Forecasting | [An advanced deep learning predictive model for air quality index forecasting with remote satellite-derived hydro-climatological variables](https://doi.org/10.1016/j.scitotenv.2023.167234) |
+
+### Two indexing errors
+
+The [1995 supplement material](https://doi.org/10.1515/bmte.1995.40.s1.u) and the [digest entry](https://search.proquest.com/openview/7bab7c79a13017d2f69044167fa2ba24/1) labelled “CONSUMPTION, AND UTILIZATION” have no verified merge targets. The portfolio excludes both. Review them separately from the five removals. If the year or venue appears in either incomplete record, the importer flags it for a fresh review.

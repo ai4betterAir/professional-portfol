@@ -3,28 +3,7 @@
   "rows": 59,
   "matched": 49,
   "more": false,
-  "review": [
-    {
-      "id": "i7GuBkUAAAAJ:o9ULDYDKYbIC",
-      "title": "Biomedizinische Technik· Band 40· Ergänzungsband 1· 1995",
-      "year": "",
-      "detail": [
-        "G Ackermann, J Ahlers, M Ahmed, K Albert, M Amon, M Anders, M Annen, ...",
-        ""
-      ],
-      "count": null
-    },
-    {
-      "id": "i7GuBkUAAAAJ:4E1Y8I9HL1wC",
-      "title": "CONSUMPTION, AND UTILIZATION",
-      "year": "",
-      "detail": [
-        "AAM Ahmed, N Bailek, L Abualigah, K Bouchouicha",
-        ""
-      ],
-      "count": null
-    }
-  ],
+  "review": [],
   "excluded": {
     "i7GuBkUAAAAJ:vofGIMt6cyEC": "other-author",
     "i7GuBkUAAAAJ:bCjgOgSFrM0C": "other-author",
@@ -32,6 +11,8 @@
     "i7GuBkUAAAAJ:RJNGbXJAtMsC": "other-author",
     "i7GuBkUAAAAJ:Ul_CLA4dPeMC": "version",
     "i7GuBkUAAAAJ:s1ouQE5r0WUC": "other-author",
+    "i7GuBkUAAAAJ:o9ULDYDKYbIC": "index-artifact",
+    "i7GuBkUAAAAJ:4E1Y8I9HL1wC": "index-artifact",
     "i7GuBkUAAAAJ:4oJvMfeQlr8C": "version",
     "i7GuBkUAAAAJ:oynPyU19kbsC": "version"
   },

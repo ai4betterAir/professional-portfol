@@ -121,7 +121,7 @@ class PublicationDecisions(unittest.TestCase):
                 event.write_text('{"head_commit":{"message":"Check [review-citations]"}}')
                 lookup.side_effect = ValueError('No citation available')
                 inspect_pending(report)
-                expected = [r for r in rows if decisions[r['id']]['status']=='insufficient'][:2]
+                expected = [r for r in rows if decisions[r['id']]['status'] in ('insufficient','index-artifact')][:2]
                 self.assertEqual([c.args[0] for c in lookup.call_args_list],expected)
         self.assertEqual(original,report)
 
@@ -148,7 +148,7 @@ class PublicationDecisions(unittest.TestCase):
         controls = [{'id':str(i),'title':f'Example paper {i}'} for i in range(len(rows))]
         original = {'research':{}, 'publications':controls+list(pubs.values())}
         for key,entry in decisions.items():
-            self.assertIn(entry['status'], {'match','version','other-author','insufficient'})
+            self.assertIn(entry['status'], {'match','version','other-author','insufficient','index-artifact'})
             if entry['status'] in ('version','match'):
                 self.assertIn(entry['publication'], pubs)
             rows.append({'id':key,'title':entry['title'],'detail':[entry['authors']],'count':12})
@@ -168,6 +168,14 @@ class PublicationDecisions(unittest.TestCase):
                 if status=='version':
                     work = next(p for p in check['publications'] if p['id']==entry['publication'])
                     self.assertNotIn('scholarCitations',work)
+        improved = deepcopy(rows)
+        for row in improved[len(controls):]:
+            if decisions[row['id']]['status']=='index-artifact':
+                row['detail'].append('A newly supplied journal')
+        reopened = reconcile(deepcopy(original),stats,improved,more)
+        for key,entry in decisions.items():
+            if entry['status']=='index-artifact':
+                self.assertIn(key,[r['id'] for r in reopened['review']])
         for row in rows[len(controls):]:
             row['detail'] = ['A different byline']
         changed = reconcile(original,stats,rows,more)

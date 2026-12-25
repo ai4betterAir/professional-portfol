@@ -169,7 +169,10 @@ def reconcile(profile, metrics, rows, more, as_of=TODAY):
             if title != norm(decision['title']) or norm(authors) != norm(decision['authors']):
                 review.append(row)
                 continue
-            if status == 'other-author' or (status == 'version' and target):
+            if status == 'index-artifact' and (row.get('year') or any(row.get('detail', [])[1:])):
+                review.append(row)
+                continue
+            if status in ('other-author','index-artifact') or (status == 'version' and target):
                 excluded[row['id']] = status
                 continue
             if status != 'match' or not target:
@@ -308,7 +311,7 @@ def inspect_pending(report):
         return
     decisions = json.loads(Path(__file__).with_name('scholar-decisions.json').read_text())
     pending = [r for r in report['review']
-               if decisions.get(r['id'], {}).get('status') == 'insufficient']
+               if decisions.get(r['id'], {}).get('status') in ('insufficient','index-artifact')]
     for row in pending[:2]:
         try:
             clues = citation_evidence(row)
@@ -364,7 +367,7 @@ def main():
         inspect_pending(report)
     print('All-time Scholar totals:', metrics['citations'], 'citations, h-index', metrics['hIndex'], 'i10-index', metrics['i10Index'])
     print('Scholar rows',len(rows),'matched',report['matched'],'requiring review',len(report['review']))
-    for status in ('other-author', 'version'):
+    for status in ('other-author', 'version', 'index-artifact'):
         print('Scholar entries still listed:', status, list(report['excluded'].values()).count(status))
     if more or len(rows)==100:
         print('Additional rows may exist. Check an expanded profile before claiming completeness.')
