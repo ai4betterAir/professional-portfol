@@ -6,7 +6,7 @@
     "scripts": {
         "dev": "npm run build && npm run preview",
         "kill": "fuser -k 5000/tcp",
-        "build": "node site/build.mjs",
+        "build": "node site/publish.mjs",
         "lint": "eslint .",
         "optimize": "vite optimize",
         "preview": "vite preview --config site/preview.mjs",

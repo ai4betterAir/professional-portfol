@@ -41,3 +41,11 @@ test('all papers can be found and selected papers have direct DOI links', () => 
   assert.doesNotMatch(html, /10\.5897\/JCECT\.9000004/)
   assert.match(html,/10\.3390\/atmos15121535/)
 })
+
+test('branch-based Pages and the Actions artifact serve the same files', async () => {
+  const { readdirSync } = await import('node:fs')
+  for (const file of [...pages.map(page=>page+'.html'), 'sitemap.xml',
+    ...readdirSync('dist/assets').map(name=>'assets/'+name)]) {
+    assert.ok(readFileSync(file).equals(readFileSync('dist/'+file)), 'Run npm run build and stage '+file)
+  }
+})

@@ -7,7 +7,7 @@ const profile = JSON.parse(read('src/data/profile.json'))
 const { personal, research, experience, education, publications, researchFocusAreas: topics } = profile
 const { email, workEmail, linkedin } = personal.contact
 const base = 'https://ai4betterair.github.io/professional-portfol/'
-const template = read('index.html')
+const template = read('site/template.html')
 const esc = str => String(str).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;')
 const out = (path, body) => writeFileSync('dist/' + path, body)
 const arrow = '<svg class="arrow" aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 17 17 3M4 3h13v13" stroke="currentColor" stroke-width="1.8"/></svg>'
@@ -111,7 +111,7 @@ function publication(p) {
     <div><h2><a href="${paperURL(p)}">${esc(p.title)} ${arrow}</a></h2>
       <p>${esc(p.authors)}</p><cite>${esc(source)}</cite>
       <div class="tools"><a href="${paperURL(p)}">${p.doi?'DOI '+esc(p.doi):p.url?'Publication record':'Find on Google Scholar'}</a>
-        ${p.doi || p.url ? `<a href="${searchPaper(p)}">Search Scholar</a>` : ''}
+${p.doi || p.url ? `<a href="${searchPaper(p)}">Search Scholar</a>` : ''}
         <button hidden type="button" data-copy="${esc(citation)}">Copy citation</button>
         <span role="status"></span></div>
     </div>

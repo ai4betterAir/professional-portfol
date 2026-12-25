@@ -1,0 +1,10 @@
+# The branch publisher only needs the rendered pages and their assets.
+exclude:
+  - site
+  - src
+  - node_modules
+  - dist
+  - "*.md"
+  - "*.ts"
+  - "*.json"
+  - LICENSE
