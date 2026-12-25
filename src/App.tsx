@@ -53,6 +53,26 @@ function App() {
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
+  useEffect(() => {
+    const sectionIds = ['home', 'research', 'publications', 'experience', 'education', 'skills', 'awards', 'visitors', 'blogs', 'contact']
+    const sections = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter((section): section is HTMLElement => section !== null)
+    if (!sections.length) return
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visibleSections = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)
+        if (visibleSections[0]) setActiveSection(visibleSections[0].target.id)
+      },
+      { rootMargin: '-20% 0px -65% 0px', threshold: [0, 0.25, 0.5, 0.75] }
+    )
+    sections.forEach((section) => observer.observe(section))
+    return () => observer.disconnect()
+  }, [])
+
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
@@ -112,14 +132,14 @@ function App() {
       <Toaster />
       <ScholarSyncDialog />
       
-      <nav className="sticky top-0 z-50 bg-card/95 backdrop-blur-md border-b border-border shadow-sm">
+      <nav aria-label="Main navigation" className="sticky top-0 z-50 bg-card/95 backdrop-blur-md border-b border-border shadow-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
             <div className="flex items-center gap-2">
               <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary via-secondary to-accent flex items-center justify-center text-white font-bold text-lg">
-                MA
+                {profileData.personal.name.split(/\s+/).slice(-2).map((part) => part[0]).join('').toUpperCase()}
               </div>
-              <span className="font-semibold text-foreground hidden sm:inline">Dr. Masrur Ahmed</span>
+              <span className="font-semibold text-foreground hidden sm:inline">{profileData.personal.name}</span>
             </div>
             
             <div className="flex items-center gap-1">
@@ -130,6 +150,7 @@ function App() {
                     <button
                       key={item.id}
                       onClick={() => scrollToSection(item.id)}
+                      aria-current={activeSection === item.id ? 'location' : undefined}
                       className={cn(
                         "flex items-center gap-2 px-3 py-2 rounded-lg transition-all duration-200 whitespace-nowrap text-sm font-medium",
                         activeSection === item.id
@@ -164,6 +185,7 @@ function App() {
                       <DropdownMenuItem
                         key={item.id}
                         onClick={() => scrollToSection(item.id)}
+                        aria-current={activeSection === item.id ? 'location' : undefined}
                         className={cn(
                           "flex items-center gap-3 px-4 py-3 cursor-pointer",
                           activeSection === item.id && "bg-primary text-primary-foreground"

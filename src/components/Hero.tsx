@@ -85,13 +85,16 @@ export function Hero({ data, contact, publications, metrics, isLoadingMetrics }:
             transition={{ duration: 0.6 }}
           >
             <div className="flex flex-col md:flex-row items-start gap-6 mb-8">
-              <motion.div
-                className="relative cursor-pointer flex-shrink-0"
+              <motion.button
+                type="button"
+                aria-label={`View ${data.name}'s profile`}
+                className="relative cursor-pointer flex-shrink-0 rounded-2xl focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring"
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.5, delay: 0.1 }}
                 onClick={() => setShowProfileDialog(true)}
                 whileHover={{ scale: 1.05 }}
+                whileFocus={{ scale: 1.05 }}
               >
                 <motion.div 
                   className="relative w-28 h-28 md:w-32 md:h-32 rounded-2xl overflow-hidden shadow-xl ring-2 ring-primary/20 hover:ring-primary/40 transition-all duration-300"
@@ -105,7 +108,7 @@ export function Hero({ data, contact, publications, metrics, isLoadingMetrics }:
                     className="w-full h-full object-cover"
                   />
                 </motion.div>
-              </motion.div>
+              </motion.button>
 
               <div className="flex-1 min-w-0">
                 <motion.div
