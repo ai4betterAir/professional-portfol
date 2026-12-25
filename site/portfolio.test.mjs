@@ -116,6 +116,21 @@ test('CV metrics label the reported month and can be replaced by a direct snapsh
   assert.doesNotMatch(render({...snapshot,source:'Google Scholar',date:'2026-12-24'}),/Academic CV/)
 })
 
+test('the home page pairs each engraving with its location and isolates its styles', () => {
+  const home = load('index.html')
+  assert.match(home,/href="assets\/home\.css"/)
+  const figures = [...home.matchAll(/<figure>\s*<img src="assets\/home-([^"]+)\.webp"[^>]*>\s*<figcaption>([^<]+)<\/figcaption>/g)]
+  assert.deepEqual(figures.map(m=>m.slice(1)), [
+    ['sydney', 'Sydney Harbour · Sydney, Australia'],
+    ['blue-mountains', 'Blue Mountains · NSW, Australia'],
+    ['nsw', 'New South Wales · Australia'],
+    ['surma', 'Surma River · Sylhet, Bangladesh']
+  ])
+  for (const page of pages.filter(name=>name!=='index')) {
+    assert.doesNotMatch(load(page+'.html'), /assets\/home[-.]/)
+  }
+})
+
 test('illustrations and their location captions stay together on the four detail pages', () => {
   const bridge = 'Keane Bridge and Ali Amjad’s Clock Tower · Sylhet, Bangladesh'
   const basin = 'Murray–Darling Basin · Australia'

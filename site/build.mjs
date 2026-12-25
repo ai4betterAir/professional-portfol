@@ -62,8 +62,11 @@ function page(name, description, main) {
   const title = name==='Home' ? 'Dr Masrur Ahmed | Climate & Atmospheric Science' : name + ' | Dr Masrur Ahmed'
   const schema = JSON.stringify({'@context':'https://schema.org','@type':name==='Home'?'ProfilePage':'WebPage',
     url:base+path, name:title, mainEntity:person}).replaceAll('<','\\u003c')
-  const detailAssets = name==='Home' ? '' : '\n  <link rel="stylesheet" href="assets/inside.css">\n  <script defer src="assets/inside.js"></script>'
-  const fields = {detailAssets, download:icon('download'),layout:name==='Home'?'home':'detail '+(name==='Contact'?'connect':name.toLowerCase()),nav, title:esc(title), description:esc(description), url:base+path, base, main, schema,
+  const pageAssets = name==='Home'
+    ? '\n  <link rel="stylesheet" href="assets/home.css">'
+    : '\n  <link rel="stylesheet" href="assets/inside.css">\n  <script defer src="assets/inside.js"></script>'
+  const fields = {pageAssets, cover:name==='Home'?'home-sydney':'harbour',
+    download:icon('download'),layout:name==='Home'?'home':'detail '+(name==='Contact'?'connect':name.toLowerCase()),nav, title:esc(title), description:esc(description), url:base+path, base, main, schema,
     year:new Date().getUTCFullYear()}
   out(path || 'index.html', template.replace(/\{\{(\w+)\}\}/g, (_,key)=>fields[key]))
 }
@@ -75,9 +78,12 @@ const selected = [
   ['streamflow-boruta-2021', 'Hybrid deep learning for streamflow forecasting']
 ]
 const interests = [
-  ['Air quality','Forecasting pollution from ground sensors, satellites and weather models.','air-quality',332],
-  ['Emissions modelling','Mapping emissions from vehicle traffic and household wood heaters.','emissions',324],
-  ['Water resources','Predicting streamflow and irrigation demand in a changing climate.','water-resources',327]
+  ['Air quality','Forecasting pollution from ground sensors, satellites and weather models.',
+    'air-quality','blue-mountains',298,223,'Weather monitoring equipment above eucalyptus trees','Blue Mountains · NSW, Australia'],
+  ['Emissions modelling','Mapping emissions from vehicle traffic and household wood heaters.',
+    'emissions','nsw',291,226,'Motorway traffic and industrial chimneys','New South Wales · Australia'],
+  ['Water resources','Predicting streamflow and irrigation demand in a changing climate.',
+    'water-resources','surma',299,225,'A covered boat near Keane Bridge and Ali Amjad’s Clock Tower','Surma River · Sylhet, Bangladesh']
 ]
 page('Home',personal.bio,`
 <section class="intro">
@@ -89,13 +95,25 @@ page('Home',personal.bio,`
     <div class="actions"><a class="primary" href="research.html">Explore research ${icon('right')}</a><a class="action" href="${cv}">View CV ${arrow}</a></div>
     ${links}
   </div>
-  <img src="assets/harbour.webp" alt="Illustration of Sydney Harbour under drifting clouds" width="582" height="456" fetchpriority="high">
+  <figure>
+    <img src="assets/home-sydney.webp" alt="A ferry passing the Harbour Bridge and Opera House beneath drifting clouds" width="648" height="502" fetchpriority="high">
+    <figcaption>Sydney Harbour · Sydney, Australia</figcaption>
+  </figure>
 </section>
 ${renderMetrics(research.scholar,scholar,esc,publications.length)}
 <section class="interests">
   <div class="heading"><h2>Research areas</h2><a href="research.html">All research ${icon('right')}</a></div>
-  <div class="columns">${interests.map(([name,description,id,width])=>`
-    <div><h3><a href="research.html#${id}"><img src="assets/${id}.webp" width="${width}" height="189" loading="lazy" alt=""><span>${name} ${arrow}</span></a></h3><p>${description}</p></div>`).join('')}
+  <div class="columns">${interests.map(([name,description,id,image,width,height,alt,caption])=>`
+    <div>
+      <a href="research.html#${id}" aria-labelledby="topic-${id}">
+        <figure>
+          <img src="assets/home-${image}.webp" width="${width}" height="${height}" loading="lazy" alt="${esc(alt)}">
+          <figcaption>${esc(caption)}</figcaption>
+        </figure>
+        <h3 id="topic-${id}">${name} ${arrow}</h3>
+      </a>
+      <p>${description}</p>
+    </div>`).join('')}
   </div>
 </section>
 <section class="selected">
