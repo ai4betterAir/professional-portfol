@@ -38,3 +38,9 @@ git diff --check
 ```
 
 Review and commit the data, match report and generated root HTML together. The build also produces the Pages artifact in `dist`.
+
+## Checking the public profile after edits
+
+The refresh log counts other-author records and separate versions still visible in the public data. An entry disappearing from the public list alone does not prove a deletion or a merge. Verify the retained journal citation and its count on Scholar. The sync cannot edit the Google account.
+
+For a targeted bibliographic check, include `[review-citations]` in the head commit message of an importer change on main. The refresh checks at most two pending records marked `insufficient` through SerpApi. The public workflow log contains selected bibliographic fields and source paths, without abstracts or URL parameters. These clues never automatically change the portfolio. Scheduled and ordinary runs still use one profile request.

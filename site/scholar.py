@@ -248,12 +248,12 @@ def parse_api(data):
     more = bool((data.get('serpapi_pagination') or {}).get('next'))
     return metrics, rows, more
 
-def fetch_api():
+def request_api(**options):
     key = os.environ.get('SERPAPI_KEY','').strip()
     if not key:
         raise ValueError('SERPAPI_KEY is missing from the refresh step')
     query = urlencode({'engine':'google_scholar_author', 'author_id':PROFILE, 'hl':'en',
-                       'num':100, 'no_cache':'true', 'api_key':key})
+                       **options, 'api_key':key})
     # Never log a request URL, an exception containing it, or a raw API response.
     try:
         with urllib.request.build_opener(NoRedirect).open(API+'?'+query, timeout=90) as response:
@@ -267,9 +267,54 @@ def fetch_api():
     if key.encode() in raw:
         raise ValueError('SerpApi unexpectedly returned credential data')
     try:
-        return parse_api(json.loads(raw))
+        return json.loads(raw)
+    except (UnicodeError, json.JSONDecodeError):
+        raise ValueError('Invalid SerpApi response format') from None
+
+def fetch_api():
+    try:
+        return parse_api(request_api(num=100, no_cache='true'))
     except (AttributeError, TypeError, UnicodeError, json.JSONDecodeError):
         raise ValueError('Invalid SerpApi response format') from None
+
+def citation_evidence(row):
+    """Return public bibliographic clues only. Never use these to change authorship."""
+    data = request_api(view_op='view_citation', citation_id=row['id'])
+    params = data.get('search_parameters') or {}
+    citation = data.get('citation') or {}
+    if (data.get('error') or data.get('search_metadata', {}).get('status') != 'Success'
+            or params.get('citation_id') != row['id'] or params.get('author_id') != PROFILE
+            or norm(citation.get('title', '')) != norm(row['title'])):
+        raise ValueError('Unverified citation response')
+    result = {}
+    for field in ('authors','publication_date','journal','conference','book','volume',
+                  'issue','pages','publisher'):
+        value = citation.get(field)
+        if isinstance(value, (str, int)) and value and '@' not in str(value):
+            result[field] = clean(str(value))[:300]
+    # Strip query strings, credentials and fragments from external reference links.
+    for item in [citation, *(citation.get('resources') or [])[:2]]:
+        url = urlparse(item.get('link') or '')
+        if url.scheme in ('http','https') and url.hostname and '@' not in url.path:
+            result.setdefault('sources', []).append((url.hostname + url.path)[:300])
+    return result
+
+def inspect_pending(report):
+    # Only a specifically requested importer push can incur two extra lookups.
+    if os.environ.get('GITHUB_EVENT_NAME') != 'push':
+        return
+    event = json.loads(Path(os.environ['GITHUB_EVENT_PATH']).read_text())
+    if '[review-citations]' not in (event.get('head_commit') or {}).get('message', ''):
+        return
+    decisions = json.loads(Path(__file__).with_name('scholar-decisions.json').read_text())
+    pending = [r for r in report['review']
+               if decisions.get(r['id'], {}).get('status') == 'insufficient']
+    for row in pending[:2]:
+        try:
+            clues = citation_evidence(row)
+            print('Citation evidence', row['id'], json.dumps(clues, ensure_ascii=True))
+        except (ValueError, TypeError, AttributeError, OSError):
+            print('No verified citation evidence for', row['id'])
 
 def decode_html(data, charset=None):
     # Scholar can send Latin-1 with non-breaking spaces even for English profiles.
@@ -316,8 +361,11 @@ def main():
     report = reconcile(profile, metrics, rows, more, args.as_of or TODAY)
     if not args.html:
         report['provider'] = 'SerpApi'
+        inspect_pending(report)
     print('All-time Scholar totals:', metrics['citations'], 'citations, h-index', metrics['hIndex'], 'i10-index', metrics['i10Index'])
     print('Scholar rows',len(rows),'matched',report['matched'],'requiring review',len(report['review']))
+    for status in ('other-author', 'version'):
+        print('Scholar entries still listed:', status, list(report['excluded'].values()).count(status))
     if more or len(rows)==100:
         print('Additional rows may exist. Check an expanded profile before claiming completeness.')
     if args.apply:

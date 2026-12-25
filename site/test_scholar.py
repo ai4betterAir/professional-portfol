@@ -1,7 +1,7 @@
 import unittest
 from unittest.mock import patch
 from urllib.parse import parse_qs, urlparse
-from scholar import parse_api, fetch_api
+from scholar import parse_api, fetch_api, inspect_pending, citation_evidence
 import datetime as dt
 from scholar import AccessUnavailable, TODAY
 import json
@@ -105,6 +105,40 @@ class SerpApiTests(unittest.TestCase):
                 fetch_api()
 
 class PublicationDecisions(unittest.TestCase):
+    def test_optional_inspection_is_bounded_and_read_only(self):
+        decisions = json.loads(Path(__file__).with_name('scholar-decisions.json').read_text())
+        rows = [dict(id=k,title=v['title']) for k,v in decisions.items()]
+        report = {'review':rows}
+        original = deepcopy(report)
+        with TemporaryDirectory() as directory, patch('scholar.citation_evidence') as lookup, patch('builtins.print'):
+            event = Path(directory)/'event.json'
+            with patch.dict('os.environ',{'GITHUB_EVENT_NAME':'schedule','GITHUB_EVENT_PATH':str(event)}):
+                inspect_pending(report)
+            with patch.dict('os.environ',{'GITHUB_EVENT_NAME':'push','GITHUB_EVENT_PATH':str(event)}):
+                event.write_text('{}')
+                inspect_pending(report)
+                lookup.assert_not_called()
+                event.write_text('{"head_commit":{"message":"Check [review-citations]"}}')
+                lookup.side_effect = ValueError('No citation available')
+                inspect_pending(report)
+                expected = [r for r in rows if decisions[r['id']]['status']=='insufficient'][:2]
+                self.assertEqual([c.args[0] for c in lookup.call_args_list],expected)
+        self.assertEqual(original,report)
+
+    def test_citation_identity_and_public_fields(self):
+        row = {'id':PROFILE+':example','title':'Example'}
+        response = {'search_metadata':{'status':'Success'},
+                    'search_parameters':{'author_id':PROFILE,'citation_id':row['id']},
+                    'citation':{'title':'Example','journal':'Journal','volume':21,
+                                'link':'https://publisher.org/article?key=hidden#secret',
+                                'description':'full text'}}
+        with patch('scholar.request_api',return_value=response):
+            self.assertEqual(citation_evidence(row),{'journal':'Journal','volume':'21',
+                                                    'sources':['publisher.org/article']})
+            for field in ('title','id'):
+                with self.assertRaises(ValueError):
+                    citation_evidence({**row,field:'different'})
+
     def test_reviewed_matches_versions_and_exclusions(self):
         decisions = json.loads(Path(__file__).with_name('scholar-decisions.json').read_text())
         profile = read_records()
