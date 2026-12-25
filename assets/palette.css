@@ -1,0 +1,124 @@
+/* Each gradient starts at the edge of its own section. */
+@media screen {
+  body {
+    --sky:linear-gradient(105deg,#fff 1%,#f1f8fe 43%,#d4e8fb);
+    --champagne:linear-gradient(97deg,#f3e2bf,#fbf1dc 53%,#fffaf1);
+    --sage:linear-gradient(100deg,#fdfffe,#f1f9f3 45%,#d8eee3);
+    --lavender:linear-gradient(94deg,#e6dff3,#f3effa 60%,#fcfaff);
+    --peach:linear-gradient(104deg,#fffefd,#fff7f1 51%,#f8e2d7);
+    --teal:linear-gradient(95deg,#cde9ec,#e6f4f8 48%,#f6fbff);
+    --hairline:1px solid rgb(31 54 76 / 12%);
+    --pine:#145243;
+    --plum:#563b6c;
+    --copper:#854427;
+  }
+  .home :is(.interests,.selected,.highlights) {margin:0; padding-inline:var(--inset)}
+  .home .intro,.detail .page-intro {background:var(--sky); border-top:var(--hairline)}
+  .home .metrics,.publications .metrics {
+    background:var(--champagne);
+    border-block:var(--hairline);
+    --line:rgba(131,92,35,.26);
+  }
+  .home .interests {
+    background:var(--sage);
+    padding-bottom:clamp(24px,2.8vw,38px);
+    --accent:var(--pine);
+  }
+  .home .highlights {
+    background:var(--lavender);
+    border-block:var(--hairline);
+    padding-block:clamp(16px,1.6vw,23px);
+    --accent:var(--plum);
+  }
+  .home .highlights summary {padding-right:4px}
+  .home .selected {
+    background:var(--peach);
+    border-top:0;
+    --line:rgba(135,75,43,.18);
+    --rule:1px solid var(--line);
+  }
+  .home .selected :is(.year,.heading a,.arrow,.icon) {color:var(--copper)}
+
+  /* Keep the same text measure as the original inset frames. */
+  .detail :is(.studies,.archive) {margin-inline:0}
+  .studies {background:var(--sage); padding-bottom:0}
+  .studies>*,.archive>*:not(#records,#more),.by-year {padding-inline:var(--side)}
+  .studies .other {background:var(--peach); --accent:var(--copper)}
+  .studies #editorial {
+    background:var(--lavender);
+    --accent:var(--plum);
+    padding-block:.55rem;
+    border-bottom:0;
+  }
+
+  .publications .metrics {padding-block:1em}
+  .publications .archive {background:var(--sage); flex-grow:1; padding-bottom:0}
+  .publications .by-year {background:var(--peach)}
+  .publications .by-year:nth-child(even of :not([hidden])) {background:var(--sky)}
+  .publications .archive .collection-links {background:var(--lavender); --accent:var(--plum)}
+  .publications #more+.collection-links {padding-block:.8em}
+
+  /* Let the backgrounds follow the expanding timeline and the contact columns.
+     The page-width container excludes the scrollbar, including on desktop. */
+  :is(.experience,.connect) main {
+    container-type:inline-size;
+    --gutter:max(4.4cqw,(100cqw - 1190px)/2);
+  }
+  .timeline {isolation:isolate}
+  .roles .fold {display:flow-root}
+  .roles > *,.reach>section {position:relative}
+  .roles > *::before,.reach>section::before {
+    content:"";
+    position:absolute;
+    z-index:-1;
+    inset:0 calc(-1 * var(--gutter)) 0 auto;
+    width:100cqw;
+    background:var(--band);
+    pointer-events:none;
+  }
+  #appointments {--band:var(--sage)}
+  #appointments::before {top:-2rem}
+  #education {--band:var(--champagne)}
+  #skills {--band:var(--lavender)}
+  #training {--band:var(--sky)}
+  #awards {--band:var(--peach)}
+  #memberships {--band:var(--sage); border-bottom:0}
+  #memberships::before {bottom:-2.25rem}
+  .timeline .contents {z-index:1}
+  .reach {isolation:isolate; flex-grow:1; --space:clamp(30px,3.2vw,50px); padding-block:var(--space)}
+  .reach>section:first-child {--band:var(--champagne)}
+  .reach>section+section {--band:var(--sage); --accent:var(--pine)}
+  @media (min-width:781px) {
+    .reach>section::before {inset-block:calc(-1 * var(--space)); width:auto}
+    .reach>section:first-child::before {left:calc(-1 * var(--gutter)); right:0}
+    .reach>section+section::before {left:0}
+  }
+  @media (max-width:780px) {
+    :is(.experience,.connect) main {--gutter:5cqw}
+    .timeline .contents {--accent:var(--plum)}
+    .experience main {background:var(--lavender)}
+    #appointments::before {top:-1.25rem}
+    .reach {display:flex; flex-direction:column; --space:1.5rem}
+    .reach>section:first-child::before {top:calc(-1 * var(--space))}
+    .reach>section+section {flex:1}
+    .reach>section+section::before {bottom:calc(-1 * var(--space))}
+  }
+
+  @media (max-width:380px) {
+    :is(.experience,.connect) main {--gutter:4cqw}
+  }
+
+  /* Retain each original drawing, ink colour and caption. */
+  .panorama {background:var(--teal); border-top:var(--hairline)}
+  .research .panorama {background:var(--sage)}
+  .publications .panorama {background:var(--peach)}
+  .experience .panorama {background:var(--lavender)}
+  .panorama figure {mix-blend-mode:multiply}
+  .scenery img {mask-image:linear-gradient(90deg,transparent,black 12%,black 88%,transparent),linear-gradient(black 94%,transparent)}
+  @media (max-width:700px) {
+    .scenery img {mask-image:linear-gradient(black 94%,transparent); mask-composite:add}
+  }
+  @media (forced-colors:active) {
+    .panorama figure {mix-blend-mode:normal}
+  }
+}

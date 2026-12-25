@@ -163,13 +163,26 @@ test('each main page has one captioned landscape directly above the footer', () 
 
 test('individual papers use the Publications styles without landscape images', () => {
   const styles = html => [...html.matchAll(/<link rel="stylesheet" href="(?:\.\.\/)?([^"]+)"/g)].map(match=>match[1])
-  const archiveStyles = styles(load('publications.html'))
+  const archiveStyles = styles(load('publications.html')).filter(file=>file!=='assets/palette.css')
   for (const p of data.publications) {
     const html = load('papers/'+p.id+'.html')
     assert.deepEqual(styles(html),archiveStyles)
     assert.match(html, /<body [^>]*class="detail paper"/)
     assert.match(html, /<a href="\.\.\/publications\.html" aria-current="page">Publications<\/a>/)
     assert.doesNotMatch(html, /<(?:img|figure|picture)\b|class="panorama |assets\/cv-[^"]+\.webp/)
+  }
+})
+
+test('the alternating gradients load only on main pages and highlights form a separate band', () => {
+  for (const page of pages) {
+    const html = load(page+'.html')
+    assert.equal(html.split('href="assets/palette.css"').length,2)
+    assert.ok(html.indexOf('assets/palette.css') > html.indexOf('assets/portfolio.css'))
+  }
+  assert.match(load('index.html'), /<\/section>\s*<details class="highlights">[\s\S]*?<\/details>\s*<section class="selected">/)
+  const palette = load('assets/palette.css')
+  for (const colour of ['sky','champagne','sage','lavender','peach','teal']) {
+    assert.ok(palette.includes('--'+colour+':linear-gradient('))
   }
 })
 

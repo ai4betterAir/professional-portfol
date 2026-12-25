@@ -121,9 +121,10 @@ function page(name, description, main, record) {
   const title = record ? record.p.title+' | '+personal.name : name==='Home' ? personal.name+' | Climate & Atmospheric Science' : name + ' | '+personal.name
   const schema = JSON.stringify(record?.schema || {'@context':'https://schema.org','@type':name==='Home'?'ProfilePage':'WebPage',
     url:base+path, name:title, mainEntity:person}).replaceAll('<','\\u003c')
-  const pageAssets = name==='Home'
+  const layoutAssets = name==='Home'
     ? '\n  <link rel="stylesheet" href="assets/home.css">'
     : '\n  <link rel="stylesheet" href="assets/inside.css">\n  <script defer src="assets/inside.js"></script>'
+  const pageAssets = record ? layoutAssets : layoutAssets + '\n  <link rel="stylesheet" href="assets/palette.css">'
   const verification = name === 'Home'
     ? '<meta name="google-site-verification" content="sv2a_AQmCwENktJny9F7PpCJfnTPSG864wvG4T2jWpo" />\n  '
     : ''
@@ -163,12 +164,12 @@ ${renderMetrics(research.scholar,scholar,esc,publications.length)}
       <p>${esc(description)}</p>
     </div>`).join('')}
   </div>
-  <details class="highlights"><summary>Research highlights</summary>
+</section>
+<details class="highlights"><summary>Research highlights</summary>
     <ul>
       ${home.highlights.map(h=>`<li><a href="${h.href}">${esc(h.label)}</a> · ${esc(h.text)}</li>`).join('\n      ')}
     </ul>
-  </details>
-</section>
+</details>
 <section class="selected">
   <div class="heading"><h2>Selected publications</h2><a href="publications.html">All publications ${icon('right')}</a></div>
   ${selected.map(({id,label})=>{
