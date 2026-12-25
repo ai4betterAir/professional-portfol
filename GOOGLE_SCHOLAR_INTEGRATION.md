@@ -4,7 +4,7 @@ The homepage and Publications page use a dated, static snapshot in `src/data/pro
 
 ## Sources and freshness
 
-The initial figures are an indirect snapshot from the [AD Scientific Index profile](https://adscientificindex.com/scientist/aa-masrur-ahmed/4307604/), accessed 24 December 2026. The index attributes these career totals to Google Scholar. Its underlying measurement date is unknown. The OpenAlex count on that page is a different collection.
+The August 2026 academic CV supplies the current baseline of 1,809 citations, h-index 20 and i10-index 30. These are self-reported all-time Google Scholar figures. The month is stored without an invented day. The homepage counts distinct portfolio records separately, including theses. The former AD Scientific Index snapshot was indirect and had no measurement date.
 
 A validated [Google Scholar profile](https://scholar.google.com/citations?user=i7GuBkUAAAAJ&hl=en) replaces this snapshot and changes the attribution and date together. Use only the All column. The website never estimates citation metrics from the number of publications.
 

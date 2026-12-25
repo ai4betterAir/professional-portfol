@@ -3,7 +3,7 @@
     "name": "Dr Masrur Ahmed",
     "title": "PhD",
     "tagline": "Scientist, Climate & Atmospheric Science",
-    "bio": "I use machine learning to forecast air quality, model emissions and study water demand. My research combines atmospheric science, hydrology and satellite observations.",
+    "bio": "I use machine learning to forecast air quality, estimate emissions and predict water demand across Australia.",
     "contact": {
       "email": "masrur@outlook.com.au",
       "workEmail": "masrur.ahmed@environment.nsw.gov.au",
@@ -15,15 +15,15 @@
     "googleScholar": "https://scholar.google.com/citations?user=i7GuBkUAAAAJ&hl=en",
     "scholar": {
       "authorId": "i7GuBkUAAAAJ",
-      "source": "AD Scientific Index",
-      "date": "2026-12-24",
-      "citations": 1747,
+      "source": "Academic CV",
+      "date": "2026-08",
+      "citations": 1809,
       "hIndex": 20,
       "i10Index": 30
     },
     "roles": [
-      "Review/Guest Editor: Frontiers in Artificial Intelligence",
-      "Journal of Land (Special Edition)"
+      "Guest editor, Water and Land",
+      "Community reviewer, Frontiers in Artificial Intelligence"
     ]
   },
   "education": [
@@ -56,7 +56,7 @@
       "location": "Lidcombe, New South Wales, Australia (Hybrid)",
       "period": "JAN/2024 – Present",
       "type": "Full-time",
-      "description": "I develop machine learning models for air quality forecasting and emissions modelling in New South Wales.",
+      "description": "I develop air quality forecasts and model emissions from wood heaters and vehicle activity across New South Wales.",
       "highlights": [],
       "logo": "/src/assets/images/logos/nsw-dcceew.svg"
     },
@@ -81,7 +81,7 @@
       "title": "Doctoral Researcher",
       "organization": "University of Southern Queensland",
       "location": "Springfield Lakes, Queensland, Australia (On-site)",
-      "period": "FEB/2019 – JAN/2022",
+      "period": "FEB/2019 – FEB/2022",
       "type": "Full-time",
       "description": "I developed hybrid deep learning models to forecast water levels, rainfall and soil moisture in the Murray–Darling Basin.",
       "supervisor": "Prof Dr Ravinesh C Deo, USQ, AUS",
@@ -102,7 +102,7 @@
       "title": "APR.Intern",
       "organization": "CS Energy",
       "location": "Brisbane, Queensland, Australia",
-      "period": "FEB/2021 – MAY/2021",
+      "period": "FEB/2021",
       "type": "Internship",
       "description": "I compared methods for correcting bias in cloud cover forecasts from the Global Forecast System at Queensland solar farms.",
       "supervisors": {
@@ -116,10 +116,26 @@
       "logo": "/src/assets/images/logos/cs-energy.svg"
     },
     {
+      "title": "Research Assistant, Sea Level Forecasting",
+      "organization": "University of Southern Queensland",
+      "location": "Queensland, Australia",
+      "period": "NOV/2020 – OCT/2021",
+      "description": "I combined satellite observations and reanalysis data to forecast mean sea level and study long-term trends in the South Pacific.",
+      "logo": "/src/assets/images/logos/usq.svg"
+    },
+    {
+      "title": "Research Assistant, Water Quality",
+      "organization": "Shahjalal University of Science and Technology",
+      "location": "Sylhet, Bangladesh",
+      "period": "JUL/2012 – JUN/2013",
+      "description": "I developed a neural network to estimate dissolved oxygen in the Surma River from water quality measurements.",
+      "logo": "/src/assets/images/logos/sust.svg"
+    },
+    {
       "title": "Assistant Professor",
       "organization": "Leading University",
       "location": "Sylhet, Bangladesh",
-      "period": "NOV/2013 – FEB/2019",
+      "period": "NOV/2013 – MAR/2022",
       "type": "Full-time",
       "description": "I taught hydrology, fluid mechanics, water resources engineering and research methods. I also led research projects and served as acting head of Civil Engineering.",
       "highlights": [],
@@ -273,7 +289,9 @@
         "bayesian-purpleair-2024",
         "tsp-prediction-2025",
         "dempster-shafer-2025",
-        "ensemble-air-nowcast-2025"
+        "ensemble-air-nowcast-2025",
+        "modular-forecast-2024",
+        "wrf-cmaq-dust-2024"
       ]
     },
     {
@@ -291,7 +309,8 @@
         "evapotranspiration-2022",
         "flood-index-2024",
         "wave-height-2024",
-        "doctoral-thesis-2022"
+        "doctoral-thesis-2022",
+        "ghdfloodnet-2026"
       ]
     },
     {
@@ -309,7 +328,8 @@
         "do-ann-application-2013",
         "water-quality-ccme-2013",
         "surma-deterioration-2010",
-        "surma-factor-2010"
+        "surma-factor-2010",
+        "irrigation-modsim-2023"
       ]
     },
     {
@@ -420,7 +440,7 @@
     {
       "id": "air-quality-instruments-2024",
       "title": "Advanced Instruments for Air Quality Research and Modelling In New South Wales",
-      "authors": "HN Duc, M Riley, M Azzi, B Fiszter, G Gunashanhar, N Ross, Glenn, Jiang, AAM Ahmed",
+      "authors": "Hiep Nguyen Duc, Matthew Riley, Merched Azzi, Balazs Fiszter, Guna Gunashanhar, Glenn Ross, Ningbo Jiang, Toan Trieu, Masrur Ahmed, Jing Kong",
       "year": 2024,
       "journal": "Air Quality and Climate Change",
       "volume": "58 (2)",
@@ -730,7 +750,7 @@
       "year": 2013,
       "journal": "Journal of Applied Technology in Environmental Sanitation",
       "volume": "3 (1)",
-      "pages": ""
+      "pages": "61–70"
     },
     {
       "id": "nox-dhaka-2012",
@@ -817,7 +837,7 @@
       "year": 2017,
       "journal": "International Journal of Water",
       "volume": "11(4)",
-      "pages": "363",
+      "pages": "363–375",
       "doi": "10.1504/ijw.2017.088046"
     },
     {
@@ -836,6 +856,40 @@
       "year": 2022,
       "journal": "Doctoral thesis, University of Southern Queensland",
       "url": "https://research.usq.edu.au/download/4fb0dc76c761a6e89238adde33a7cf9dd5b34adbffbfe4a69ac319e3647c37ef/41184204/Abul%20Abrar%20Masrur%20Ahmed%20-%20Thesis_Redacted.pdf"
+    },
+    {
+      "id": "ghdfloodnet-2026",
+      "title": "GHDFloodNet: An Advanced Model for Improved Short-Term Flood Forecasting",
+      "authors": "Mohammad Abdullah-Al-Shafi, Golam Sorwar, Ali Reza Alaei, Masrur Ahmed",
+      "year": 2026,
+      "journal": "Water",
+      "volume": "18(13)",
+      "pages": "1580",
+      "doi": "10.3390/w18131580"
+    },
+    {
+      "id": "modular-forecast-2024",
+      "title": "Towards the deep learning technology for enhancing air quality forecasting in New South Wales – the formation of a modular framework",
+      "authors": "Xavier Barthelemy, Huynh A. D. Nguyen, Trung Le, Ningbo Jiang, Hiep Duc, Merched Azzi, Quang Ha, Matthew Riley, Masrur Ahmed, Praveen Puppala",
+      "year": 2024,
+      "journal": "27th International Clean Air and Environment Conference, Hobart, Australia",
+      "url": "https://casanz24.conference.net.au/papers/submission_116.pdf"
+    },
+    {
+      "id": "wrf-cmaq-dust-2024",
+      "title": "Evaluation of WRF-CMAQ modelling system for air quality forecasting over NSW: Dust case study",
+      "authors": "Khalia Monk, David Fuchs, Hiep Duc, Xavier Barthelemy, Jing Kong, Justine Firth, Ningbo Jiang, Handan Sariyonca, Masrur Ahmed, Merched Azzi, Matthew Riley",
+      "year": 2024,
+      "journal": "27th International Clean Air and Environment Conference, Hobart, Australia",
+      "url": "https://casanz24.conference.net.au/papers/submission_111.pdf"
+    },
+    {
+      "id": "irrigation-modsim-2023",
+      "title": "Disaggregation of annual water demand in the southern Murray–Darling Basin",
+      "authors": "A.A.M. Ahmed, Q.J. Wang, A. Western, T.D.J. Graham, W. Wu",
+      "year": 2023,
+      "journal": "25th International Congress on Modelling and Simulation, Darwin, Australia",
+      "url": "https://mssanz.org.au/modsim2023/files/ahmed574.pdf"
     }
   ]
 }

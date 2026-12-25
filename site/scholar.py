@@ -134,7 +134,7 @@ def reconcile(profile, metrics, rows, more):
     before = profile['research'].get('scholar',{})
     if before.get('date','') > TODAY.isoformat():
         raise ValueError('A newer snapshot is already on file')
-    if before.get('source') == 'AD Scientific Index':
+    if before.get('source') in ('AD Scientific Index', 'Academic CV'):
         for k in ('citations','hIndex','i10Index'):
             if metrics[k] < before[k]:
                 raise ValueError('First direct snapshot below published baseline. Review required.')

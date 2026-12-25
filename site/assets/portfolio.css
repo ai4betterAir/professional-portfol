@@ -29,12 +29,9 @@ nav {gap:clamp(18px,2.45vw,32px)}
 nav a,.cv {display:flex; align-items:center; min-height:44px; color:var(--ink); font-size:16px; font-weight:500}
 nav a[aria-current] {color:var(--green); font-weight:700; box-shadow:inset 0 -2px}
 .cv {gap:.3em; color:var(--green); font-weight:bold; position:relative}
-.cv:before {content:""; height:1.2em; border-left:var(--rule); position:absolute; left:clamp(-19px,-1.5vw,-10px)}
 footer {border-top:var(--rule); padding:1.6rem 0 2rem; color:var(--grey); font-size:15px; gap:1rem}
 footer div {display:flex; gap:1.5rem}
 footer span:nth-child(2) {margin-right:auto}
-.intro {display:grid; grid-template-columns:50% 44%; justify-content:space-between; align-items:center; padding:clamp(40px,5vw,64px) 0}
-.intro img {width:100%}
 .role {color:var(--green); font-size:clamp(19px,2vw,24px); line-height:1.28; font-weight:700; margin:.6em 0 .36em; letter-spacing:-.02em}
 .affiliation,.muted,.year,.authors,.collection,figcaption {color:var(--grey)}
 .affiliation {font-size:clamp(16px,1.55vw,18px); max-width:46ch}
@@ -43,12 +40,11 @@ footer span:nth-child(2) {margin-right:auto}
 .links {justify-content:flex-start; flex-wrap:wrap; font-size:16px; gap:0 clamp(15px,2vw,26px)}
 .links a,.action,.primary,.tools button,.address a,.address button {display:inline-flex; align-items:center; min-height:44px; gap:.36em}
 .links .arrow {width:.76em; height:.76em}
-.interests,.selected,.sections section+section,.contact section,.by-year {border-top:var(--rule)}
+.selected,.sections section+section,.contact section,.by-year {border-top:var(--rule)}
 .interests,.selected {padding:clamp(36px,4vw,48px) 0}
-.columns {display:grid; grid-template-columns:repeat(3,1fr); gap:5%; margin-top:1.8rem}
-.columns h3 {margin-bottom:.5em; font-size:clamp(20px,2vw,23px)}
-.columns a {display:inline-flex; align-items:center; gap:.55em}
-.columns .icon {width:1.36em; height:1.36em; color:var(--green); stroke-width:1.65}
+.columns {display:grid; grid-template-columns:repeat(3,1fr); gap:1.75%; margin-top:1.4rem}
+.columns h3 {margin-bottom:.2em; font:700 clamp(21px,2.3vw,28px)/1.24 var(--serif)}
+.columns a {display:block}
 .columns p {font-size:1.05em; color:#313e4b}
 .heading {gap:.8em; flex-wrap:wrap}
 .heading a {padding:.5em 0}
@@ -60,14 +56,12 @@ footer span:nth-child(2) {margin-right:auto}
 .selection .arrow {margin:.22em 0 0 .6em; width:1em; height:1em}
 cite {display:block; color:#29394a; margin-top:.25em}
 .year {font-size:1.08em; font-variant-numeric:tabular-nums}
-.selected .metrics {margin:1.5rem 0 .45rem; background:var(--pale); padding:1.2rem 1.6rem; display:flex; align-items:center; gap:2em; justify-content:space-between}
 .metrics dl,.metrics dl div {display:flex; align-items:baseline; flex-wrap:wrap; margin:0}
 .metrics dl {gap:.5em clamp(20px,3.5vw,44px)}
 .metrics dl div {gap:.45em}
 .metrics dd {font:bold 1.78em var(--serif); color:var(--green); order:-1; font-variant-numeric:tabular-nums}
 .metrics dt {font-size:.94em}
 .metrics-source,.cites {font-size:14px; line-height:1.55; color:var(--grey)}
-.selected .metrics-source {max-width:40ch}
 time {white-space:nowrap}
 .inner {padding-bottom:clamp(44px,6vw,72px)}
 .mast {padding:clamp(42px,5vw,68px) 0; gap:4%; border-bottom:var(--rule)}
@@ -158,11 +152,7 @@ figcaption .icon {color:var(--green); margin-right:.2rem}
 }
 @media (max-width:1040px) {
   body {width:92%}
-  .intro {grid-template-columns:52% 44%}
-  .intro img {height:100%; max-height:390px; object-fit:cover}
-  .selected .metrics {display:block}
-  .selected .metrics-source {max-width:none; margin-top:.5em}
-  .columns {gap:3%}
+  .columns {gap:2%}
   .columns p {font-size:1em}
   #filters {grid-template-columns:1.4fr 1fr 7em auto; gap:.75em; padding:1em}
   .contact {grid-template-columns:56% 40%}
@@ -173,11 +163,8 @@ figcaption .icon {color:var(--green); margin-right:.2rem}
   header {gap:19px}
   nav a,.cv {font-size:15px}
   nav {gap:16px}
-  .cv:before {display:none}
   .links {column-gap:.86em}
-  .intro .links .arrow {display:none}
-  .columns .icon {width:1.15em; height:1.15em}
-  .columns h3 {font-size:19px}
+  .columns h3 {font-size:20px}
   .pub-mast .metrics {width:51%; padding-left:3%}
   .metrics dt {font-size:15px}
   .career-mast .lead {font-size:17px}
@@ -196,18 +183,13 @@ figcaption .icon {color:var(--green); margin-right:.2rem}
   nav {grid-row:2; grid-column:1/-1; gap:.35em}
   nav a {font-size:clamp(13px,3.45vw,16px)}
   .cv {grid-column:2; grid-row:1}
-  .intro {grid-template-columns:1fr; gap:1.2rem; padding:2.15rem 0}
-  .intro img {height:auto; max-height:none; width:100%}
-  .intro .links {gap:0 1.15em}
   .columns {grid-template-columns:1fr; margin-top:1.5rem; gap:1.55rem}
-  .columns h3 {font-size:21px; margin-bottom:.25em}
-  .columns .icon {width:1.3em; height:1.3em}
+  .columns h3 {font-size:24px; margin-bottom:.25em}
   .heading {gap:.2rem 1em}
   .selection {grid-template-columns:1fr auto}
   .selection .year {grid-column:1/-1; font-size:.94em; margin-bottom:.32rem}
   .selection strong {font-size:1.09em}
   cite {font-size:16px}
-  .selected .metrics {margin-top:.95em; padding:1rem}
   .metrics dl {justify-content:space-between; gap:.4em}
   .metrics dl div {flex-direction:column; gap:.1em}
   .metrics-source {font-size:13px}
@@ -271,10 +253,8 @@ figcaption .icon {color:var(--green); margin-right:.2rem}
 @media (max-width:380px) {
   body {width:92%}
   nav a {font-size:clamp(12px,3.45vw,13px); letter-spacing:-.02em}
-  .links,.contact .links,.intro .links {font-size:14px; column-gap:.9em}
-  .intro .links .icon {display:none}
+  .links,.contact .links {font-size:14px; column-gap:.9em}
   .metrics dt {font-size:14px}
-  .selected .metrics {padding:.85em}
   .tools {gap:0 .75em}
   .contact .links .arrow {display:none}
   .contact .address a {letter-spacing:-.024em}
@@ -287,4 +267,109 @@ figcaption .icon {color:var(--green); margin-right:.2rem}
   .position,article,.selection {break-inside:avoid}
   .by-year h2 {position:static}
   h2,h3 {break-after:avoid}
+}
+
+/* Shared navigation and footer */
+.brand {display:flex; gap:.48em; align-items:center; white-space:nowrap}
+.brand svg {color:var(--green); width:1.38em; height:auto}
+.cv {border:1.5px solid; border-radius:4px; padding:0 .75em; min-height:40px}
+.cv:hover {color:white; background:var(--green); text-decoration:none}
+footer {background:#0c1b32; box-shadow:0 0 0 100vmax #0c1b32; clip-path:inset(0 -100vmax); border:0; color:#f6fbff}
+footer a {color:white}
+footer a:focus-visible {outline-color:white}
+footer span+span {padding-left:1.3em; border-left:1px solid #7792a9}
+@media (min-width:781px) and (max-width:970px){
+  header {gap:14px}
+  nav {gap:13px}
+  .brand {font-size:24px}
+  .cv {padding:0 .5em}
+}
+@media (max-width:540px){
+  .brand {font-size:clamp(20px,6vw,25px)}
+  .cv {min-height:36px; font-size:14px; padding:0 .5em}
+  footer {gap:.6em}
+  footer span+span {padding-left:.7em}
+}
+
+/* Keep full-bleed artwork separate from the live text and controls. */
+.home {width:100%; --inset:max(4.65%, (100% - 1190px)/2)}
+.home :is(header,footer,.interests,.selected) {margin-inline:var(--inset)}
+.home header {min-height:76px; border:0}
+.intro {position:relative; isolation:isolate; padding:clamp(38px,4.6vw,72px) var(--inset) clamp(30px,4vw,60px); background:linear-gradient(180deg,#f4f9fd,#fff 85%)}
+.intro img {position:absolute; inset:0 0 0 auto; z-index:-1; width:55%; height:100%; object-fit:cover; object-position:80% 55%; mask-image:linear-gradient(90deg,transparent 1%,#000 26%)}
+.intro-copy {width:51%; max-width:575px}
+.intro h1 {font-size:clamp(40px,5.45vw,71px); letter-spacing:-.035em}
+.intro .role {margin:.25em 0; font:bold clamp(19px,2.25vw,28px)/1.22 var(--serif)}
+.intro .affiliation {max-width:45ch; line-height:1.42; color:var(--ink)}
+.intro .bio {max-width:39ch; line-height:1.46; margin:1em 0}
+.actions {display:flex; align-items:center; flex-wrap:wrap; gap:1.7em; margin-bottom:1em}
+.actions .action {margin-top:0}
+.intro .links {font-size:clamp(14px,1.3vw,16px); gap:0}
+.intro .links a {gap:.32em}
+.intro .links a+a:before {content:""; height:1.15em; margin:0 .5em 0 .82em; border-left:1px solid #adbdbb}
+.badge {display:inline-grid; place-items:center; background:var(--green); color:white; border-radius:50%; width:1.6em; height:1.6em; font-size:.76em; line-height:1}
+.linkedin {border-radius:2px}
+.home .metrics {display:flex; gap:2%; align-items:center; background:#eaf5f2; padding:1.4rem var(--inset)}
+.home .metrics dl {display:grid; grid-template-columns:1.25fr 1fr 1fr 1fr; width:80%; gap:0}
+.home .metrics dl div {display:flex; flex-direction:column; gap:.22em; padding-left:clamp(16px,3.5vw,54px); border-right:1px solid #abc8bd}
+.home .metrics dd {font-size:clamp(30px,3.5vw,44px); line-height:1}
+.home .metrics dt a {color:inherit; font-weight:400}
+.home .metrics-source {margin:auto; font-size:clamp(14px,1.26vw,16px)}
+.home .metrics-source time {display:inline-block}
+.columns img {width:100%; aspect-ratio:1.74; object-fit:cover; margin-bottom:.4em}
+.columns .arrow {width:.6em; height:.6em; vertical-align:.06em; margin-left:.15em}
+.columns p {line-height:1.45; max-width:39ch}
+.columns a:hover {color:var(--green)}
+.home .selection strong {font:700 clamp(19px,1.88vw,23px)/1.3 var(--serif)}
+.home .selection .year {font:700 1.22em var(--serif); color:var(--green)}
+.home .selection:not(:last-child) {padding-block:1.08em}
+.home .selection cite {margin-top:.1em}
+@media (min-width:781px) and (max-width:1000px) {
+  .intro-copy {width:54%}
+  .intro img {width:51%; object-position:69% center; mask-image:linear-gradient(90deg,transparent 8%,#000 34%)}
+  .intro .links a+a:before {margin:0 .15em 0 .43em}
+  .intro .links .arrow {display:none}
+  .home .metrics dl div {padding-left:1.2em}
+  .home .metrics dl {width:76%}
+}
+@media (max-width:780px) {
+  .home header {min-height:auto; padding-bottom:.25em; border-bottom:var(--rule)}
+  .intro {display:flex; flex-direction:column; padding:0; background:white}
+  .intro-copy {max-width:none; width:auto; margin:1.75rem var(--inset) 0}
+  .intro img {position:relative; width:100%; height:clamp(185px,49vw,310px); object-position:55% 56%; mask-image:linear-gradient(transparent,black 24%); margin-top:-.35rem}
+  .intro h1 {font-size:clamp(36px,9.65vw,54px)}
+  .intro .role {font-size:clamp(19px,4.99vw,24px); margin-top:.4em}
+  .intro .bio,.intro .affiliation {max-width:55ch}
+  .actions {gap:1.3em; margin-bottom:.45em}
+  .actions .primary {padding:.72em 1em}
+  .intro .links {justify-content:space-between; max-width:440px}
+  .intro .links a+a:before {display:none}
+  .intro .links .arrow {display:none}
+  .home .metrics {display:block; padding-block:1.25em .95em}
+  .home .metrics dl {width:100%; align-items:stretch; grid-template-columns:1.25fr 1fr .91fr 1fr}
+  .home .metrics dl div {padding:0; align-items:center; text-align:center}
+  .home .metrics dl div:last-child {border:0}
+  .home .metrics dt {font-size:clamp(13px,2.9vw,16px); line-height:1.25}
+  .home .metrics dd {font-size:clamp(26px,6.2vw,34px)}
+  .home .metrics-source {text-align:center; margin-top:.9em; font-size:13px}
+  .home .metrics-source br {display:none}
+  .home .metrics-source br+a:before {content:"via "; font-weight:400}
+  .home .metrics-source a {margin-right:.35em}
+  .home .heading a {font-size:15px}
+  .home .columns p {max-width:55ch}
+  .home .columns img {max-height:275px}
+}
+@media (max-width:440px){
+  .home .metrics dt a {display:block; max-width:8ch}
+  .intro .links {display:grid; grid-template-columns:1fr 1.22fr; font-size:15px; max-width:335px}
+  .intro .links .arrow {display:inline-block}
+  .actions {gap:1em}
+  .actions .primary {font-size:15px; padding-inline:.85em}
+  .home .heading {gap:.3em .65em}
+  .home .heading h2 {font-size:clamp(27px,6.6vw,31px)}
+  .home .heading a {font-size:14px}
+}
+@media print {
+  .home header, .home footer, .intro img, .intro .actions {display:none}
+  .intro-copy {width:100%}
 }

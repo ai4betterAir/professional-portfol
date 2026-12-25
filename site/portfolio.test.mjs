@@ -26,9 +26,11 @@ test('static pages have valid local links, metadata and no legacy services', () 
   }
 })
 
-test('employment dates and original CV link', () => {
-  assert.match(load('experience.html'), /Nov 2009 – Feb 2019/)
+test('confirmed employment dates and public CV link', () => {
+  assert.match(load('experience.html'), /Nov 2009 – Mar 2022/)
   assert.doesNotMatch(load('experience.html'), /20 yrs|1 yr 10 mos/)
+  assert.match(load("experience.html"), /Feb 2019 – Feb 2022/)
+  assert.match(load("experience.html"), /Feb 2021<\/div>/)
   assert.match(load('assets/Masrur-Ahmed-CV.pdf'),/^%PDF/)
 })
 
@@ -93,4 +95,23 @@ test('publication years group all records and research links use each topic once
   const research=load('research.html')
   for (const t of data.researchFocusAreas)
     assert.equal(research.split('href="publications.html?topic='+t.id+'"').length,2)
+})
+
+test('homepage research count matches the archive and the CV remains accessible', () => {
+  const home = load('index.html')
+  assert.ok(home.includes('href="publications.html">Research outputs</a></dt><dd>'+data.publications.length+'</dd>'))
+  assert.ok(home.includes('href="assets/Masrur-Ahmed-CV.pdf">View CV'))
+  assert.match(home,/class="primary" href="research.html"/)
+  assert.equal(home.match(/<img /g).length,4)
+  const doi = data.publications.filter(p=>p.doi).map(p=>p.doi.toLowerCase())
+  assert.equal(new Set(doi).size,doi.length)
+})
+
+test('CV metrics label the reported month and can be replaced by a direct snapshot', async () => {
+  const {renderMetrics} = await import('./metrics.mjs')
+  const snapshot = {authorId:'i7GuBkUAAAAJ',source:'Academic CV',date:'2026-08',citations:1809,hIndex:20,i10Index:30}
+  const render = dataSet => renderMetrics(dataSet,data.research.googleScholar,String,49)
+  assert.match(render(snapshot),/Academic CV.*August 2026/)
+  assert.throws(()=>render({...snapshot,date:'2026-08-01'}))
+  assert.doesNotMatch(render({...snapshot,source:'Google Scholar',date:'2026-12-24'}),/Academic CV/)
 })

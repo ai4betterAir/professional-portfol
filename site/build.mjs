@@ -27,6 +27,7 @@ const icons = {
   download: 'M16 3v17m-7-7 7 7 7-7M5 20v7h22v-7',
   copy: 'M11 11h16v17H11zM6 21H4V4h16v2',
   mail: 'M3 6h26v20H3zM4 7l12 10L28 7',
+  scholar: 'M1 12 16 5 31 12 16 19ZM7 15v9q9 6 18 0v-9M30 13v10',
   search: 'M23 13.5a9.5 9.5 0 1 1-19 0 9.5 9.5 0 0 1 19 0ZM20 20l8 8',
   pin: 'M26 13C26 20 16 29 16 29S6 20 6 13a10 10 0 1 1 20 0ZM20 13a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z',
   right: 'M4 16h23m-9-9 9 9-9 9',
@@ -34,8 +35,9 @@ const icons = {
 }
 const icon = key => `<svg class="icon" width="20" height="20" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${icons[key]}"/></svg>`
 const profiles = [['Google Scholar',scholar],['ORCID',orcid],['LinkedIn','https://'+linkedin]]
+const badges = [icon('scholar'),'<span aria-hidden="true" class="badge">iD</span>','<span aria-hidden="true" class="badge linkedin">in</span>']
 const links = `<div class="links"><a href="mailto:${email}">${icon('mail')} Email</a>
-  ${profiles.map(([name,url])=>`<a href="${esc(url)}">${name} ${arrow}</a>`).join('')}
+  ${profiles.map(([name,url],i)=>`<a href="${esc(url)}">${badges[i]}${name} ${arrow}</a>`).join('')}
 </div>`
 
 rmSync('dist', {recursive:true, force:true})
@@ -61,7 +63,7 @@ function page(name, description, main) {
   const title = name==='Home' ? 'Dr Masrur Ahmed | Climate & Atmospheric Science' : name + ' | Dr Masrur Ahmed'
   const schema = JSON.stringify({'@context':'https://schema.org','@type':name==='Home'?'ProfilePage':'WebPage',
     url:base+path, name:title, mainEntity:person}).replaceAll('<','\\u003c')
-  const fields = {arrow, nav, title:esc(title), description:esc(description), url:base+path, base, main, schema,
+  const fields = {download:icon('download'),layout:name==='Home'?'home':'detail',nav, title:esc(title), description:esc(description), url:base+path, base, main, schema,
     year:new Date().getUTCFullYear()}
   out(path || 'index.html', template.replace(/\{\{(\w+)\}\}/g, (_,key)=>fields[key]))
 }
@@ -73,30 +75,31 @@ const selected = [
   ['streamflow-boruta-2021', 'Hybrid deep learning for streamflow forecasting']
 ]
 const interests = [
-  ['Air quality','Forecasting air pollution using monitoring stations and satellite data.','air-quality'],
-  ['Emissions modelling','Studying how emissions vary across regions and over time.','emissions'],
-  ['Water resources','Predicting streamflow and agricultural water demand.','water-resources']
+  ['Air quality','Forecasting pollution from ground sensors, satellites and weather models.','air-quality',332],
+  ['Emissions modelling','Mapping emissions from vehicle traffic and household wood heaters.','emissions',324],
+  ['Water resources','Predicting streamflow and irrigation demand in a changing climate.','water-resources',327]
 ]
 page('Home',personal.bio,`
 <section class="intro">
-  <div>
+  <div class="intro-copy">
     <h1>${esc(personal.name)}</h1>
     <p class="role">${esc(experience[0].title)}</p>
     <p class="affiliation">${esc(experience[0].organization)}</p>
     <p class="bio">${esc(personal.bio)}</p>
+    <div class="actions"><a class="primary" href="research.html">Explore research ${icon('right')}</a><a class="action" href="${cv}">View CV ${arrow}</a></div>
     ${links}
   </div>
-  <img src="assets/sydney.webp" alt="Sydney Harbour and the city skyline under scattered clouds" width="474" height="394" fetchpriority="high">
+  <img src="assets/harbour.webp" alt="Illustration of Sydney Harbour under drifting clouds" width="582" height="456" fetchpriority="high">
 </section>
+${renderMetrics(research.scholar,scholar,esc,publications.length)}
 <section class="interests">
-  <h2>Research interests</h2>
-  <div class="columns">${interests.map(([name,description,id])=>`
-    <div><h3><a href="research.html#${id}">${icon(({'air-quality':'air',emissions:'emissions','water-resources':'water'})[id])} ${name}</a></h3><p>${description}</p></div>`).join('')}
+  <div class="heading"><h2>Research areas</h2><a href="research.html">All research ${icon('right')}</a></div>
+  <div class="columns">${interests.map(([name,description,id,width])=>`
+    <div><h3><a href="research.html#${id}"><img src="assets/${id}.webp" width="${width}" height="189" loading="lazy" alt=""><span>${name} ${arrow}</span></a></h3><p>${description}</p></div>`).join('')}
   </div>
 </section>
 <section class="selected">
   <div class="heading"><h2>Selected publications</h2><a href="publications.html">All publications ${icon('right')}</a></div>
-${research.scholar ? stats : ''}
   ${selected.map(([id,label])=>{
     const paper = publications.find(p=>p.id===id)
     assert(paper.doi)
@@ -170,7 +173,7 @@ page('Publications','Search research papers by year, author, topic, journal or t
 <div class="inner library">
   <div class="mast pub-mast">
     <div><h1>Publications</h1>
-      <p class="collection">${publications.length} publications <span>·</span> ${years.at(-1)}–${years[0]} <span>·</span> <a href="${orcid}">ORCID ${arrow}</a></p>
+      <p class="collection">${publications.length} research outputs <span>·</span> ${years.at(-1)}–${years[0]} <span>·</span> <a href="${orcid}">ORCID ${arrow}</a></p>
     </div>
     ${stats}
   </div>
