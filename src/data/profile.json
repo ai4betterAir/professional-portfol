@@ -31,7 +31,7 @@
       "degree": "PhD in Applied Artificial Intelligence",
       "institution": "University of Southern Queensland, Australia",
       "period": "2019 – 2022",
-      "thesis": "Development of Deep Learning Hybrid Models for Hydrological Prediction",
+      "thesis": "Development of Deep Learning Hybrid Models for Hydrological Predictions",
       "logo": "/src/assets/images/logos/usq.svg"
     },
     {
@@ -290,7 +290,8 @@
         "water-level-decomp-2022",
         "evapotranspiration-2022",
         "flood-index-2024",
-        "wave-height-2024"
+        "wave-height-2024",
+        "doctoral-thesis-2022"
       ]
     },
     {
@@ -827,6 +828,14 @@
       "journal": "Proceeding of Regional Conference on Appropriate Water front Supply and Sanitation",
       "volume": "",
       "pages": ""
+    },
+    {
+      "id": "doctoral-thesis-2022",
+      "title": "Development of Deep Learning Hybrid Models for Hydrological Predictions",
+      "authors": "Abul Abrar Masrur Ahmed",
+      "year": 2022,
+      "journal": "Doctoral thesis, University of Southern Queensland",
+      "url": "https://research.usq.edu.au/download/4fb0dc76c761a6e89238adde33a7cf9dd5b34adbffbfe4a69ac319e3647c37ef/41184204/Abul%20Abrar%20Masrur%20Ahmed%20-%20Thesis_Redacted.pdf"
     }
   ]
 }

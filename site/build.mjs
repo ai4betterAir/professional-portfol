@@ -108,13 +108,13 @@ page('Research','Environmental forecasting, atmospheric emissions, hydrology and
 function publication(p) {
   const topic = topics.find(t=>t.papers.includes(p.id))
   const source = [p.journal,p.volume,p.pages].filter(Boolean).join(', ')
-  const citation = `${p.authors} (${p.year}). ${p.title}. ${source}.${p.doi?' https://doi.org/'+p.doi:''}`
+  const citation = `${p.authors} (${p.year}). ${p.title}. ${source}.${p.doi?' https://doi.org/'+p.doi:p.url?' '+p.url:''}`
   return `<article id="${p.id}" data-year="${p.year}" data-topic="${topic.id}">
     <div class="year">${p.year}</div>
     <div><h2><a href="${paperURL(p)}">${esc(p.title)} ${arrow}</a></h2>
       <p>${esc(p.authors)}</p><cite>${esc(source)}</cite>${p.online ? `<p class="muted">Published online ${new Date(p.online).toLocaleDateString('en-AU',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})}</p>` : ''}
 ${Number.isSafeInteger(p.scholarCitations) && p.scholarCitations >= 0 && research.scholar ? `<p class="cites">Cited by ${p.scholarCitations.toLocaleString('en-AU')}</p>` : ''}
-      <div class="tools"><a href="${paperURL(p)}">${p.doi?'DOI '+esc(p.doi):p.url?'Publication record':'Find on Google Scholar'}</a>
+      <div class="tools"><a href="${paperURL(p)}">${p.doi?'DOI '+esc(p.doi):p.url?(p.url.endsWith('.pdf')?'Full text (PDF)':'Publication record'):'Find on Google Scholar'}</a>
 ${p.doi || p.url ? `<a href="${searchPaper(p)}">Search Scholar</a>` : ''}
         <button hidden type="button" data-copy="${esc(citation)}">Copy citation</button>
         <span role="status"></span></div>
