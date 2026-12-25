@@ -47,7 +47,7 @@ test('all papers can be found and selected papers have direct DOI links', () => 
 
 test('branch-based Pages and the Actions artifact serve the same files', async () => {
   const { readdirSync } = await import('node:fs')
-  for (const file of [...pages.map(page=>page+'.html'), 'sitemap.xml',
+  for (const file of [...pages.map(page=>page+'.html'), 'sitemap.xml', 'sitemap.txt',
     ...readdirSync('dist/assets').map(name=>'assets/'+name)]) {
     assert.ok(readFileSync(file).equals(readFileSync('dist/'+file)), 'Run npm run build and stage '+file)
   }
@@ -231,4 +231,20 @@ test('profile links, original artwork, share previews and fallbacks remain usabl
   assert.ok(load('contact.html').includes('researchgate.net/profile/Masrur-Ahmed-3'))
   assert.ok(load('publications.html').includes('select name="kind"'))
   assert.ok(load('index.html').includes('Last verified'))
+})
+
+test('both sitemaps cover every indexable canonical page exactly once', () => {
+  const base = 'https://ai4betterair.github.io/professional-portfol/'
+  const paths = [...pages.map(name => name+'.html'), ...data.publications.map(p => 'papers/'+p.id+'.html')]
+  const expected = paths.map(path => {
+    const html = load(path)
+    assert.doesNotMatch(html, /\bnoindex\b/i)
+    const url = base + (path === 'index.html' ? '' : path)
+    assert.ok(html.includes('<link rel="canonical" href="'+url+'">'), path)
+    return url
+  })
+  assert.equal(new Set(expected).size, paths.length)
+  const xml = [...load('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1])
+  assert.deepEqual([...xml].sort(), [...expected].sort())
+  assert.equal(load('sitemap.txt'), xml.join('\n')+'\n')
 })

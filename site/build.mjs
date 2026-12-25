@@ -391,5 +391,11 @@ ${panorama('Contact',`<p>I welcome research collaborations on air quality, emiss
 </div>
 ${panorama('CV',`<a class="action" href="${cv}" download>Download CV ↓</a>`)}`)
 
-out('sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${[...Object.values(pages),...records.map(r=>r.path)].map(path=>`<url><loc>${base}${path==='./'?'':path}</loc></url>`).join('')}</urlset>`)
+const sitemapUrls = [...Object.values(pages), ...records.map(r => r.path)]
+  .map(path => new URL(path, base).href)
+out('sitemap.txt', sitemapUrls.join('\n') + '\n')
+out('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${sitemapUrls.map(url => `  <url><loc>${esc(url)}</loc></url>`).join('\n')}
+</urlset>
+`)
