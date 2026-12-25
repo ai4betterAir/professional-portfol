@@ -1,6 +1,6 @@
 import unittest
 from copy import deepcopy
-from scholar import PROFILE, parse, reconcile
+from scholar import PROFILE, parse, reconcile, decode_html
 
 def example():
     labels = [('Citations','1,234'),('h-index','13'),('i10-index','16')]
@@ -28,6 +28,13 @@ class ProfileTests(unittest.TestCase):
         self.assertEqual(len(profile['publications']),20)
         with self.assertRaises(ValueError):
             reconcile(deepcopy(profile),dict(stats,citations=200),rows,more)
+
+    def test_latin_profile(self):
+        html = example().replace('Test author','José\xa0Ahmed')
+        for charset in ('iso-8859-1',None):
+            converted = decode_html(html.encode('latin1'),charset)
+            self.assertEqual(parse(converted)[1][0]['detail'][0],'José Ahmed')
+        self.assertEqual(decode_html(html.encode()),html)
 
     def test_bad_response_rejected(self):
         for s in ['<html>Access denied</html>',example().replace('Masrur','Other'),

@@ -111,7 +111,7 @@ def parse(html):
     if 'masrurahmed' not in norm(page.name) or not page.rows:
         raise ValueError('Expected author page unavailable')
     if not page.table or not any(len(r)>1 and r[1].lower()=='all' for r in page.table):
-        raise ValueError('All-time statistics column not found')
+        raise ValueError('All-time statistics column not found, rows: '+str(len(page.table)))
     labels = {'citations':'citations', 'hindex':'hIndex', 'i10index':'i10Index'}
     metrics = {labels[norm(r[0])]: number(r[1]) for r in page.table if len(r)>1 and norm(r[0]) in labels}
     validate(metrics)
@@ -172,14 +172,28 @@ def get_page():
     with urllib.request.build_opener(NoRedirect).open(request, timeout=30) as response:
         if response.status != 200 or response.headers.get_content_type()!='text/html':
             raise ValueError('No public profile response')
-        return response.read(3000000).decode('utf-8')
+        data = response.read(3000000)
+        charset = response.headers.get_content_charset()
+        return decode_html(data, charset)
+
+def decode_html(data, charset=None):
+    # Scholar can send Latin-1 with non-breaking spaces even for English profiles.
+    if not charset:
+        meta = re.search(rb'charset=["\x27]?([A-Za-z0-9_-]+)', data[:4096], re.I)
+        charset = meta.group(1).decode('ascii') if meta else None
+    if charset and charset.lower() in ('iso-8859-1','latin1','windows-1252','cp1252'):
+        return data.decode('windows-1252')
+    try:
+        return data.decode('utf-8-sig')
+    except UnicodeDecodeError:
+        return data.decode('windows-1252')
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--html', type=Path, help='Use an owner-saved public profile page')
     parser.add_argument('--apply', action='store_true', help='Save the validated metrics and matches')
     args = parser.parse_args()
-    metrics, rows, more = parse(args.html.read_text() if args.html else get_page())
+    metrics, rows, more = parse(decode_html(args.html.read_bytes()) if args.html else get_page())
     profile = json.loads(DATA.read_text())
     report = reconcile(profile, metrics, rows, more)
     print('Scholar rows',len(rows),'matched',report['matched'],'requiring review',len(report['review']))
