@@ -10,7 +10,7 @@ A validated [Google Scholar profile](https://scholar.google.com/citations?user=i
 
 ## Automatic refresh
 
-The **Refresh public Scholar profile** workflow runs on Mondays in Sydney (Sunday 21:17 UTC) and supports manual dispatch on main. It makes one public request for up to 100 results, with no credentials or retries. HTTP 403, HTTP 429 and recognised access challenges leave a warning in the run summary and skip publication. Other errors fail the job. Check the source and date on the live site to confirm freshness.
+The **Refresh public Scholar profile** workflow runs daily at 21:17 UTC (08:17 AEDT or 07:17 AEST in Sydney) and supports manual dispatch on main. It makes one public request for up to 100 results, with no credentials or retries. HTTP 403, HTTP 429 and recognised access challenges leave a warning in the run summary and skip publication. Other errors fail the job. A green run with a skipped build is not a fresh result. Check the source and date on the homepage and Publications page. A separate 10:30 Sydney check reviews the run and compares both pages with the stored snapshot.
 
 The importer checks the author, profile IDs, at least eight title matches, metric consistency and large decreases. It records individual citation counts only for matched papers. The workflow builds and tests before committing and deploying. It needs write access to repository contents for the refresh job and Pages permissions for the publish job.
 

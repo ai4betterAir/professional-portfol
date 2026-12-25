@@ -2,7 +2,8 @@ name: Refresh public Scholar profile
 on:
   workflow_dispatch:
   schedule:
-    - cron: '17 21 * * 0'
+    # Daily at 08:17 AEDT / 07:17 AEST.
+    - cron: '17 21 * * *'
 concurrency:
   group: pages
   cancel-in-progress: false
@@ -37,9 +38,13 @@ jobs:
               echo "Scholar refresh failed validation or retrieval. The last verified snapshot was retained." >> "$GITHUB_STEP_SUMMARY"
               exit "$status"
             fi
+            echo 'validated=false' >> "$GITHUB_OUTPUT"
             echo "::warning::Scholar access unavailable. Keeping the last snapshot."
             echo 'Scholar declined access. No refresh or deployment occurred.' >> "$GITHUB_STEP_SUMMARY"
           fi
+      - name: Report blocked access separately from a verified refresh
+        if: steps.read.outputs.validated == 'false'
+        run: echo 'No fresh metrics. The next scheduled run will check again tomorrow.' >> "$GITHUB_STEP_SUMMARY"
       - name: Render and test both publishing paths
         if: steps.read.outputs.validated == 'true'
         run: |
