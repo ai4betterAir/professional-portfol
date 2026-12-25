@@ -60,6 +60,26 @@ for (const p of publications) {
   if (p.url) assert.equal(new URL(p.url).protocol, 'https:')
 }
 
+const sylhet='Keane Bridge and Ali Amjad’s Clock Tower · Sylhet, Bangladesh'
+const banners = {
+  Research: ['tea-gardens',912,311,'Tea gardens · Sylhet, Bangladesh','Rows of tea bushes and tall shade trees on rolling hills'],
+  Publications: ['murray-basin',907,284,'Murray–Darling Basin · Australia','A winding river through irrigated fields with a satellite overhead'],
+  Experience: ['keane-bridge',851,270,sylhet,'Steel truss bridge, clock tower and a covered boat on the Surma River'],
+  Home: ['sydney-harbour',1007,432,'Sydney Harbour · Sydney, Australia','Harbour Bridge and the Opera House above a passing ferry'],
+  Contact: ['surma-river',1014,209,sylhet,'A covered boat on the Surma River under Keane Bridge']
+}
+
+function cvBanner(name) {
+  const [image,width,height,label,alt] = banners[name]
+  return `<section class="panorama ${image}">
+    <div class="banner-copy"><h2>Curriculum vitae</h2><a class="action" href="${cv}" download>Download CV ↓</a></div>
+    <figure><img src="assets/${image}.webp" width="${width}" height="${height}" alt="${alt}" loading="lazy"><figcaption>${label}</figcaption></figure>
+  </section>`
+}
+function introduction(name, copy) {
+  return `<div class="page-intro"><h1>${name}</h1><div>${copy}</div></div>`
+}
+
 const covers = {
   Home:'Sydney Harbour · Sydney, Australia', Research:'Tea gardens · Sylhet, Bangladesh',
   Publications:'Murray–Darling Basin · Australia', Experience:'Keane Bridge and Ali Amjad’s Clock Tower · Sylhet, Bangladesh',
@@ -84,7 +104,7 @@ function page(name, description, main, record) {
   const metadata=record ? Object.entries(record.meta).flatMap(([key,values])=>[values].flat().filter(Boolean)
     .map(v=>`<meta name="citation_${key}" content="${esc(v)}">`)).join('\n  ')+'\n  ' : verification
   const fields = {pageAssets,cover:name.toLowerCase(),coverAlt:esc(covers[name]),metadata,ogType:record?'article':'website',
-    download:icon('download'),layout:record?'detail paper':name==='Home'?'home':'detail '+(name==='Contact'?'connect':name.toLowerCase()),nav, title:esc(title), description:esc(description), url:base+path, base, main, schema,
+    download:icon('download'),layout:record?'detail paper':name==='Home'?'home':'detail '+(name==='Contact'?'connect':name.toLowerCase()),nav, title:esc(title), description:esc(description), url:base+path, base, main:record ? main : main+'\n'+cvBanner(name), schema,
     year:new Date().getUTCFullYear()}
   let html=template.replace(/\{\{(\w+)\}\}/g, (_,key)=>fields[key])
   html=html.replace(/<img src="assets\/([\w-]+)\.webp"/g,(tag,image)=>{
@@ -102,12 +122,9 @@ const selected = [
   ['streamflow-boruta-2021', 'Hybrid deep learning for streamflow forecasting']
 ]
 const interests = [
-  ['Air quality','Forecasting pollution from ground sensors, satellites and weather models.',
-    'air-quality','blue-mountains',298,223,'Weather monitoring equipment above eucalyptus trees','Blue Mountains · NSW, Australia'],
-  ['Emissions modelling','Mapping emissions from vehicle traffic and household wood heaters.',
-    'emissions','nsw',291,226,'Motorway traffic and industrial chimneys','New South Wales · Australia'],
-  ['Water resources','Predicting streamflow and irrigation demand in a changing climate.',
-    'water-resources','surma',299,225,'A covered boat near Keane Bridge and Ali Amjad’s Clock Tower','Surma River · Sylhet, Bangladesh']
+  ['Air quality','Forecasting pollution from ground sensors, satellites and weather models.','air-quality'],
+  ['Emissions modelling','Mapping emissions from vehicle traffic and household wood heaters.','emissions'],
+  ['Water resources','Predicting streamflow and irrigation demand in a changing climate.','water-resources']
 ]
 page('Home',personal.bio,`
 <section class="intro">
@@ -115,25 +132,19 @@ page('Home',personal.bio,`
     <h1>${esc(personal.name)}</h1>
     <p class="role">${esc(experience[0].title)}</p>
     <p class="affiliation">${esc(experience[0].organization)}</p>
+  </div>
+  <div class="intro-about">
     <p class="bio">${esc(personal.bio)}</p>
     <div class="actions"><a class="primary" href="research.html">Explore research ${icon('right')}</a><a class="action" href="${cv}">View CV ${arrow}</a></div>
     ${links}
   </div>
-  <figure>
-    <img src="assets/home-sydney.webp" alt="A ferry passing the Harbour Bridge and Opera House beneath drifting clouds" width="648" height="502" fetchpriority="high">
-    <figcaption>Sydney Harbour · Sydney, Australia</figcaption>
-  </figure>
 </section>
 ${renderMetrics(research.scholar,scholar,esc,publications.length)}
 <section class="interests">
   <div class="heading"><h2>Research areas</h2><a href="research.html">All research ${icon('right')}</a></div>
-  <div class="columns">${interests.map(([name,description,id,image,width,height,alt,caption])=>`
+  <div class="columns">${interests.map(([name,description,id])=>`
     <div>
       <a href="research.html#${id}" aria-labelledby="topic-${id}">
-        <figure>
-          <img src="assets/home-${image}.webp" width="${width}" height="${height}" loading="lazy" alt="${esc(alt)}">
-          <figcaption>${esc(caption)}</figcaption>
-        </figure>
         <h3 id="topic-${id}">${name} ${icon('right')}</h3>
       </a>
       <p>${description}</p>
@@ -173,29 +184,13 @@ const topicNames={
   'education-analytics':'Education analytics',
   'environmental-legacy':'Environmental engineering'
 }
-const sylhet='Keane Bridge and Ali Amjad’s Clock Tower · Sylhet, Bangladesh'
-const banners = {
-  Research: ['tea-gardens',912,311,'Tea gardens · Sylhet, Bangladesh','Rows of tea bushes and tall shade trees on rolling hills'],
-  Publications: ['murray-basin',907,284,'Murray–Darling Basin · Australia','A winding river through irrigated fields with a satellite overhead'],
-  Experience: ['keane-bridge',851,270,sylhet,'Steel truss bridge, clock tower and a covered boat on the Surma River'],
-  Contact: ['sydney-harbour',1007,432,'Sydney Harbour · Sydney, Australia','Harbour Bridge and the Opera House above a passing ferry'],
-  CV: ['surma-river',1014,209,sylhet,'A covered boat on the Surma River under Keane Bridge']
-}
-function panorama(name, copy) {
-  const [image,width,height,label,alt] = banners[name]
-  const bottom=name==='CV'
-  return `<div class="panorama ${image}">
-    <div class="banner-copy">${bottom?'<h2>Curriculum vitae</h2>':'<h1>'+name+'</h1>'}${copy}</div>
-    <figure><img src="assets/${image}.webp" width="${width}" height="${height}" alt="${alt}" ${bottom?'loading="lazy"':'fetchpriority="high"'}><figcaption>${label}</figcaption></figure>
-  </div>`
-}
 const studies = [
-  ['air-quality','sydney-sensor','Sydney Harbour · Australia','Forecasting pollution and calibrating low-cost particle sensors.'],
-  ['emissions','urban-emissions','Urban emissions · New South Wales, Australia','Mapping emissions from wood heaters and vehicle traffic across NSW.'],
-  ['deep-learning-hydrology','river-gauge','Surma River · Sylhet, Bangladesh','Predicting streamflow, soil moisture and flood risk.'],
-  ['water-resources','irrigation','Murray–Darling Basin · Australia','Estimating irrigation demand and monitoring river health.'],
-  ['climate-energy','solar','Solar energy · Queensland, Australia','Studying how weather forecasts affect solar energy estimates.'],
-  ['remote-sensing','satellite','Earth observation · Australia','Using satellite data to predict crop yields.']
+  ['air-quality','Forecasting pollution and calibrating low-cost particle sensors.'],
+  ['emissions','Mapping emissions from wood heaters and vehicle traffic across NSW.'],
+  ['deep-learning-hydrology','Predicting streamflow, soil moisture and flood risk.'],
+  ['water-resources','Estimating irrigation demand and monitoring river health.'],
+  ['climate-energy','Studying how weather forecasts affect solar energy estimates.'],
+  ['remote-sensing','Using satellite data to predict crop yields.']
 ]
 const findings={
   'air-quality':['How can we improve estimates where reference monitors are scarce?', 'I compare low-cost sensors against reference instruments and combine satellite data with weather observations.', 'In NSW tests, a Bayesian calibration model reduced PurpleAir errors relative to the US EPA correction, including at sites without a local reference monitor.', 'bayesian-purpleair-2024'],
@@ -213,16 +208,15 @@ const other = topics.filter(t=>!studies.some(([id])=>id===t.id))
 const topicLink = t => `publications.html?topic=${t.id}`
 const fold = (id,title,body) => `<details class="fold" id="${id}"><summary>${title}</summary><div>${body}</div></details>`
 page('Research','Environmental forecasting, atmospheric emissions, hydrology and applications of machine learning.',`
-${panorama('Research',`<p>How far ahead can we forecast air pollution, river levels and water demand?</p>
+${introduction('Research',`<p>How far ahead can we forecast air pollution, river levels and water demand?</p>
 <a class="action" href="publications.html">View publications ${icon('right')}</a>`)}
 <div class="frame studies">
   <h2>Research areas</h2>
-  <div class="study-grid">${studies.map(([id,image,label,description])=>{
+  <div class="study-grid">${studies.map(([id,description])=>{
     const topic=topics.find(t=>t.id===id)
     const title=topicNames[id] || 'Emissions modelling'
     const target=topic ? topicLink(topic) : 'experience.html#nsw-science'
     return `<section id="${id}">
-      <figure><img src="assets/${image}.webp" width="334" height="190" alt="" loading="lazy"><figcaption>${label}</figcaption></figure>
       <details class="study-note"><summary>${title}</summary>
         ${studyDetail(id)}
       </details>
@@ -304,7 +298,7 @@ out('papers/collection.ris',records.map(r=>r.ris).join('\n'))
 
 const years = [...new Set(publications.map(p=>p.year))].sort((a,b)=>b-a)
 page('Publications','Search research papers by year, author, topic, journal or title. Open publication records and copy citations.',`
-${panorama('Publications',`<p>Research articles, conference papers and theses</p>
+${introduction('Publications',`<p>Research articles, conference papers and theses</p>
   <a class="action" href="${esc(scholar)}">Google Scholar ${arrow}</a>
   <a class="action" href="${orcid}">ORCID ${arrow}</a>`)}
 ${renderMetrics(research.scholar,scholar,esc,publications.length)}
@@ -345,7 +339,7 @@ const careerSections = [
   ['training','Training'],['awards','Recognition'],['memberships','Memberships']
 ]
 page('Experience','Professional appointments, academic qualifications, skills and awards of Dr Masrur Ahmed.',`
-${panorama('Experience',`<p>My work spans atmospheric science, water resource modelling and civil engineering education.</p>
+${introduction('Experience',`<p>My work spans atmospheric science, water resource modelling and civil engineering education.</p>
   <a class="primary" href="${cv}" download>Download CV ↓</a>`)}
 <div class="frame timeline">
   ${indexLinks('On this page',careerSections)}
@@ -376,7 +370,7 @@ const address = (title,value) => `<div class="mail-row">
   <button type="button" aria-label="Copy ${value}" title="Copy address" data-email="${value}" hidden>${icon('copy')} Copy</button><span role="status"></span>
 </div>`
 page('Contact','Contact Dr Masrur Ahmed in Sydney for research collaboration and professional enquiries.',`
-${panorama('Contact',`<p>I welcome research collaborations on air quality, emissions modelling, water resources and applied machine learning.</p>
+${introduction('Contact',`<p>I welcome research collaborations on air quality, emissions modelling, water resources and applied machine learning.</p>
   <strong>${icon('pin')} Sydney, New South Wales, Australia</strong>`)}
 <div class="frame reach">
   <section><h2>Email</h2>
@@ -388,8 +382,7 @@ ${panorama('Contact',`<p>I welcome research collaborations on air quality, emiss
     <a href="${researchGate}"><span class="badge rg" aria-hidden="true">RG</span> ResearchGate ${arrow}</a>
     <p class="profile-help">If a profile requires sign-in, <a href="publications.html">browse my publications ${icon('right')}</a> or email me for a paper.</p>
   </section>
-</div>
-${panorama('CV',`<a class="action" href="${cv}" download>Download CV ↓</a>`)}`)
+</div>`)
 
 const sitemapUrls = [...Object.values(pages), ...records.map(r => r.path)]
   .map(path => new URL(path, base).href)

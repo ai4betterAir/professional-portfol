@@ -103,7 +103,7 @@ test('homepage research count matches the archive and the CV remains accessible'
   assert.ok(home.includes('href="publications.html">Research outputs</a></dt><dd>'+data.publications.length+'</dd>'))
   assert.ok(home.includes('href="assets/Masrur-Ahmed-CV.pdf">View CV'))
   assert.match(home,/class="primary" href="research.html"/)
-  assert.equal(home.match(/<img /g).length,4)
+  assert.equal(home.match(/<img /g).length,1)
   const doi = data.publications.filter(p=>p.doi).map(p=>p.doi.toLowerCase())
   assert.equal(new Set(doi).size,doi.length)
 })
@@ -117,50 +117,41 @@ test('CV metrics label the reported month and can be replaced by a direct snapsh
   assert.doesNotMatch(render({...snapshot,source:'Google Scholar',date:'2026-12-24'}),/Academic CV/)
 })
 
-test('the home page pairs each engraving with its location and isolates its styles', () => {
-  const home = load('index.html')
-  assert.match(home,/href="assets\/home\.css"/)
-  const figures = [...home.matchAll(/<figure>\s*<img src="assets\/home-([^"]+)\.webp"[^>]*>\s*<figcaption>([^<]+)<\/figcaption>/g)]
-  assert.deepEqual(figures.map(m=>m.slice(1)), [
-    ['sydney', 'Sydney Harbour · Sydney, Australia'],
-    ['blue-mountains', 'Blue Mountains · NSW, Australia'],
-    ['nsw', 'New South Wales · Australia'],
-    ['surma', 'Surma River · Sylhet, Bangladesh']
-  ])
-  for (const page of pages.filter(name=>name!=='index')) {
-    assert.doesNotMatch(load(page+'.html'), /assets\/home[-.]/)
+test('the only landscape is the captioned CV section directly above the footer', () => {
+  const bridge = 'Keane Bridge and Ali Amjad’s Clock Tower · Sylhet, Bangladesh'
+  const expected = {
+    index:['sydney-harbour','Sydney Harbour · Sydney, Australia'],
+    research:['tea-gardens','Tea gardens · Sylhet, Bangladesh'],
+    publications:['murray-basin','Murray–Darling Basin · Australia'],
+    experience:['keane-bridge',bridge],
+    contact:['surma-river',bridge]
   }
+  for (const name of pages) {
+    const [image,caption] = expected[name]
+    const html = load(name+'.html')
+    const banner = html.slice(html.indexOf('<section class="panorama '))
+    assert.equal(html.match(/<img /g)?.length, 1)
+    assert.equal(html.match(/<figure>/g)?.length, 1)
+    assert.ok(banner.includes('<img src="assets/'+image+'.webp"'))
+    assert.ok(banner.includes('<figcaption>'+caption+'</figcaption>'))
+    assert.match(banner, /<h2>Curriculum vitae<\/h2><a [^>]*download>Download CV/)
+    assert.match(banner, /loading="lazy"/)
+    assert.match(banner, /<\/figure>\s*<\/section>\s*<\/main>\s*<footer>/)
+    assert.doesNotMatch(html, /fetchpriority="high"/)
+    assert.ok(!html.includes('assets/home-'))
+  }
+  for (const p of data.publications) assert.doesNotMatch(load('papers/'+p.id+'.html'), /<img |class="panorama /)
 })
 
-test('illustrations and their location captions stay together on the four detail pages', () => {
-  const bridge = 'Keane Bridge and Ali Amjad’s Clock Tower · Sylhet, Bangladesh'
-  const basin = 'Murray–Darling Basin · Australia'
-  const expected = {
-    research: [
-      'Tea gardens · Sylhet, Bangladesh', 'Sydney Harbour · Australia',
-      'Urban emissions · New South Wales, Australia', 'Surma River · Sylhet, Bangladesh',
-      basin, 'Solar energy · Queensland, Australia', 'Earth observation · Australia'
-    ],
-    publications: [basin],
-    experience: [bridge],
-    contact: ['Sydney Harbour · Sydney, Australia', bridge]
-  }
-  const artwork = new Set()
-  for (const [name,captions] of Object.entries(expected)) {
-    const html = load(name+'.html')
-    const figures = [...html.matchAll(/<figure><img src="([^"]+)"[^>]*><figcaption>([^<]+)<\/figcaption><\/figure>/g)]
-    assert.deepEqual(figures.map(m=>m[2]),captions)
-    assert.equal(html.match(/<img /g).length,figures.length)
-    for (const [,file] of figures) {
-      assert.ok(!artwork.has(file), file)
-      artwork.add(file)
-    }
+test('the main pages keep their own styles and interactions', () => {
+  assert.match(load('index.html'),/href="assets\/home\.css"/)
+  assert.doesNotMatch(load('index.html'),/assets\/inside\./)
+  for (const page of pages.filter(name=>name!=='index')) {
+    const html=load(page+'.html')
     assert.match(html,/assets\/inside\.css/)
     assert.match(html,/assets\/inside\.js/)
+    assert.doesNotMatch(html,/assets\/home\./)
   }
-  const home = load('index.html')
-  assert.doesNotMatch(home,/assets\/inside\.|class="panorama /)
-  for (const src of artwork) assert.ok(!home.includes(src))
 })
 
 test('the full archive and appointment details are present in static HTML', () => {

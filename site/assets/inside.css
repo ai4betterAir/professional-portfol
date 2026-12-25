@@ -14,31 +14,25 @@
 .detail summary {list-style:none; padding:0}
 .detail summary::-webkit-details-marker {display:none}
 .detail summary:hover {color:var(--green)}
-.detail figcaption {text-align:right; font:italic 600 clamp(14px,1.37vw,17px)/1.25 var(--serif); color:var(--green); margin:0; padding-top:4px; text-wrap:balance}
 .detail :is(section,details,article)[id] {scroll-margin-top:1.3rem}
 .sr {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap}
-.panorama {--art:80%; position:relative; display:grid; align-items:center; background:var(--wash); isolation:isolate}
-.panorama>* {grid-area:1/1; min-width:0}
-.panorama figure {width:min(var(--art),1080px); justify-self:end; align-self:end; z-index:-1}
-.panorama img {width:100%; mask-image:linear-gradient(90deg,transparent,black 17%)}
-@media (min-width:1041px) {
-  .panorama:not(.surma-river) img {mask-image:linear-gradient(90deg,transparent 7%,#0004 20%,black 31%)}
-  .murray-basin .banner-copy p {font-size:clamp(17px,1.54vw,20px)}
+.page-intro {
+  padding:clamp(2rem,3.5vw,3rem) var(--side);
+  display:grid; grid-template-columns:40% 1fr; gap:4%; align-items:center;
+  background:var(--wash);
 }
-.panorama figcaption {padding:.32em max(2.6vw,1rem) .45em .6em}
-.banner-copy {margin-inline:var(--side); width:min(40%,520px); padding:2rem 0 3.6rem}
-.banner-copy p {margin:.55em 0 .65em; font-size:clamp(18px,1.79vw,23px); line-height:1.34}
-.banner-copy .action+.action {margin-left:1.75em}
-.tea-gardens {--art:81.25%}
-.tea-gardens p {font:bold clamp(20px,2.12vw,28px)/1.2 var(--serif); color:var(--green); letter-spacing:-.016em}
-.keane-bridge {--art:78.36%}
-.keane-bridge .banner-copy,.sydney-harbour .banner-copy {width:min(33%,427px)}
-.sydney-harbour {--art:76.75%}
-.sydney-harbour strong {display:flex; align-items:center; gap:.45em; font-size:1.12em}
-.sydney-harbour .icon {color:var(--green)}
-.surma-river {--art:77.29%}
-.surma-river .banner-copy {width:29%; padding-block:1rem 2.5rem}
-.surma-river .action {font-size:1.28em; margin-top:.42em}
+.page-intro p {font-size:clamp(18px,1.65vw,21px); line-height:1.4; text-wrap:pretty}
+.page-intro .action {margin-top:.3em}
+.page-intro .action+.action {margin-left:1.5em}
+.page-intro .primary {margin-top:1em}
+.page-intro strong {display:flex; align-items:center; gap:.45em; color:var(--green); margin-top:.8em}
+.page-intro .icon {flex-shrink:0}
+.publications .page-intro {padding-bottom:1.5rem}
+@media (max-width:780px) {
+  .page-intro {display:block; padding-block:1.45rem}
+  .page-intro p {margin-top:.55em; max-width:55ch}
+  .publications .page-intro {padding-bottom:.8rem}
+}
 .fold {border-top:var(--rule)}
 .fold>summary {color:var(--ink); display:flex; align-items:center; justify-content:space-between; padding:.37em 0; font:700 clamp(24px,2.6vw,32px)/1.2 var(--serif); letter-spacing:-.025em}
 .fold>div {margin:.6rem 0 1.4rem}
@@ -46,13 +40,9 @@
 .fold:last-child {border-bottom:var(--rule)}
 
 /* Research */
-.research main {background:var(--wash)}
-.studies {padding:.3rem 0 1rem}
+.studies {padding:clamp(1.6rem,3vw,2.65rem) 0 2.15rem}
 .study-grid {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.15rem 1.65%; margin:1.25rem 0 1.1rem}
-.study-grid section {display:flex; flex-direction:column; align-items:flex-start}
-.study-grid figure {width:100%}
-.study-grid img {width:100%; aspect-ratio:1.6; object-fit:cover}
-.study-grid figcaption {font-size:clamp(13px,1.3vw,16px); margin-bottom:.34em}
+.study-grid section {border-top:var(--rule); padding-top:1rem; display:flex; flex-direction:column; align-items:flex-start}
 .study-grid p {margin:.25em 0 .14em}
 .study-grid .action {margin-top:auto; font-size:1em}
 .study-note {width:100%}
@@ -91,7 +81,7 @@
 
 /* Experience */
 .experience main {background:linear-gradient(#eff8f5,#fff)}
-.timeline {display:grid; grid-template-columns:20% minmax(0,1fr); gap:3%; align-items:start; padding-block:.5rem 2.25rem}
+.timeline {display:grid; grid-template-columns:20% minmax(0,1fr); gap:3%; align-items:start; padding-block:2rem 2.25rem}
 .timeline .contents {margin:.4rem 0 0}
 .timeline .contents :is(p,button) {font-size:16px; letter-spacing:.03em; color:var(--green)}
 .timeline .contents a {padding:.47em .75em; font-size:1em; color:var(--ink)}
@@ -128,11 +118,6 @@
 .reach section>a .icon {color:var(--green)}
 .reach section>a .badge {font-family:Arial,sans-serif}
 @media (min-width:781px) and (max-width:1040px) {
-  .banner-copy {width:43%; padding:1.8rem 0 3.4rem}
-  .panorama:not(.surma-river) img {mask-image:linear-gradient(90deg,transparent 15%,#0003 26%,black 42%)}
-  .banner-copy p {font-size:17px}
-  .keane-bridge .banner-copy,.sydney-harbour .banner-copy {width:39%}
-  .sydney-harbour strong {font-size:16px}
   .roles .position {grid-template-columns:6em minmax(0,1fr)}
   .timeline .contents a {padding:.55em .45em; font-size:.94em}
   .study-grid {grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.5rem}
@@ -149,16 +134,7 @@
 @media (max-width:780px) {
   .detail {--side:5%}
   .detail header {padding-bottom:.3em}
-  .panorama {display:flex; flex-direction:column; align-items:stretch}
-  .panorama .banner-copy {width:auto; padding:1.55rem 0 0}
-  .banner-copy p {margin:.55em 0 .45em; max-width:46ch}
-  .banner-copy .primary {margin-top:.45rem}
-  .panorama figure {width:100%; margin-top:.15em}
-  .panorama figcaption {padding:.5em var(--side) .75em}
   .detail h1 {font-size:clamp(38px,8.8vw,52px)}
-  .sydney-harbour strong {font-size:16px; padding:.35rem 0 .55rem}
-  .surma-river figure {margin-top:0}
-  .surma-river .action {font-size:18px; margin-top:0}
   .study-grid {grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem 1.25rem}
   .other div {display:grid; grid-template-columns:1fr 1fr; gap:.2rem 1rem}
   .other a {font-size:15px}
@@ -194,7 +170,6 @@
   .study-grid,.other div {grid-template-columns:1fr}
   .study-grid {margin-top:1rem; gap:1.4rem}
   .study-note summary {font-size:24px}
-  .study-grid figcaption {font-size:14px}
   .other a {font-size:16px}
   .publications .metrics dt a {display:block; max-width:8ch}
   .archive .tools {font-size:14px; gap:0 .84em}
@@ -218,7 +193,6 @@
 @media print {
   .detail header,.detail footer,#archive-search,.archive .results,#more,.contents {display:none}
   .timeline,.roles {display:block; border:none}
-  .panorama figure {width:50%}
   .study-grid section,.position,.by-year article {break-inside:avoid}
   .by-year[hidden],.by-year article[hidden] {display:block!important}
 }
