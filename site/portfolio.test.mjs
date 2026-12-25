@@ -77,6 +77,18 @@ test('only dated, source-checked all-time metrics appear',async()=>{
   }
 })
 
+test('both live entry points render the same all-time values and snapshot date', () => {
+  const snapshot = data.research.scholar
+  if (!snapshot) return
+  for (const page of ['index','publications']) {
+    const block=load(page+'.html').split('class="metrics"')[1].split('</time>')[0]
+    for (const [name,field] of [['Citations','citations'],['h-index','hIndex'],['i10-index','i10Index']]) {
+      assert.ok(block.includes('<dt>'+name+'</dt><dd>'+snapshot[field].toLocaleString('en-AU')+'</dd>'),name)
+    }
+    assert.ok(block.includes('<time datetime="'+snapshot.date+'">'))
+  }
+})
+
 test('each page has consistent primary navigation and a single current page', () => {
   for (const name of pages) {
     const html=load(name+'.html')

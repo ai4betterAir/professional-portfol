@@ -1,4 +1,7 @@
 import unittest
+from unittest.mock import patch
+from urllib.parse import parse_qs, urlparse
+from scholar import parse_api, fetch_api
 import datetime as dt
 from scholar import AccessUnavailable, TODAY
 import json
@@ -33,6 +36,73 @@ def example():
     return f'''<div id="gsc_prf_in">Dr Masrur Ahmed</div>
       <table id="gsc_rsb_st"><tr><th></th><th>All</th><th>Since 2021</th></tr>{stats}</table>
       <table>{articles}</table><button disabled id="gsc_bpf_more">Show more</button>'''
+
+def api_example():
+    return {
+        'search_metadata':{'status':'Success'},
+        'search_parameters':{'engine':'google_scholar_author','author_id':PROFILE},
+        'author':{'name':'AA Masrur Ahmed'},
+        'cited_by':{'table':[
+            {'i10_index':{'all':16,'since_2021':11}},
+            {'citations':{'all':'1,234','since_2021':456}},
+            {'h_index':{'all':13,'since_2021':9}}]},
+        'articles':[{'title':f'Example paper {i}','citation_id':f'{PROFILE}:key{i}',
+                     'year':2023,'cited_by':{'value':i}} for i in range(20)]
+    }
+
+class SerpApiTests(unittest.TestCase):
+    def test_all_time_metrics_and_paper_matches(self):
+        data = api_example()
+        del data['articles'][2]['cited_by']
+        metrics,rows,more = parse_api(data)
+        self.assertEqual(metrics, {'citations':1234,'hIndex':13,'i10Index':16})
+        self.assertFalse(more)
+        profile = {'research':{}, 'publications':[
+            {'id':str(i),'title':f'Example paper {i}'} for i in range(20)]}
+        report = reconcile(profile,metrics,rows,more)
+        self.assertEqual(report['matched'],20)
+        self.assertEqual(profile['publications'][0]['scholarCitations'],0)
+        self.assertEqual(profile['publications'][5]['scholarCitations'],5)
+        self.assertNotIn('scholarCitations',profile['publications'][2])
+        self.assertEqual(profile['research']['scholar']['date'],TODAY.isoformat())
+
+    def test_bad_profile_or_incomplete_metrics(self):
+        for field,value in [('error','service error'),('author',{'name':'Other author'}),
+                            ('search_metadata',{'status':'Processing'}),
+                            ('search_parameters',{'engine':'google_scholar_author','author_id':'other'}),
+                            ('articles',[])]:
+            with self.subTest(field=field),self.assertRaises(ValueError):
+                parse_api({**api_example(),field:value})
+        data = api_example()
+        del data['cited_by']['table'][1]['citations']['all']
+        with self.assertRaises(ValueError):
+            parse_api(data)
+        data = api_example()
+        data['articles'][0]['citation_id'] = 'other:key1'
+        with self.assertRaises(ValueError):
+            parse_api(data)
+        data = api_example()
+        data['articles'].append(data['articles'][0])
+        with self.assertRaises(ValueError):
+            parse_api(data)
+
+    def test_request_and_sanitised_failure(self):
+        with patch.dict('os.environ',{'SERPAPI_KEY':'test-key-only'}), patch('urllib.request.build_opener') as opener:
+            request = opener.return_value.open
+            response = request.return_value.__enter__.return_value
+            response.status = 200
+            response.read.return_value = json.dumps(api_example()).encode()
+            self.assertEqual(fetch_api()[0]['citations'],1234)
+            request.assert_called_once()
+            query = parse_qs(urlparse(request.call_args.args[0]).query)
+            self.assertEqual(query['author_id'],[PROFILE])
+            self.assertEqual(query['num'],['100'])
+            request.side_effect = OSError(request.call_args.args[0])
+            with self.assertRaisesRegex(ValueError,'^SerpApi request failed$'):
+                fetch_api()
+        with patch.dict('os.environ',{'SERPAPI_KEY':''}):
+            with self.assertRaisesRegex(ValueError,'SERPAPI_KEY is missing'):
+                fetch_api()
 
 class ProfileTests(unittest.TestCase):
     def test_all_time_and_preservation(self):

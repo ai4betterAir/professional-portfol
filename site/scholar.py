@@ -1,7 +1,8 @@
-"""Read the public author page once. No sign-in, cookie store, paging or retries."""
+"""Import a public Scholar profile through SerpApi or from a saved author page."""
 import argparse
 import datetime as dt
 import json
+import os
 import re
 import sys
 import unicodedata
@@ -10,11 +11,11 @@ from urllib.error import HTTPError
 from difflib import SequenceMatcher
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import parse_qs, urlparse
+from urllib.parse import parse_qs, urlencode, urlparse
 from zoneinfo import ZoneInfo
 
 PROFILE = 'i7GuBkUAAAAJ'
-PAGE = 'https://scholar.google.com/citations?user=' + PROFILE + '&hl=en&pagesize=100'
+API = 'https://serpapi.com/search.json'
 DATA = Path('src/data/profile.json')
 TODAY = dt.datetime.now(ZoneInfo('Australia/Sydney')).date()
 
@@ -125,15 +126,18 @@ def parse(html):
         raise ValueError('Expected one row per all-time metric')
     metrics = dict(values)
     validate(metrics)
+    check_articles(page.rows)
+    return metrics, page.rows, page.more
+
+def check_articles(rows):
     seen = set()
-    for row in page.rows:
+    for row in rows:
         key = row.get('id','')
         if not re.fullmatch(PROFILE + r':[a-zA-Z0-9_-]+', key) or not row.get('title') or key in seen:
             raise ValueError('Unrecognised, duplicate or wrong-profile article')
         seen.add(key)
-        raw = row.get('count','').strip('* ')
+        raw = str(row['count']).strip('* ') if row.get('count') is not None else ''
         row['count'] = number(raw) if raw else None
-    return metrics, page.rows, page.more
 
 def reconcile(profile, metrics, rows, more, as_of=TODAY):
     validate(metrics)
@@ -187,14 +191,65 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self,*args):
         return None
 
-def get_page():
-    request = urllib.request.Request(PAGE,headers={'User-Agent':'MasrurAhmedPortfolio/1.0 (+https://ai4betterair.github.io/professional-portfol/)'})
-    with urllib.request.build_opener(NoRedirect).open(request, timeout=30) as response:
-        if response.status != 200 or response.headers.get_content_type()!='text/html':
-            raise ValueError('No public profile response')
-        data = response.read(3000000)
-        charset = response.headers.get_content_charset()
-        return decode_html(data, charset)
+def parse_api(data):
+    """Read only the All column and the publication fields needed for matching."""
+    if not isinstance(data, dict) or data.get('error'):
+        raise ValueError('SerpApi did not return a profile')
+    meta = data.get('search_metadata') or {}
+    params = data.get('search_parameters') or {}
+    if (meta.get('status') != 'Success' or params.get('engine') != 'google_scholar_author'
+            or params.get('author_id') != PROFILE):
+        raise ValueError('Unexpected SerpApi status, engine or author ID')
+    if 'masrurahmed' not in norm((data.get('author') or {}).get('name') or ''):
+        raise ValueError('Unexpected Scholar author')
+    labels = {'citations':'citations', 'hindex':'hIndex', 'i10index':'i10Index'}
+    metrics = {}
+    for group in (data.get('cited_by') or {}).get('table', []):
+        for key, values in group.items():
+            field = labels.get(norm(key))
+            if field is None:
+                continue
+            if field in metrics or not isinstance(values,dict) or 'all' not in values:
+                raise ValueError('Ambiguous or missing all-time Scholar column')
+            metrics[field] = number(str(values['all']))
+    validate(metrics)
+    rows = []
+    for article in data.get('articles') or []:
+        rows.append({
+            'id': article.get('citation_id') or '',
+            'title': clean(article.get('title') or ''),
+            'year': str(article.get('year') or ''),
+            'detail': [article.get('authors') or '', article.get('publication') or ''],
+            'count': (article.get('cited_by') or {}).get('value')
+        })
+    if not rows:
+        raise ValueError('No Scholar articles available to verify author')
+    check_articles(rows)
+    more = bool((data.get('serpapi_pagination') or {}).get('next'))
+    return metrics, rows, more
+
+def fetch_api():
+    key = os.environ.get('SERPAPI_KEY','').strip()
+    if not key:
+        raise ValueError('SERPAPI_KEY is missing from the refresh step')
+    query = urlencode({'engine':'google_scholar_author', 'author_id':PROFILE, 'hl':'en',
+                       'num':100, 'no_cache':'true', 'api_key':key})
+    # Never log a request URL, an exception containing it, or a raw API response.
+    try:
+        with urllib.request.build_opener(NoRedirect).open(API+'?'+query, timeout=90) as response:
+            if response.status != 200:
+                raise ValueError('Unsuccessful SerpApi response')
+            raw = response.read(4_000_000)
+    except HTTPError as error:
+        raise ValueError('SerpApi HTTP status '+str(error.code)) from None
+    except Exception:
+        raise ValueError('SerpApi request failed') from None
+    if key.encode() in raw:
+        raise ValueError('SerpApi unexpectedly returned credential data')
+    try:
+        return parse_api(json.loads(raw))
+    except (AttributeError, TypeError, UnicodeError, json.JSONDecodeError):
+        raise ValueError('Invalid SerpApi response format') from None
 
 def decode_html(data, charset=None):
     # Scholar can send Latin-1 with non-breaking spaces even for English profiles.
@@ -236,9 +291,12 @@ def main():
         parser.error('Supply --as-of YYYY-MM-DD when applying a saved page')
     if args.as_of and not args.html:
         parser.error('--as-of applies only to a saved page')
-    metrics, rows, more = parse(decode_html(args.html.read_bytes()) if args.html else get_page())
+    metrics, rows, more = parse(decode_html(args.html.read_bytes())) if args.html else fetch_api()
     profile = read_records()
     report = reconcile(profile, metrics, rows, more, args.as_of or TODAY)
+    if not args.html:
+        report['provider'] = 'SerpApi'
+    print('All-time Scholar totals:', metrics['citations'], 'citations, h-index', metrics['hIndex'], 'i10-index', metrics['i10Index'])
     print('Scholar rows',len(rows),'matched',report['matched'],'requiring review',len(report['review']))
     if more or len(rows)==100:
         print('Additional rows may exist. Check an expanded profile before claiming completeness.')
@@ -254,9 +312,6 @@ if __name__ == '__main__':
     except AccessUnavailable:
         print('Scholar access declined. Previous records retained.', file=sys.stderr)
         sys.exit(3)
-    except HTTPError as exc:
-        print('Scholar HTTP status', exc.code, 'Previous records retained.', file=sys.stderr)
-        sys.exit(3 if exc.code in (403, 429) else 1)
     except (ValueError, OSError) as exc:
         print('Scholar refresh skipped. Previous verified records retained.', str(exc), file=sys.stderr)
         sys.exit(1)

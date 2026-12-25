@@ -1,6 +1,12 @@
 name: Refresh public Scholar profile
 on:
   workflow_dispatch:
+  # Exercise the live integration on changes to the importer, never on data commits.
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/scholar.yml'
+      - 'site/scholar.py'
   schedule:
     # Daily at 08:17 AEDT / 07:17 AEST.
     - cron: '17 21 * * *'
@@ -11,6 +17,7 @@ permissions:
   contents: read
 jobs:
   refresh:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -26,32 +33,20 @@ jobs:
           node-version: 24
       - name: Validate the importer
         run: python3 -B site/test_scholar.py
-      - name: Read the public profile once and match the reviewed collection
-        id: read
+      - name: Read and verify all-time Google Scholar metrics via SerpApi
+        env:
+          SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
         run: |
-          if python3 -B site/scholar.py --apply; then
-            echo 'validated=true' >> "$GITHUB_OUTPUT"
-            echo 'Verified a fresh public profile. See site/scholar-review.json for matches.' >> "$GITHUB_STEP_SUMMARY"
-          else
-            status=$?
-            if [ "$status" != 3 ]; then
-              echo "Scholar refresh failed validation or retrieval. The last verified snapshot was retained." >> "$GITHUB_STEP_SUMMARY"
-              exit "$status"
-            fi
-            echo 'validated=false' >> "$GITHUB_OUTPUT"
-            echo "::warning::Scholar access unavailable. Keeping the last snapshot."
-            echo 'Scholar declined access. No refresh or deployment occurred.' >> "$GITHUB_STEP_SUMMARY"
+          if ! python3 -B site/scholar.py --apply; then
+            echo 'Refresh failed. Previous figures and verification date retained.' >> "$GITHUB_STEP_SUMMARY"
+            exit 1
           fi
-      - name: Report blocked access separately from a verified refresh
-        if: steps.read.outputs.validated == 'false'
-        run: echo 'No fresh metrics. The next scheduled run will check again tomorrow.' >> "$GITHUB_STEP_SUMMARY"
+          echo 'Validated Google Scholar via SerpApi. See site/scholar-review.json for publication matches.' >> "$GITHUB_STEP_SUMMARY"
       - name: Render and test both publishing paths
-        if: steps.read.outputs.validated == 'true'
         run: |
           npm run build
           npm test
       - name: Commit only validated profile changes
-        if: steps.read.outputs.validated == 'true'
         id: commit
         run: |
           git config user.email 41898282+github-actions[bot]@users.noreply.github.com

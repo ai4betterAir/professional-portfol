@@ -4,13 +4,15 @@ The homepage and Publications page use a dated, static snapshot in `src/data/pro
 
 ## Sources and freshness
 
-The August 2026 academic CV supplies the current baseline of 1,809 citations, h-index 20 and i10-index 30. These are self-reported all-time Google Scholar figures. The month is stored without an invented day. The homepage counts distinct portfolio records separately, including theses. The former AD Scientific Index snapshot was indirect and had no measurement date.
+The August 2026 academic CV supplied the initial baseline of 1,809 citations, h-index 20 and i10-index 30. These are self-reported all-time Google Scholar figures. The month is stored without an invented day. The homepage counts distinct portfolio records separately, including theses. The former AD Scientific Index snapshot was indirect and had no measurement date.
 
 A validated [Google Scholar profile](https://scholar.google.com/citations?user=i7GuBkUAAAAJ&hl=en) replaces this snapshot and changes the attribution and date together. Use only the All column. The website never estimates citation metrics from the number of publications.
 
 ## Automatic refresh
 
-The **Refresh public Scholar profile** workflow runs daily at 21:17 UTC (08:17 AEDT or 07:17 AEST in Sydney) and supports manual dispatch on main. It makes one public request for up to 100 results, with no credentials or retries. HTTP 403, HTTP 429 and recognised access challenges leave a warning in the run summary and skip publication. Other errors fail the job. A green run with a skipped build is not a fresh result. Check the source and date on the homepage and Publications page. A separate 10:30 Sydney check reviews the run and compares both pages with the stored snapshot.
+The **Refresh public Scholar profile** workflow runs daily at 21:17 UTC (08:17 AEDT or 07:17 AEST in Sydney) and supports manual dispatch on main. Changes to the workflow or importer on main also run a live check. The workflow sends one request to the SerpApi Google Scholar Author API for i7GuBkUAAAAJ, requesting up to 100 papers. It reads all three career totals from the All column. The total number of papers in the portfolio may differ from the number returned by the service.
+
+Store the key in the Actions repository secret `SERPAPI_KEY`. Only the importer step receives it. Never commit the key, the request URL or raw API output. A missing key, service failure, invalid response or failed validation stops the run before publishing and keeps the previous verification date. Check the source and date on the homepage and Publications page. A separate 10:30 Sydney check reviews the run and compares both pages with the stored snapshot.
 
 The importer checks the author, profile IDs, at least eight title matches, metric consistency and large decreases. It records individual citation counts only for matched papers. The workflow builds and tests before committing and deploying. It needs write access to repository contents for the refresh job and Pages permissions for the publish job.
 
