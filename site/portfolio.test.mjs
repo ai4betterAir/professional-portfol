@@ -37,5 +37,7 @@ test('all papers can be found and selected papers have direct DOI links', () => 
   assert.equal(html.match(/<article /g)?.length, data.publications.length)
   assert.equal(html.match(/data-copy=/g)?.length, data.publications.length)
   assert.equal(load('index.html').match(/class="selection" href="https:\/\/doi.org\//g)?.length, 3)
+  assert.equal(html.match(/class="tools">[^\n]*scholar\?q=|>Search Scholar</g)?.length, data.publications.length)
+  assert.doesNotMatch(html, /10\.5897\/JCECT\.9000004/)
   assert.match(html,/10\.3390\/atmos15121535/)
 })

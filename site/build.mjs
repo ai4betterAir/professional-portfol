@@ -49,7 +49,8 @@ function page(name, description, main) {
     year:new Date().getUTCFullYear()}
   out(path || 'index.html', template.replace(/\{\{(\w+)\}\}/g, (_,key)=>fields[key]))
 }
-const paperURL = p => esc(p.doi ? 'https://doi.org/' + p.doi : p.url || 'https://scholar.google.com/scholar?q=' + encodeURIComponent(p.title))
+const searchPaper = p => 'https://scholar.google.com/scholar?q=' + encodeURIComponent(p.title)
+const paperURL = p => esc(p.doi ? 'https://doi.org/' + p.doi : p.url || searchPaper(p))
 const selected = [
   ['tsp-prediction-2025','Explainable deep learning for suspended particle prediction'],
   ['advanced-aqi-2024','Forecasting air quality with satellite-derived variables'],
@@ -110,6 +111,7 @@ function publication(p) {
     <div><h2><a href="${paperURL(p)}">${esc(p.title)} ${arrow}</a></h2>
       <p>${esc(p.authors)}</p><cite>${esc(source)}</cite>
       <div class="tools"><a href="${paperURL(p)}">${p.doi?'DOI '+esc(p.doi):p.url?'Publication record':'Find on Google Scholar'}</a>
+        ${p.doi || p.url ? `<a href="${searchPaper(p)}">Search Scholar</a>` : ''}
         <button hidden type="button" data-copy="${esc(citation)}">Copy citation</button>
         <span role="status"></span></div>
     </div>
