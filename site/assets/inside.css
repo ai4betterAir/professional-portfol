@@ -1,0 +1,231 @@
+/* Styles loaded exclusively by the four illustrated pages. */
+.detail {
+  --green:#064f3c; --ink:#0c1931; --wash:#eef8f4;
+  --side:max(4.4%, (100% - 1190px)/2);
+  width:100%; font-size:clamp(16px,1.5vw,18px); line-height:1.35;
+}
+.detail :is(header,footer,.frame) {margin-inline:var(--side)}
+.detail header {min-height:clamp(64px,5.85vw,76px); border:0}
+.detail footer {font-size:15px; padding:1.55rem 0}
+.detail h1 {font-size:clamp(44px,5.3vw,70px)}
+.detail h2 {font-size:clamp(32px,3.55vw,44px)}
+.detail h3,.role-info summary,.study-note summary {font:bold clamp(21px,2.23vw,28px)/1.15 var(--serif); letter-spacing:-.025em; color:var(--ink); margin:0}
+.detail .action {font-size:1.05em; margin:0}
+.detail summary {list-style:none; padding:0}
+.detail summary::-webkit-details-marker {display:none}
+.detail summary:hover {color:var(--green)}
+.detail figcaption {text-align:right; font:italic 600 clamp(14px,1.37vw,17px)/1.25 var(--serif); color:var(--green); margin:0; padding-top:4px; text-wrap:balance}
+.detail :is(section,details,article)[id] {scroll-margin-top:1.3rem}
+.sr {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap}
+.panorama {--art:80%; position:relative; display:grid; align-items:center; background:var(--wash); isolation:isolate}
+.panorama>* {grid-area:1/1; min-width:0}
+.panorama figure {width:min(var(--art),1080px); justify-self:end; align-self:end; z-index:-1}
+.panorama img {width:100%; mask-image:linear-gradient(90deg,transparent,black 17%)}
+@media (min-width:1041px) {
+  .panorama:not(.surma-river) img {mask-image:linear-gradient(90deg,transparent 7%,#0004 20%,black 31%)}
+  .murray-basin .banner-copy p {font-size:clamp(17px,1.54vw,20px)}
+}
+.panorama figcaption {padding:.32em max(2.6vw,1rem) .45em .6em}
+.banner-copy {margin-inline:var(--side); width:min(40%,520px); padding:2rem 0 3.6rem}
+.banner-copy p {margin:.55em 0 .65em; font-size:clamp(18px,1.79vw,23px); line-height:1.34}
+.banner-copy .action+.action {margin-left:1.75em}
+.tea-gardens {--art:81.25%}
+.tea-gardens p {font:bold clamp(20px,2.12vw,28px)/1.2 var(--serif); color:var(--green); letter-spacing:-.016em}
+.keane-bridge {--art:78.36%}
+.keane-bridge .banner-copy,.sydney-harbour .banner-copy {width:min(33%,427px)}
+.sydney-harbour {--art:76.75%}
+.sydney-harbour strong {display:flex; align-items:center; gap:.45em; font-size:1.12em}
+.sydney-harbour .icon {color:var(--green)}
+.surma-river {--art:77.29%}
+.surma-river .banner-copy {width:29%; padding-block:1rem 2.5rem}
+.surma-river .action {font-size:1.28em; margin-top:.42em}
+.fold {border-top:var(--rule)}
+.fold>summary {color:var(--ink); display:flex; align-items:center; justify-content:space-between; padding:.37em 0; font:700 clamp(24px,2.6vw,32px)/1.2 var(--serif); letter-spacing:-.025em}
+.fold>summary::after {content:"+"; color:var(--green); font:400 25px Arial}
+.fold[open]>summary::after {content:"−"}
+.fold>div {margin:.6rem 0 1.4rem}
+.fold ul {margin:0}
+.fold:last-child {border-bottom:var(--rule)}
+
+/* Research */
+.research main {background:var(--wash)}
+.studies {padding:.3rem 0 1rem}
+.study-grid {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.15rem 1.65%; margin:1.25rem 0 1.1rem}
+.study-grid section {display:flex; flex-direction:column; align-items:flex-start}
+.study-grid figure {width:100%}
+.study-grid img {width:100%; aspect-ratio:1.72; object-fit:cover}
+.study-grid figcaption {font-size:clamp(13px,1.3vw,16px); margin-bottom:.34em}
+.study-grid p {margin:.25em 0 .14em}
+.study-grid .action {margin-top:auto; font-size:1em}
+.study-note {width:100%}
+.study-note summary {padding-block:.09em}
+.study-note[open]+p {display:none}
+.study-note[open] .arrow {transform:rotate(90deg)}
+.study-note .arrow {width:.62em; height:.62em; vertical-align:.04em}
+.other {border-top:var(--rule); padding:1rem 0 .6rem}
+.other h2 {font-size:clamp(28px,3vw,37px)}
+.other div {display:flex; flex-wrap:wrap; gap:.3em 2em; margin-top:.35em}
+.other a {display:inline-flex; align-items:center; gap:.45em; min-height:44px}
+
+/* Publications */
+.publications .metrics {background:var(--wash); display:flex; gap:2%; align-items:center; padding:.5em var(--side) 1.35em}
+.publications .metrics dl {display:grid; grid-template-columns:1.2fr repeat(3,1fr); width:80%; gap:0}
+.publications .metrics dl div {flex-direction:column; gap:.2em; padding-left:clamp(14px,3.2vw,45px); border-right:1px solid #abc8bd}
+.publications .metrics dd {font-size:clamp(30px,3.5vw,44px); line-height:1}
+.publications .metrics dt a {font-weight:400; color:inherit}
+.publications .metrics-source {margin:auto; font-size:clamp(14px,1.35vw,16px)}
+.archive {padding-block:1.4em 2.3em}
+#archive-search {display:grid; grid-template-columns:2.1fr 1fr .72fr auto; gap:1em; align-items:center}
+#archive-search :is(input,select) {margin:0; border-color:#65788b}
+#archive-search .icon {color:var(--green)}
+.archive .results {margin:.8em 0 .65em; color:var(--ink); font-size:1.08em}
+.archive .by-year h2 {font-size:clamp(28px,3.1vw,38px); margin-top:1.2rem}
+.archive article {padding:1.15em 0 .6em}
+.archive article h3 {font-size:clamp(21px,2.32vw,29px); line-height:1.13; text-wrap:pretty}
+.archive .tools {gap:0 .85em; margin:0; font-size:clamp(14px,1.37vw,16px)}
+.archive .tools a {display:inline-flex; align-items:center; min-height:44px; gap:.4em; padding:0}
+.archive .tools :is(button,a+a)::before {content:''; border-left:1px solid #9db9b8; height:1.1em; margin-right:.45em}
+.tools span:not(:empty) {flex-basis:100%; padding-bottom:.4rem}
+.citation summary {padding:.24em 0; width:fit-content; font-weight:400}
+.citation cite {font-size:1em; display:inline; margin:0}
+.citation p {color:#35485c; margin:.2em 0}
+.citation summary::after,.role-info summary::after {content:""; display:inline-block; width:.34em; height:.34em; transform:rotate(45deg); vertical-align:.19em; border:solid var(--green); border-width:0 1.5px 1.5px 0; margin-left:.56em}
+:is(.citation,.role-info)[open] summary::after {transform:rotate(225deg); vertical-align:middle}
+#records {border-bottom:var(--rule)}
+#more {display:block; border:1px solid; border-radius:4px; padding:.55em 1.25em; margin:1.5rem auto 0}
+#more:hover {background:var(--wash)}
+
+/* Experience */
+.experience main {background:linear-gradient(#eff8f5,#fff)}
+.timeline {display:grid; grid-template-columns:20% minmax(0,1fr); gap:3%; align-items:start; padding-block:.5rem 2.25rem}
+.timeline .contents {margin:.4rem 0 0}
+.timeline .contents :is(p,button) {font-size:16px; letter-spacing:.03em; color:var(--green)}
+.timeline .contents a {padding:.47em .75em; font-size:1em; color:var(--ink)}
+.timeline .contents a[aria-current] {color:var(--green); border-color:var(--green)}
+.roles {border-left:var(--rule); padding-left:3.6%; margin-left:-3.6%}
+.roles h2 {margin-bottom:.4em}
+.roles .position {padding:0 0 0 1.4em; line-height:1.2; display:grid; grid-template-columns:7.45em minmax(0,1fr)}
+.roles .position>div {padding:.82em 0}
+.roles .position+.position>div {border-top:var(--rule)}
+.roles .position::before {background:var(--green); top:1.1em}
+.roles .position>div+div {padding-left:1em; position:relative}
+.roles .position>div+div::before {content:''; position:absolute; inset:.86em auto .86em 0; border-left:var(--rule)}
+.roles .date {font-size:1em; margin:0; padding-right:.4em}
+.roles h3,.roles .role-info summary {font-size:clamp(19px,1.95vw,25px)}
+.role-info p,.leading p {margin:.45em 0}
+.roles .location {font-style:italic; color:#354357}
+.leading summary {margin-top:.4em; padding:.3em 0}
+.leading h3 {margin-top:1rem}
+#appointments {padding-bottom:1.35rem}
+
+/* Contact */
+.reach {display:grid; grid-template-columns:58% minmax(0,1fr); padding-block:clamp(30px,3.2vw,50px)}
+.reach h2 {margin-bottom:.5em}
+.reach section:first-child {padding-right:5%}
+.reach section+section {border-left:var(--rule); padding-left:7.5%}
+.mail-row {display:grid; align-items:center; grid-template-columns:auto minmax(0,1fr) auto; gap:0 1.1em; padding-block:1.24em}
+.mail-row+.mail-row,.reach section>a+a {border-top:var(--rule)}
+.mail-row>.icon {color:var(--green); width:2em; height:2em}
+.mail-row button {display:flex; gap:.4em; align-items:center; font-size:.95em}
+.mail-row>span {grid-column:2/-1; color:var(--green)}
+.mail-row a {display:inline-block; font-size:clamp(16px,1.74vw,22px); margin-top:.22em; overflow-wrap:anywhere}
+.reach section>a {display:flex; align-items:center; gap:.95em; padding:.69em 0; color:var(--ink); font:bold clamp(21px,2.1vw,28px)/1.25 var(--serif)}
+.reach section>a .arrow {margin-left:auto}
+.reach section>a .icon {color:var(--green)}
+.reach section>a .badge {font-family:Arial,sans-serif}
+@media (min-width:781px) and (max-width:1040px) {
+  .banner-copy {width:43%; padding:1.8rem 0 3.4rem}
+  .panorama:not(.surma-river) img {mask-image:linear-gradient(90deg,transparent 15%,#0003 26%,black 42%)}
+  .banner-copy p {font-size:17px}
+  .keane-bridge .banner-copy,.sydney-harbour .banner-copy {width:39%}
+  .sydney-harbour strong {font-size:16px}
+  .roles .position {grid-template-columns:6em minmax(0,1fr)}
+  .timeline .contents a {padding:.55em .45em; font-size:.94em}
+  .study-grid {grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.5rem}
+  #archive-search {grid-template-columns:1.65fr 1fr .65fr auto; gap:.5em}
+  .publications .metrics dl {width:76%}
+  .publications .metrics dl div {padding-left:1rem}
+  .reach {grid-template-columns:60% 40%}
+  .reach section:first-child {padding-right:3%}
+  .reach section+section {padding-left:5%}
+  .mail-row {gap:0 .5em}
+  .mail-row>.icon {width:1.5em}
+  .reach h2 {font-size:28px}
+}
+@media (max-width:780px) {
+  .detail {--side:5%}
+  .detail header {padding-bottom:.3em}
+  .panorama {display:flex; flex-direction:column; align-items:stretch}
+  .panorama .banner-copy {width:auto; padding:1.55rem 0 0}
+  .banner-copy p {margin:.55em 0 .45em; max-width:46ch}
+  .banner-copy .primary {margin-top:.45rem}
+  .panorama figure {width:100%; margin-top:.15em}
+  .panorama figcaption {padding:.5em var(--side) .75em}
+  .detail h1 {font-size:clamp(38px,8.8vw,52px)}
+  .sydney-harbour strong {font-size:16px; padding:.35rem 0 .55rem}
+  .surma-river figure {margin-top:0}
+  .surma-river .action {font-size:18px; margin-top:0}
+  .study-grid {grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem 1.25rem}
+  .other div {display:grid; grid-template-columns:1fr 1fr; gap:.2rem 1rem}
+  .other a {font-size:15px}
+  .publications .metrics {display:block; padding:.75em var(--side)}
+  .publications .metrics dl {width:100%; grid-template-columns:1.2fr 1fr .85fr 1fr; align-items:stretch}
+  .publications .metrics dl div {padding:0; text-align:center; align-items:center}
+  .publications .metrics dl div:last-child {border:0}
+  .publications .metrics dt {font-size:clamp(13px,2.8vw,16px)}
+  .publications .metrics dd {font-size:clamp(24px,5vw,32px)}
+  .publications .metrics-source {text-align:center; font-size:13px; margin-top:.7em}
+  .publications .metrics-source br {display:none}
+  .publications .metrics-source br+a::before {content:" via "; color:var(--grey); font-weight:400}
+  .publications .metrics-source time {margin-left:.25em}
+  #archive-search {grid-template-columns:1.25fr 1fr auto; gap:.7rem}
+  #archive-search label:first-child {grid-column:1/-1}
+  .archive .tools {gap:0 1em}
+  .archive .tools a:first-child {flex-basis:auto}
+  .archive .tools :is(button,a+a)::before {display:none}
+  .archive article {padding-block:.9em .4em}
+  .archive .by-year h2 {margin-top:.8rem}
+  .timeline {display:block; padding-top:0}
+  .roles {padding:1.25rem 0 0; margin:0; border:0}
+  .timeline .contents {margin:0}
+  .timeline .contents a {padding-left:0}
+  .roles .position {grid-template-columns:6.8em minmax(0,1fr); padding-left:1em}
+  .reach {display:block; padding:1.5rem 0}
+  .reach section:first-child {padding-right:0}
+  .reach section+section {border:0; border-top:var(--rule); padding:1.25em 0 0}
+  .reach h2 {margin-bottom:.2em}
+  .mail-row {gap:0 .75em}
+  .mail-row>.icon {width:1.5em}
+}
+@media (max-width:570px) {
+  .study-grid,.other div {grid-template-columns:1fr}
+  .study-grid {margin-top:1rem; gap:1.4rem}
+  .study-note summary {font-size:24px}
+  .study-grid figcaption {font-size:14px}
+  .other a {font-size:16px}
+  .publications .metrics dt a {display:block; max-width:8ch}
+  .archive .tools {font-size:14px; gap:0 .84em}
+  #archive-search {grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}
+  #archive-search button {justify-self:start}
+  .archive .results {margin-top:0; font-size:16px}
+  .roles .position {display:block; padding-block:.8rem}
+  .roles .position>div,.roles .position>div+div {padding:0}
+  .roles .position+.position>div {border:0}
+  .roles .position>div+div::before {display:none}
+  .roles .date {margin-bottom:.25em}
+  .roles .location {margin-top:.16em}
+  .roles h3,.roles .role-info summary {margin-bottom:.25em; font-size:21px}
+  .mail-row {grid-template-columns:minmax(0,1fr); padding:.9em 0 .35em}
+  .mail-row>.icon {display:none}
+  .mail-row>span {grid-column:1}
+  .mail-row button {justify-self:start}
+  .mail-row a {font-size:clamp(14px,4.1vw,18px)}
+  .reach section>a {gap:.6em}
+}
+@media print {
+  .detail header,.detail footer,#archive-search,.archive .results,#more,.contents {display:none}
+  .timeline,.roles {display:block; border:none}
+  .panorama figure {width:50%}
+  .study-grid section,.position,.by-year article {break-inside:avoid}
+  .by-year[hidden],.by-year article[hidden] {display:block!important}
+}

@@ -115,3 +115,45 @@ test('CV metrics label the reported month and can be replaced by a direct snapsh
   assert.throws(()=>render({...snapshot,date:'2026-08-01'}))
   assert.doesNotMatch(render({...snapshot,source:'Google Scholar',date:'2026-12-24'}),/Academic CV/)
 })
+
+test('illustrations and their location captions stay together on the four detail pages', () => {
+  const bridge = 'Keane Bridge and Ali Amjad’s Clock Tower · Sylhet, Bangladesh'
+  const basin = 'Murray–Darling Basin · Australia'
+  const expected = {
+    research: [
+      'Tea gardens · Sylhet, Bangladesh', 'Sydney Harbour · Australia',
+      'Urban emissions · New South Wales, Australia', 'Surma River · Sylhet, Bangladesh',
+      basin, 'Solar energy · Queensland, Australia', 'Earth observation · Australia'
+    ],
+    publications: [basin],
+    experience: [bridge],
+    contact: ['Sydney Harbour · Sydney, Australia', bridge]
+  }
+  const artwork = new Set()
+  for (const [name,captions] of Object.entries(expected)) {
+    const html = load(name+'.html')
+    const figures = [...html.matchAll(/<figure><img src="([^"]+)"[^>]*><figcaption>([^<]+)<\/figcaption><\/figure>/g)]
+    assert.deepEqual(figures.map(m=>m[2]),captions)
+    assert.equal(html.match(/<img /g).length,figures.length)
+    for (const [,file] of figures) {
+      assert.ok(!artwork.has(file), file)
+      artwork.add(file)
+    }
+    assert.match(html,/assets\/inside\.css/)
+    assert.match(html,/assets\/inside\.js/)
+  }
+  const home = load('index.html')
+  assert.doesNotMatch(home,/assets\/inside\.|class="panorama /)
+  for (const src of artwork) assert.ok(!home.includes(src))
+})
+
+test('the full archive and appointment details are present in static HTML', () => {
+  const archive = load('publications.html')
+  assert.equal(archive.match(/<details class="citation">/g).length, data.publications.length)
+  assert.match(archive,/id="archive-search"/)
+  assert.match(archive,/id="more"/)
+  const experience = load('experience.html')
+  assert.match(experience,/View 7 appointments/)
+  assert.equal(experience.match(/class="location"/g).length,7)
+  assert.match(experience,/publications.html#doctoral-thesis-2022/)
+})
