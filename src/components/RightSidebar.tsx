@@ -70,7 +70,8 @@ export function RightSidebar({ publications, contact }: RightSidebarProps) {
       count: publications.length,
       gradient: 'from-primary/20 to-primary/5',
       iconColor: 'text-primary',
-      content: <PublicationsSidebar publications={publications} />
+      content: <PublicationsSidebar publications={publications} />,
+      tabLabel: `Publications (${publications.length})`
     },
     {
       id: 'blogs',
@@ -79,7 +80,8 @@ export function RightSidebar({ publications, contact }: RightSidebarProps) {
       count: 5,
       gradient: 'from-accent/20 to-accent/5',
       iconColor: 'text-accent',
-      content: <Blogs />
+      content: <Blogs />,
+      tabLabel: 'Blogs'
     },
     {
       id: 'contact',
@@ -88,7 +90,8 @@ export function RightSidebar({ publications, contact }: RightSidebarProps) {
       count: null,
       gradient: 'from-blue-500/20 to-blue-500/5',
       iconColor: 'text-blue-600',
-      content: <ContactUs contact={contact} />
+      content: <ContactUs contact={contact} />,
+      tabLabel: 'Contact'
     }
   ]
 
@@ -137,20 +140,18 @@ export function RightSidebar({ publications, contact }: RightSidebarProps) {
                 </div>
                 
                 <div className="flex items-center gap-2">
-                  {card.id === 'publications' && (
-                    <Button
-                      size="icon"
-                      variant="ghost"
-                      onClick={(e) => {
-                        e.stopPropagation()
-                        openFullPage(card.id)
-                      }}
-                      className="h-8 w-8 hover:bg-background/60"
-                      title="Open full page"
-                    >
-                      <ArrowsOut size={18} className="text-muted-foreground" />
-                    </Button>
-                  )}
+                  <Button
+                    size="icon"
+                    variant="ghost"
+                    onClick={(e) => {
+                      e.stopPropagation()
+                      openFullPage(card.id)
+                    }}
+                    className="h-8 w-8 hover:bg-background/60"
+                    title="Open full view"
+                  >
+                    <ArrowsOut size={18} className="text-muted-foreground" />
+                  </Button>
                   {card.count !== null && (
                     <Badge variant="secondary" className="h-6 min-w-[24px] px-2 text-sm font-bold">
                       {card.count}
@@ -192,31 +193,25 @@ export function RightSidebar({ publications, contact }: RightSidebarProps) {
         ))}
       </motion.div>
 
-      <Dialog open={fullPageSection === 'publications'} onOpenChange={closeFullPage}>
+      <Dialog open={!!fullPageSection} onOpenChange={closeFullPage}>
         <DialogContent className="max-w-7xl h-[90vh] overflow-hidden p-0">
           <div className="flex flex-col h-full">
             <DialogHeader className="px-6 pt-6 pb-4 border-b border-border">
               <div className="flex items-center justify-between">
                 <DialogTitle className="text-3xl font-semibold font-[family-name:var(--font-heading)]">
-                  Publications
+                  {cards.find(c => c.id === fullPageSection)?.title}
                 </DialogTitle>
               </div>
             </DialogHeader>
             
-            <Tabs defaultValue="publications" className="flex-1 flex flex-col overflow-hidden">
+            <Tabs value={fullPageSection || 'publications'} onValueChange={setFullPageSection} className="flex-1 flex flex-col overflow-hidden">
               <TabsList className="mx-6 mt-4 w-fit">
-                <TabsTrigger value="publications">
-                  <BookOpen size={18} className="mr-2" />
-                  Publications ({publications.length})
-                </TabsTrigger>
-                <TabsTrigger value="blogs">
-                  <Article size={18} className="mr-2" />
-                  Blogs
-                </TabsTrigger>
-                <TabsTrigger value="contact">
-                  <Envelope size={18} className="mr-2" />
-                  Contact
-                </TabsTrigger>
+                {cards.map((card) => (
+                  <TabsTrigger key={card.id} value={card.id}>
+                    <card.icon size={18} className="mr-2" />
+                    {card.tabLabel}
+                  </TabsTrigger>
+                ))}
               </TabsList>
 
               <TabsContent value="publications" className="flex-1 overflow-y-auto px-6 pb-6 mt-4">
