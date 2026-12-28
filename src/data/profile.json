@@ -6,11 +6,11 @@
   },
   "research": {
     "scholar": {
-      "citations": 1863,
+      "citations": 1864,
       "hIndex": 21,
       "i10Index": 32,
       "authorId": "i7GuBkUAAAAJ",
-      "date": "2026-12-28",
+      "date": "2026-12-29",
       "source": "Google Scholar"
     }
   },
@@ -62,7 +62,7 @@
     },
     "soil-moisture-lstm-2021": {
       "scholarId": "i7GuBkUAAAAJ:adHtZc2wMuEC",
-      "scholarCitations": 86
+      "scholarCitations": 87
     },
     "soil-moisture-cnn-gru-2021": {
       "scholarId": "i7GuBkUAAAAJ:CRzUtm-VnGAC",
