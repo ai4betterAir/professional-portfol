@@ -6,11 +6,11 @@
   },
   "research": {
     "scholar": {
-      "citations": 1867,
+      "citations": 1869,
       "hIndex": 21,
       "i10Index": 32,
       "authorId": "i7GuBkUAAAAJ",
-      "date": "2027-01-01",
+      "date": "2027-01-02",
       "source": "Google Scholar"
     }
   },
@@ -126,7 +126,7 @@
     },
     "electricity-price-2025": {
       "scholarId": "i7GuBkUAAAAJ:TeJ9juy8vcMC",
-      "scholarCitations": 22
+      "scholarCitations": 23
     },
     "uv-index-2022": {
       "scholarId": "i7GuBkUAAAAJ:ujxm2eEBZHIC",
@@ -134,7 +134,7 @@
     },
     "wheat-yield-2022": {
       "scholarId": "i7GuBkUAAAAJ:IT1MJ6E3JesC",
-      "scholarCitations": 64
+      "scholarCitations": 65
     },
     "tea-yield-2022": {
       "scholarId": "i7GuBkUAAAAJ:zdX0sdgBH_kC",
